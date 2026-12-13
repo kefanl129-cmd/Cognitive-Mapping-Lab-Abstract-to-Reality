@@ -1,0 +1,9 @@
+private/
+private_*
+*.jsonl
+*.docx
+*.pdf
+.env
+.env.*
+__pycache__/
+.venv/
