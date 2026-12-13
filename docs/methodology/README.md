@@ -4,6 +4,8 @@
 
 状态：由作者提出的方法论校正；用于修订文学工程的第二轮反向收敛方向，尚不构成经心理学验证的理论。
 
+> 架构更新：参见 [生成式文学工程：包裹架构与负反馈改编控制](generative-literary-engineering/README.md)。该架构将优化目标从人物心理训练转向 AI 视频的事实忠实度、人物符合度、氛围适配度与过度解释控制。
+
 ## 1. 核心校正
 
 文学工程不能把文学文本当作等待“去噪、筛样、训练并压入区间”的普通数据集。文学对象及其意义保持开放；工程约束应施加在解释、论证和模型权限上。
@@ -214,10 +216,10 @@ w_{ij}=W(x_i\mid F_j,P_i(t),C_t,Q)
 
 ## 12. 相关方法论
 
+- [生成式文学工程：包裹架构与负反馈改编控制](generative-literary-engineering/README.md)
 - [M0 — Dual-phase cognitive engineering](dual-phase-cognitive-engineering.md)
 - [M1 — Structural Mapping and Ontological Independence](structural-mapping-and-ontological-independence.md)
 - [M2 — Bounded Quantification and Generalization Priority](bounded-quantification-and-generalization.md)
 - [M3 — Macro Enclosure and Bounded Local Freedom](macro-enclosure-and-bounded-local-freedom.md)
 - [M4 — Rational–Affective Dialectical Coevolution](rational-affective-dialectical-coevolution.md)
 - [Cross-domain Constraint-space Dynamics](cross-domain-constraint-space-dynamics.md)
-

@@ -20,6 +20,7 @@ From Mathematical Structures to Computational Understanding.
 
 ## Methodology
 
+- [Generative Literary Engineering: Envelope Architecture and Negative-Feedback Adaptation Control](docs/methodology/generative-literary-engineering/README.md)
 - [Literary Interpretation Engineering: Textual Invariants and Plural-Model Convergence](docs/methodology/README.md)
 - [M0 — Dual-phase cognitive engineering](docs/methodology/dual-phase-cognitive-engineering.md)
 - [M1 — Structural Mapping and Ontological Independence](docs/methodology/structural-mapping-and-ontological-independence.md)
