@@ -17,3 +17,10 @@ The long-term objective is to establish a reusable framework that connects mathe
 Abstract to Reality
 
 From Mathematical Structures to Computational Understanding.
+
+## Methodology
+
+- [Literary Interpretation Engineering: Textual Invariants and Plural-Model Convergence](docs/methodology/README.md)
+- [M0 — Dual-phase cognitive engineering](docs/methodology/dual-phase-cognitive-engineering.md)
+- [M1 — Structural Mapping and Ontological Independence](docs/methodology/structural-mapping-and-ontological-independence.md)
+- [M4 — Rational–Affective Dialectical Coevolution](docs/methodology/rational-affective-dialectical-coevolution.md)

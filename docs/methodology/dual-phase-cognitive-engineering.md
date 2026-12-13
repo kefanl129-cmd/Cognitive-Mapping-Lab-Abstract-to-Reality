@@ -15,3 +15,9 @@ Nested feasible sets are guaranteed only when constraints are retained within a 
 
 ## Integration
 Mathematics: formalization and error bounds. AI: candidate generation, weak supervision and validation assistance. Computer science: data provenance, algorithms, tests and version control. Scientific visualization supports inspection across phases. The literary cognitive engineering project is one application of this reusable loop. No private source material is included.
+
+## Literary-domain correction
+
+For literary applications, the object of convergence is the interpretation claim, not the literary text, character or meaning itself. Source material remains immutable and context-preserving; analytical excerpts are observation windows rather than independent samples. Reverse engineering may narrow a question-specific set of interpretations by evidence, counterevidence and declared assumptions, but it must not force the source into a target interval or discard currently low-weight material as noise.
+
+See [Literary Interpretation Engineering: Textual Invariants and Plural-Model Convergence](README.md) for the full correction and its public-data boundary.

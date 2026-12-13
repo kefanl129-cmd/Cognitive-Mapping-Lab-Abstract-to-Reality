@@ -30,3 +30,5 @@ A cognitive mapping Phi from a source domain to a model domain is a representati
 Keep source evidence, mathematical facts, modeling assumptions, visual encodings and validation results distinct. Preserve original creative material and author authority. Promote reusable, validated methods from cross-domain applications back into Foundation. Public examples must use synthetic or explicitly authorized data.
 
 This principle extends the existing Cognitive Mapping Lab framework rather than replacing its demos or foundational architecture. No private literary content is included.
+
+The literary-domain interpretation boundary is specified in [Literary Interpretation Engineering: Textual Invariants and Plural-Model Convergence](README.md). It permits multiple constrained models over the same textual facts without treating any one projection as the modeled person's ontology.
