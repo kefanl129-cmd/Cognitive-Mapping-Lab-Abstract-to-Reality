@@ -25,3 +25,9 @@ From Mathematical Structures to Computational Understanding.
 - [M0 — Dual-phase cognitive engineering](docs/methodology/dual-phase-cognitive-engineering.md)
 - [M1 — Structural Mapping and Ontological Independence](docs/methodology/structural-mapping-and-ontological-independence.md)
 - [M4 — Rational–Affective Dialectical Coevolution](docs/methodology/rational-affective-dialectical-coevolution.md)
+
+## Engineering evidence
+
+- [I001 — Binary Demo Corruption and Recovery](docs/engineering/incidents/I001-binary-demo-corruption-and-recovery.md)
+- [F0 — Timeline Orchestration Is Not Cross-Modal Validation](docs/methodology/generative-literary-engineering/failure-cases/F0-timeline-orchestration-failure.md)
+- [V1 — First Effective Live-Action Constraint Sample](docs/methodology/generative-literary-engineering/valid-samples/V1-live-action-handover.md)

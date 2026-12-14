@@ -1,0 +1,29 @@
+{
+  "record_version": "1.0.0",
+  "incident_id": "I001-binary-demo-corruption-and-recovery",
+  "status": "resolved",
+  "failure_class": "binary_asset_integrity_failure",
+  "detection_date": "2026-12-14",
+  "root_cause": "binary add/add conflict followed by path-level rather than media-level validation",
+  "affected_artifacts": [
+    {"path": "demos/output.demo/constraint_space_spring_demo.mp4", "damaged_size_bytes": 30015, "restored_size_bytes": 1436464, "sha256": "DC5425C56757BB6A54D32E881276382635BD1989FBB0B4F0A5E338195AEF2EBF"},
+    {"path": "demos/output.demo/constraint_space_spring_preview.png", "damaged_size_bytes": 30012, "restored_size_bytes": 128809, "sha256": "5AEA4C32EF3F3326B49DDEE13C87666BCE97E2538B324D1F3404976B976573FA"},
+    {"path": "demos/output.demo/rational_affective_double_helix.mp4", "damaged_size_bytes": 30015, "restored_size_bytes": 3074474, "sha256": "B399E11AACE198DFC0ECD6B7DD1A3DF34868080C2161FAC6746F34414A0DBFC1"},
+    {"path": "demos/output.demo/rational_affective_helix_preview.png", "damaged_size_bytes": 30013, "restored_size_bytes": 133515, "sha256": "F26B362A7F65AB17FCC2B92043792310021410DBD69B275E2AB098B52F9C244A"}
+  ],
+  "evidence_commits": {
+    "affected_demo_commits": ["79bfa3a", "14ab9b6"],
+    "restoration_commit": "e202c1e"
+  },
+  "verification": {
+    "source_to_repository_sha256_match": true,
+    "preview_decode_after_recovery": true,
+    "remote_push_confirmed": true
+  },
+  "preventive_controls": [
+    "binary media must pass decode or stream probing after conflict resolution",
+    "publishable assets should record expected size and SHA-256",
+    "source outputs must be retained until remote verification completes",
+    "path existence must not be treated as media-integrity evidence"
+  ]
+}
