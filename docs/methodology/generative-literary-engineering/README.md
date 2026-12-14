@@ -331,3 +331,8 @@ V_{\mathrm{character}}\in\mathcal A(E,C_t)
 - [M3 — Macro Enclosure and Bounded Local Freedom](../macro-enclosure-and-bounded-local-freedom.md)
 - [M4 — Rational–Affective Dialectical Coevolution](../rational-affective-dialectical-coevolution.md)
 
+## 18. 实验记录
+
+- 失败样本：[F0 — Timeline Orchestration Is Not Cross-Modal Validation](failure-cases/F0-timeline-orchestration-failure.md)
+- 第一条有效样本：[V1 — First Effective Live-Action Constraint Sample](valid-samples/V1-live-action-handover.md)
+
