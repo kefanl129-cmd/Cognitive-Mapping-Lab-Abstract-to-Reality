@@ -336,3 +336,5 @@ V_{\mathrm{character}}\in\mathcal A(E,C_t)
 - 失败样本：[F0 — Timeline Orchestration Is Not Cross-Modal Validation](failure-cases/F0-timeline-orchestration-failure.md)
 - 第一条有效样本：[V1 — First Effective Live-Action Constraint Sample](valid-samples/V1-live-action-handover.md)
 
+
+ - 偏离样本：[D1 — Visual Target Pass, Content-Constraint Deviation](deviation-cases/D1-visual-pass-content-constraint-deviation.md)
