@@ -17,7 +17,7 @@ COMPRESSED = {
     "N03": "唯一值班者是日本中年男人。",
     "N04": "对方准他换钱，但要求回来：‘約束します。’",
     "N05": "他深夜寻找便利店未果。",
-    "N06": "他想放弃，又提醒自己：‘我是江隐之。’",
+    "N06": "他想放弃：那人不认识我，只知我是中国人；但我是江隐之。",
     "N07": "钱包里忽然找到500日元。",
     "N08": "出站口3km，酒店300m且有温泉。",
     "N09": "他仍选择独自走回去。",
@@ -69,7 +69,8 @@ def coverage(text, group):
 def evaluate(nodes):
     text = flatten_text(nodes)
     chosen = set(nodes)
-    edges = sum(a in chosen and b in chosen for a, b in REQUIRED_EDGES)
+    observed_edges = set(zip(nodes, nodes[1:]))
+    edges = sum((a, b) in observed_edges for a, b in REQUIRED_EDGES)
     groups = {}
     for name, invariants in INVARIANTS.items():
         hits, ratio = coverage(text, invariants)
@@ -103,6 +104,15 @@ def evaluate(nodes):
 
 
 def run():
+    reversed_result = evaluate(list(reversed(PATH)))
+    complete_text = flatten_text(PATH)
+    anchor_deletion_checks = {}
+    for group_name, invariants in INVARIANTS.items():
+        original_ratio = coverage(complete_text, invariants)[1]
+        anchor_deletion_checks[group_name] = all(
+            coverage(complete_text.replace(anchor, ""), invariants)[1] < original_ratio
+            for anchor in set(invariants.values())
+        )
     result = {
         "schema": "fengqiwutong-controlled-compression/v1",
         "scope": "Narita station scene N01-N12",
@@ -114,9 +124,17 @@ def run():
             "The weighted loss is secondary; the multidimensional loss vector is authoritative.",
         ],
         "controlled_compression": evaluate(PATH),
+        "sensitivity_checks": {
+            "reversed_path_edge_retention": reversed_result["metrics"]["required_edge_retention"],
+            "order_violation_detected": reversed_result["metrics"]["required_edge_retention"] == 0,
+            "every_anchor_deletion_detected": anchor_deletion_checks,
+        },
     }
     result["budget_status"] = "PASS" if result["controlled_compression"]["metrics"]["character_cost"] <= 220 else "FAIL"
-    result["semantic_status"] = "PARTIAL" if result["controlled_compression"]["losses"]["declared_weighted_loss"] > 0 else "PASS"
+    result["semantic_status"] = (
+        "PARTIAL" if result["controlled_compression"]["losses"]["declared_weighted_loss"] > 0
+        else "DECLARED_CONSTRAINT_PASS"
+    )
     return result
 
 
