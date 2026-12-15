@@ -37,5 +37,6 @@ are frozen. See `blind-generation-protocol.md`.
 
 `run_blind_generation.py` executes both packets repeatedly against one fixed,
 explicitly configured compatible endpoint while recording failures and usage.
-For the private local loop on the experiment machine, install Ollama, pull
-`qwen3:8b`, and run `run_local_ollama_blind.ps1`.
+The first completed private local loop used the already installed `qwen2.5:7b`.
+Its frozen scores, revealed comparison, raw generations and bounded author
+assessment are documented in `results/qwen2.5-7b-local/`.

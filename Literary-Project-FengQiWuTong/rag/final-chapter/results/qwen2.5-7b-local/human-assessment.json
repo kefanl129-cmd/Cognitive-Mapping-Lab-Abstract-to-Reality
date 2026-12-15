@@ -1,0 +1,14 @@
+{
+  "schema": "fengqiwutong-human-assessment/v1",
+  "date": "2026-12-15",
+  "assessor_role": "author",
+  "judgement": "PRELIMINARY_SUPPORTED",
+  "scoped_expression_accuracy": ">=0.85",
+  "scope": "Declared constraints for the Narita airport scene under qwen2.5:7b local generation",
+  "exclusions": [
+    "whole-novel semantic accuracy",
+    "literary aesthetic quality",
+    "cross-model generalisation",
+    "multi-rater agreement"
+  ]
+}
