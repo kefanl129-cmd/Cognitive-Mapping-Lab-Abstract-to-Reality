@@ -21,3 +21,10 @@ retrieval under the same character budget. See `retrieval-comparison.md` for
 assumptions and falsification conditions.
 
     python compare_retrieval.py
+
+## Controlled compression error model
+
+`compression_error.py` tests whether the complete N01-N12 causal path can fit
+within 220 characters and reports a multidimensional semantic-loss vector. See
+`compression-error-model.md`; machine-readable output is stored in
+`compression-error-results.json`.
