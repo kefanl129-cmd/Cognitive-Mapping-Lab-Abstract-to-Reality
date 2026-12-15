@@ -34,3 +34,6 @@ within 220 characters and reports a multidimensional semantic-loss vector. See
 `blind_generation_test.py` prepares an anonymous full-context versus compressed-context
 generation test. Keep `blind-reveal.local.json` away from the evaluator until scores
 are frozen. See `blind-generation-protocol.md`.
+
+`run_blind_generation.py` executes both packets repeatedly against one fixed,
+explicitly configured compatible endpoint while recording failures and usage.

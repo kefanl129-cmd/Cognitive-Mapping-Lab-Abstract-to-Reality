@@ -21,3 +21,16 @@
 - 两组必须使用同一模型版本、温度、随机种子策略和输出上限。
 - 若模型服务不支持固定种子，至少重复五次并报告方差。
 - 输出失败、JSON 无效或拒答同样计入结果，不能静默重试后只保留最好样本。
+
+## 批量执行
+
+`run_blind_generation.py` 面向一个固定的 OpenAI-compatible chat endpoint。端点地址和密钥不写入结果；模型名、温度、种子、输出上限、耗时与失败均被记录。默认每组运行 5 次，最多允许 20 次，避免无意产生大额调用。
+
+```powershell
+$env:BLIND_MODEL_ENDPOINT = "http://127.0.0.1:PORT/v1/chat/completions"
+$env:BLIND_MODEL_NAME = "固定模型名"
+# 远程服务才设置：$env:BLIND_MODEL_API_KEY = "..."
+python run_blind_generation.py --packets blind-test --out blind-test/responses
+```
+
+运行器只生成输出，不评分、不读取揭盲文件。若端点不支持 `seed` 或 JSON response format，应明确记录兼容性失败并修改协议版本，不能静默删除参数。
