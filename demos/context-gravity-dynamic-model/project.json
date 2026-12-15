@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "mode": "text-led",
+  "shots": [
+    {
+      "id": "context-gravity-film",
+      "entry": "source/index.html",
+      "file": "exports/context-gravity-dynamic-model-final.mp4",
+      "duration_frames": 1560
+    }
+  ],
+  "audio": [],
+  "captions": []
+}
