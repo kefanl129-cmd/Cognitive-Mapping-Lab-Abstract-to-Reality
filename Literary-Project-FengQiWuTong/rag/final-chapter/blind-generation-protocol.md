@@ -34,3 +34,16 @@ python run_blind_generation.py --packets blind-test --out blind-test/responses
 ```
 
 运行器只生成输出，不评分、不读取揭盲文件。若端点不支持 `seed` 或 JSON response format，应明确记录兼容性失败并修改协议版本，不能静默删除参数。
+
+## 本地 Ollama 配置
+
+本实验机器使用 `qwen3:8b`，本地 OpenAI-compatible 端点为 `http://127.0.0.1:11434/v1/chat/completions`。模型文本、生成结果和映射均留在本机，不设置 API key。
+
+安装 Ollama 后执行：
+
+```powershell
+ollama pull qwen3:8b
+& .\run_local_ollama_blind.ps1
+```
+
+脚本会先检查本地服务和模型标签；缺少任何条件时直接停止，不会自动切换远程服务。
