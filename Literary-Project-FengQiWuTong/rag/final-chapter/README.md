@@ -13,3 +13,11 @@ The source remains at `../../source-text/最终章_春夏秋冬.md` and is not m
     python validate.py
 
 The next experiment compares frequency-first retrieval against evidence-and-poset retrieval using these same nodes.
+
+## Retrieval comparison
+
+`compare_retrieval.py` compares surface-first, evidence-first, and path-aware
+retrieval under the same character budget. See `retrieval-comparison.md` for
+assumptions and falsification conditions.
+
+    python compare_retrieval.py
