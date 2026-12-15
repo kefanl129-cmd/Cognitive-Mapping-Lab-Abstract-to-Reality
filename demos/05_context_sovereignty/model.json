@@ -1,0 +1,14 @@
+{
+  "schema": "context-sovereignty/v0.1",
+  "claim": "Context sovereignty is the power to define which signals enter context, how they are structured, and how they are aligned with an objective.",
+  "not_equivalent_to": ["execution volume", "raw frequency", "surface visibility", "model probability"],
+  "morphs": [
+    {"name": "oral-print", "settlement": "retelling-and-citation-rate"},
+    {"name": "web-search", "settlement": "CTR-and-dwell-time"},
+    {"name": "AI-Agent", "settlement": "model-reference-rate"},
+    {"name": "AI-drama", "settlement": "generation-and-edit-retention-rate"}
+  ],
+  "regional_system": ["production-center", "market-area", "transport-corridor", "periphery", "siphon-zone", "constraint-protection-zone"],
+  "selection_rule": "maximize signal density, structural parseability, evidence and objective fit; treat execution volume only as a secondary circulation signal",
+  "invariants": ["frequency is not truth", "visibility is not sovereignty", "connectivity is not optimality", "probability is not causality"]
+}

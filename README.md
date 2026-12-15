@@ -29,6 +29,7 @@ From Mathematical Structures to Computational Understanding.
 ## Interactive demos
 
 - [Context Gravity Spatial Model](demos/04_context_gravity/README.md) — probabilistic subspaces, partial-order dependencies, weighted connectivity, Matthew–siphon feedback, and constraint-gated path selection.
+- [Context Sovereignty: Polymorphic Regional Space](demos/05_context_sovereignty/README.md) — Lösch-inspired attention markets across oral/print, web/search, AI/Agent, and AI-drama settlement regimes.
 
 ## Engineering evidence
 
