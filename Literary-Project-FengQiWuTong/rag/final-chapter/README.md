@@ -28,3 +28,9 @@ assumptions and falsification conditions.
 within 220 characters and reports a multidimensional semantic-loss vector. See
 `compression-error-model.md`; machine-readable output is stored in
 `compression-error-results.json`.
+
+## Blinded generation comparison
+
+`blind_generation_test.py` prepares an anonymous full-context versus compressed-context
+generation test. Keep `blind-reveal.local.json` away from the evaluator until scores
+are frozen. See `blind-generation-protocol.md`.
