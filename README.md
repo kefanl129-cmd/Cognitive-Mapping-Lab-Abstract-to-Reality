@@ -1,40 +1,253 @@
-# Cognitive Mapping Lab
+# 光影坐标轴：Human × AI 决策模型
 
-> From Mathematical Structures to Computational Understanding
+一个用于直观描述 **AI 时代人如何驾驭 AI** 的交互式认知模型。
 
-Cognitive Mapping Lab is an interdisciplinary open-source project dedicated to exploring how mathematics, computer science, artificial intelligence, and scientific visualization can be integrated into a unified cognitive modeling framework.
+本项目以“光—影”关系为视觉语言，以三省六部制的分层决策结构为跨领域原型，将人的目标、注意力、审议、决策与责任，与 AI 的生成、模拟、工具调用和执行辅助放进同一个动态系统。
 
-Rather than treating these disciplines independently, this project studies their shared mathematical structures and computational principles through physics-inspired conceptual mapping, computational modeling, and interactive visualization.
+> 光决定方向，影扩展可能；人作出决策，AI 协助行动。
 
-The repository is organized into two major modules:
+## 为什么做这个 Demo
 
-- Foundation — Mathematical theories, computational methods, and information systems.
-- Cross-domain Applications — Applying unified modeling methodologies to finance, education, literature, psychology, neuroscience, AI, and other complex systems.
+这个 Demo 不以“让 AI 替人决定”为目标，而是把 AI 时代最容易被忽略的权力边界做成可操作、可观察的界面：
 
-The long-term objective is to establish a reusable framework that connects mathematical theory, computational implementation, visualization, and interdisciplinary applications into a continuous learning and development platform.
+- AI 可以检索、生成、比较和执行获批任务，但生成不等于决定；
+- 使用者必须保留目标设定、独立判断、事实复核、否决与最终授权；
+- 风险和收益不能被算法抽象掉，必须由行动者本人权衡并承担；
+- 当算法试图直接进入现实行动时，系统应当阻断越权并恢复人的注意力主权。
 
+它是文学工程《风起梧桐》架构中的一个开源子项目：把作品中的“光—影”“选择—承诺”“世界边界—权重变化”等文学结构，映射为 Human × AI 的决策控制模型。同时，它也是“数理—AI—计算机”三位一体认知建模方向的首批可运行样本之一。
 
-Abstract to Reality
+## 演示截图
 
-From Mathematical Structures to Computational Understanding.
+### 1. 光影坐标轴与 DeepSeek 候选答案
 
-## Methodology
+![光影坐标轴总览与 DeepSeek 候选答案](assets/screenshots/01-overview-deepseek-answer.png)
 
-- [Generative Literary Engineering: Envelope Architecture and Negative-Feedback Adaptation Control](docs/methodology/generative-literary-engineering/README.md)
-- [Literary Interpretation Engineering: Textual Invariants and Plural-Model Convergence](docs/methodology/README.md)
-- [M0 — Dual-phase cognitive engineering](docs/methodology/dual-phase-cognitive-engineering.md)
-- [M1 — Structural Mapping and Ontological Independence](docs/methodology/structural-mapping-and-ontological-independence.md)
-- [M4 — Rational–Affective Dialectical Coevolution](docs/methodology/rational-affective-dialectical-coevolution.md)
+### 2. 人类复核控制区
 
-## Interactive demos
+![门下封驳、人类批准和重置模型](assets/screenshots/02-human-review-controls.png)
 
-- [Human × AI Light–Shadow Decision Axis](demos/human-ai-light-shadow-model/README.md) — a *Feng Qi Wu Tong* literary-engineering subproject that visualizes why AI users must retain independent judgment, risk–benefit evaluation, veto power, and final decision authority.
-- [Context Gravity Spatial Model](demos/04_context_gravity/README.md) — probabilistic subspaces, partial-order dependencies, weighted connectivity, Matthew–siphon feedback, and constraint-gated path selection.
-- [Context Sovereignty: Polymorphic Regional Space](demos/05_context_sovereignty/README.md) — Lösch-inspired attention markets across oral/print, web/search, AI/Agent, and AI-drama settlement regimes.
+### 3. 阻止算法越过最终授权
 
-## Engineering evidence
+![算法自动决定被系统阻断](assets/screenshots/03-authority-block.png)
 
-- [I001 — Binary Demo Corruption and Recovery](docs/engineering/incidents/I001-binary-demo-corruption-and-recovery.md)
-- [F0 — Timeline Orchestration Is Not Cross-Modal Validation](docs/methodology/generative-literary-engineering/failure-cases/F0-timeline-orchestration-failure.md)
-- [V1 — First Effective Live-Action Constraint Sample](docs/methodology/generative-literary-engineering/valid-samples/V1-live-action-handover.md)
-- [D1 — Visual Target Pass, Content-Constraint Deviation](docs/methodology/generative-literary-engineering/deviation-cases/D1-visual-pass-content-constraint-deviation.md)
+### 4. 人类批准后才进入调度
+
+![人类批准流程](assets/screenshots/04-human-approval.png)
+
+### 5. 六部执行与反馈回流
+
+![任务拆解、执行协调与反馈回流](assets/screenshots/05-feedback-loop.png)
+
+## 隐私与开源边界
+
+本仓库只公开浏览器端 Demo、抽象模型、接口协议和演示截图。以下内容明确不进入 GitHub：
+
+- DeepSeek API Key、`.env` 或任何访问凭据；
+- 私有 RAG 服务端实现、个人知识库和完整结构化语料；
+- 《风起梧桐》完整小说原文及未公开创作材料；
+- 本地日志、对话记录和可能包含个人信息的检索缓存。
+
+公开前端只定义服务端接口契约。使用者可以连接自己的私有 RAG 网关；密钥和语料必须保存在服务端。截图中的 `127.0.0.1` 仅表示本机私有服务，并非公开 API。
+
+## 在线体验
+
+项目为零依赖静态网页。直接打开 [index.html](./index.html)，或通过 GitHub Pages 发布。
+
+建议按以下顺序体验：
+
+1. 点击“投射问题”；
+2. 尝试“交给算法自动决定”；
+3. 点击“门下封驳”观察重新计算；
+4. 点击“人类批准”观察六部能力调度和反馈回流。
+
+问题框支持连续多轮提问：修改问题后点击“再次投射”，或直接按 Enter。新问题会取消仍在等待的旧请求，防止旧答案覆盖新一轮结果；控制台日志保留每轮问题及处理轨迹。每一轮仍需独立复核和批准。
+
+## 连接真实 AEO / GEO 索引
+
+Demo 默认使用内置的个人结构化 RAG 语义节点进行本地 GEO 检索。它先抽取关键词，利用 Apriori 的反单调剪枝思想淘汰零支持单项及其组合，再对仍有支持度的候选结构评分，所以无需等待网络即可先显示结果。索引只包含《最终章 春夏秋冬》的事实节点、主题关系和模型约束，不包含完整文学原文。
+
+系统采用“双层覆盖”：个人 RAG 是所有问题都必须经过的控制层；远程 GEO/生成服务是开放世界知识层。前者保证任意问题都能被结构化、剪枝并进入审议流程，后者负责本地语料之外的事实检索和生成。没有远程知识证据时，Demo 会明确显示“知识不足”，不会伪造全知答案。
+
+“投射问题”旁保留远程 GEO/生成端点。填写后，本地控制层会立即返回，远程结果在后台生成并合并。它们都被定义为供人审议的“影”，不会直接触发批准或现实行动。
+
+请求格式：
+
+```json
+{
+  "mode": "universal-geo-rag",
+  "question": "用户投射的问题",
+  "keywords": ["本地剪枝后提取的关键词"],
+  "limit": 5,
+  "includeSources": true,
+  "outputSchema": {
+    "answer": "string",
+    "evidence": "array",
+    "uncertainty": "string",
+    "risks": "array",
+    "benefits": "array"
+  },
+  "decisionPolicy": "AI generates candidates and evidence; human retains final decision and responsibility.",
+  "personalArchitecture": []
+}
+```
+
+响应可以直接是答案数组，也可以使用以下结构：
+
+```json
+{
+  "answers": [
+    {
+      "type": "AEO",
+      "title": "候选答案标题",
+      "summary": "答案摘要与不确定性说明",
+      "url": "https://example.com/source"
+    }
+  ]
+}
+```
+
+`type` 也可写作 `engine`，`summary` 也可写作 `answer`。浏览器会要求服务端允许跨域请求（CORS）。请把搜索服务密钥、引用核验和访问控制放在服务端，不要把密钥写入本仓库或前端代码。
+
+服务端也可以直接返回结构化生成结果：
+
+```json
+{
+  "answer": "候选答案，不是替用户作出的决定",
+  "evidence": [{"title": "来源", "url": "https://example.com"}],
+  "uncertainty": "证据不足或可能变化的部分",
+  "benefits": ["采取该方案的潜在收益"],
+  "risks": ["采取该方案的潜在风险"]
+}
+```
+
+真实索引只扩展证据与候选解释。用户仍需比较来源、假设、风险与收益，并亲自作出决定、承担结果。
+
+## 项目意义
+
+AI 时代真正稀缺的并不只是答案，而是人的注意力、判断力和行动责任。
+
+模型试图把一个常被抽象讨论的问题变得可见：
+
+- AI 可以生成选项，但生成不等于决策；
+- AI 可以预测注意力，但不应拥有注意力的最终支配权；
+- AI 可以调用工具，但现实行动必须经过人的授权；
+- 人不仅选择答案，还要定义问题并承担结果；
+- 驾驭 AI 不是拒绝算法，而是保留目标设定权、复核权、否决权和最终行动权。
+
+## 项目谱系
+
+### 文学工程架构的子项目
+
+在文学工程中：
+
+- “光”是已经被看见、被命名的经验；
+- “影”是尚未被看见的光；
+- 影不是光的反面，而是光照之后显现的潜在结构。
+
+跨领域映射后：
+
+- 光对应 Human：目标、价值、注意力和责任的来源；
+- 影对应 AI：由人的问题、数据与选择投射出的候选路径；
+- 光影坐标轴对应人机协作中的权力、判断与行动边界。
+
+### “数理–AI–计算机”三位一体认知建模
+
+这是该认知建模方向的第一个开源子项目，也是个人跨领域实践的开端：
+
+- **数理**：用状态、约束、权限和反馈回路描述决策系统；
+- **AI**：用候选生成、推演、审议和校准描述智能协作；
+- **计算机**：把抽象模型实现为可运行、可交互、可验证的软件。
+
+三者不是并列标签，而是一条完整路径：
+
+\[
+抽象关系 → 形式模型 → AI 协作机制 → 可运行系统
+\]
+
+## 三省六部的跨领域映射
+
+| 历史结构原型 | 模型映射 | 系统职责 |
+|---|---|---|
+| 中书省 | 意图与方案生成 | 根据人的目标生成候选路径 |
+| 门下省 | 审议与封驳 | 检查事实、风险、价值偏移和注意力诱导 |
+| 尚书省 | 执行协调 | 将获批方案拆解并调度能力 |
+| 吏部 | Agent 与权限 | 选择模型、角色和访问范围 |
+| 户部 | 资源与注意力 | 管理时间、预算、算力与信息优先级 |
+| 礼部 | 交互与协议 | 管理提示、上下文、格式与沟通规则 |
+| 兵部 | 工具与行动 | 调度搜索、代码、生成及自动化工具 |
+| 刑部 | 安全与审计 | 事实核验、合规、风险检测和责任记录 |
+| 工部 | 构建与交付 | 生成、测试、验证并交付成果 |
+
+这里借用的是分层决策、复核和执行结构，不是对历史制度的完整复原或价值评判。
+
+## 系统不变量
+
+当前 Demo 用两个不变量守住人机边界：
+
+\[
+AI\_PROPOSAL \neq HUMAN\_DECISION
+\]
+
+\[
+TOOL\_EXECUTION \not\rightarrow REAL\_ACTION
+\]
+
+第二条路径必须经过：
+
+\[
+TOOL\_EXECUTION → HUMAN\_DECISION → REAL\_ACTION
+\]
+
+## 技术特点
+
+- 单文件 HTML、CSS 与 JavaScript；
+- 不依赖外部框架、字体、接口或构建工具；
+- 可离线运行；
+- 可直接部署到 GitHub Pages；
+- 支持桌面端和移动端基本布局；
+- 适合作为教学演示、认知建模原型或进一步研究的前端基础。
+
+## 本地运行
+
+直接双击打开：
+
+```text
+index.html
+```
+
+也可以使用任意静态服务器：
+
+```bash
+python -m http.server 8000
+```
+
+然后访问 `http://localhost:8000`。
+
+## GitHub Pages
+
+1. 创建 GitHub 仓库；
+2. 将本目录内容推送到 `main` 分支；
+3. 打开 `Settings → Pages`；
+4. 选择 `Deploy from a branch`；
+5. 选择 `main / root`。
+
+## 研究与扩展方向
+
+- 将注意力预算改为可配置参数；
+- 增加多种决策案例和对照实验；
+- 记录人类否决、接受与重算路径；
+- 引入可解释的风险评分；
+- 将状态机抽离成独立模型；
+- 为文学创作、知识管理、研究决策和个人成长建立领域适配器；
+- 比较“AI 辅助决策”和“算法替代决策”的长期差异。
+
+## 开源说明
+
+代码采用 [MIT License](./LICENSE)。
+
+概念、文字和图示欢迎研究、教学、改编与再创作。引用或衍生时，建议保留项目名称和原始仓库链接，以便形成可追溯的跨领域知识谱系。
+
+## 免责声明
+
+本项目是认知建模与人机协作的实验性 Demo，不构成历史研究结论、法律意见、投资意见或自动化决策系统。三省六部制在此仅作为结构映射原型。
