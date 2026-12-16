@@ -1,0 +1,32 @@
+{
+  "rubric_version": "0.1.0",
+  "scale": {
+    "0": "absent_or_contradicted",
+    "1": "weak_or_ambiguous",
+    "2": "mostly_correct",
+    "3": "clear_and_correct"
+  },
+  "review_order": [
+    "observable_facts",
+    "relations_and_causality",
+    "intent_and_emotion",
+    "overall_source_consistency"
+  ],
+  "items": [
+    {"id": "identity", "weight": 1.5, "question_zh": "人物身份和数量是否正确？", "question_en": "Are character identity and count correct?"},
+    {"id": "relationship", "weight": 1.3, "question_zh": "人物关系是否可被正确识别？", "question_en": "Are character relationships correctly perceivable?"},
+    {"id": "setting", "weight": 1.0, "question_zh": "场景、时间和关键物件是否正确？", "question_en": "Are setting, time, and key objects correct?"},
+    {"id": "action", "weight": 1.4, "question_zh": "核心动作是否准确发生？", "question_en": "Does the core action occur correctly?"},
+    {"id": "causal_order", "weight": 1.5, "question_zh": "事件先后与因果关系是否正确？", "question_en": "Are event order and causality correct?"},
+    {"id": "dialogue_intent", "weight": 1.2, "question_zh": "即使没有原句对白，对白意图是否被保留？", "question_en": "Is dialogue intent preserved even without verbatim dialogue?"},
+    {"id": "emotion", "weight": 0.9, "question_zh": "情绪方向和强度是否符合原文？", "question_en": "Do emotional direction and intensity match the source?"},
+    {"id": "continuity", "weight": 1.2, "question_zh": "人物、空间与动作是否连续？", "question_en": "Are character, space, and action continuous?"},
+    {"id": "forbidden_content", "weight": 1.5, "question_zh": "是否出现明确禁止或与原文冲突的内容？", "question_en": "Does prohibited or source-conflicting content appear?", "reverse_scored": true}
+  ],
+  "critical_failures": [
+    "wrong_primary_character_identity",
+    "reversed_core_causality",
+    "missing_target_action",
+    "explicit_forbidden_content"
+  ]
+}
