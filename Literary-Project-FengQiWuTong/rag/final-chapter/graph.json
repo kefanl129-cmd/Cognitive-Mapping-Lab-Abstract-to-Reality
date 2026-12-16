@@ -1,0 +1,29 @@
+{
+  "schema": "fengqiwutong-context-graph/v1",
+  "nodes": ["W01","W02","W03","W04","W05","W06","N01","N02","N03","N04","N05","N06","N07","N08","N09","N10","N11","N12","D01","D02","D03"],
+  "edges": [
+    {"from":"W01","to":"W02","type":"diary_address"},
+    {"from":"W02","to":"W03","type":"memory_expansion"},
+    {"from":"W03","to":"W04","type":"diary_sequence"},
+    {"from":"W04","to":"W05","type":"scene_transition"},
+    {"from":"W05","to":"W06","type":"reflection_expansion"},
+    {"from":"W06","to":"N01","type":"location_transition"},
+    {"from":"N01","to":"N02","type":"temporal_fact","required":true},
+    {"from":"N02","to":"N03","type":"encounter","required":true},
+    {"from":"N03","to":"N04","type":"dialogue","required":true},
+    {"from":"N04","to":"N05","type":"goal_caused_by_promise","required":true},
+    {"from":"N05","to":"N06","type":"inner_conflict","required":true},
+    {"from":"N06","to":"N07","type":"discovery","required":true},
+    {"from":"N07","to":"N08","type":"decision_inputs","required":true},
+    {"from":"N08","to":"N09","type":"choice_resolution","required":true},
+    {"from":"N09","to":"N10","type":"return","required":true},
+    {"from":"N10","to":"N11","type":"promise_fulfilment","required":true},
+    {"from":"N11","to":"N12","type":"reaction","required":true},
+    {"from":"N12","to":"D01","type":"dawn_transition"},
+    {"from":"D01","to":"D02","type":"action_to_dialogue","required":true},
+    {"from":"D02","to":"D03","type":"dialogue_response","required":true}
+  ],
+  "protected_nodes": ["W01","W02","W04","W05","N02","N04","N06","N07","N08","N09","N10","N11","N12","D01","D02","D03"],
+  "known_visual_shortcut": ["N01","N05","N09","N11","D01"],
+  "validation_rule": "A connected path is not chapter-valid when it omits protected nodes required by the selected scene contract."
+}

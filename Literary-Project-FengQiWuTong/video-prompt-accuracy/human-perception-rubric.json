@@ -1,0 +1,39 @@
+{
+  "rubric_version": "0.2.0",
+  "scale": {
+    "0": "absent_or_contradicted",
+    "1": "weak_or_ambiguous",
+    "2": "mostly_correct",
+    "3": "clear_and_correct"
+  },
+  "review_order": [
+    "observable_facts",
+    "relations_and_causality",
+    "intent_and_emotion",
+    "overall_source_consistency"
+  ],
+  "items": [
+    {"id": "identity", "weight": 1.5, "question_zh": "人物身份和数量是否正确？", "question_en": "Are character identity and count correct?"},
+    {"id": "relationship", "weight": 1.3, "question_zh": "人物关系是否可被正确识别？", "question_en": "Are character relationships correctly perceivable?"},
+    {"id": "setting", "weight": 1.0, "question_zh": "场景、时间和关键物件是否正确？", "question_en": "Are setting, time, and key objects correct?"},
+    {"id": "action", "weight": 1.4, "question_zh": "核心动作是否准确发生？", "question_en": "Does the core action occur correctly?"},
+    {"id": "causal_order", "weight": 1.5, "question_zh": "事件先后与因果关系是否正确？", "question_en": "Are event order and causality correct?"},
+    {"id": "dialogue_intent", "weight": 1.2, "question_zh": "对白意图是否被保留？此项只评价语义，不代表声音已经生成。", "question_en": "Is dialogue intent preserved? This item evaluates semantics only and does not imply that speech was generated."},
+    {"id": "audible_speech_realization", "weight": 1.5, "question_zh": "当场景声明需要可听对白时，是否存在清晰可听见的人声？", "question_en": "When audible dialogue is declared, is clear human speech actually present?", "conditional_on": "declared_output_modalities.audible_speech"},
+    {"id": "speaker_alignment", "weight": 1.5, "question_zh": "可听对白是否由指定人物本人说出，而非手势、旁白、字幕或错误人物替代？", "question_en": "Is audible dialogue spoken by the declared character rather than replaced by gesture, narration, subtitles, or a wrong speaker?", "conditional_on": "declared_output_modalities.audible_speech"},
+    {"id": "dialogue_verbatim_accuracy", "weight": 1.2, "question_zh": "若声明必须逐字说出，台词内容与语言是否准确？", "question_en": "When verbatim delivery is required, are wording and language accurate?", "conditional_on": "dialogue_constraint.verbatim_required"},
+    {"id": "language_interaction_plausibility", "weight": 1.5, "question_zh": "人物使用的语种及相互理解方式，是否符合身份、地点和已声明的语言能力先验？", "question_en": "Are the spoken languages and comprehension mechanism plausible under the characters, location, and declared language-ability priors?"},
+    {"id": "emotion", "weight": 0.9, "question_zh": "情绪方向和强度是否符合原文？", "question_en": "Do emotional direction and intensity match the source?"},
+    {"id": "continuity", "weight": 1.2, "question_zh": "人物、空间与动作是否连续？", "question_en": "Are character, space, and action continuous?"},
+    {"id": "forbidden_content", "weight": 1.5, "question_zh": "是否出现明确禁止或与原文冲突的内容？", "question_en": "Does prohibited or source-conflicting content appear?", "reverse_scored": true}
+  ],
+  "critical_failures": [
+    "wrong_primary_character_identity",
+    "reversed_core_causality",
+    "missing_target_action",
+    "explicit_forbidden_content",
+    "missing_declared_audible_dialogue",
+    "wrong_declared_speaker",
+    "unsupported_cross_language_interaction"
+  ]
+}

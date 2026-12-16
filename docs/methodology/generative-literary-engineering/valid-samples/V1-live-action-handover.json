@@ -1,0 +1,88 @@
+{
+  "record_version": "0.1.0",
+  "sample_id": "V1-live-action-handover",
+  "sample_ordinal": 1,
+  "status": "author_accepted_effective_sample",
+  "research_target": "literary_to_video_constraint_preservation",
+  "source_scope": {
+    "work": "FengQiWuTong",
+    "chapter": "final_chapter_spring_summer_autumn_winter",
+    "scene": "night_station_return_and_handover",
+    "source_text_modified": false
+  },
+  "artifact": {
+    "media_type": "ai_generated_live_action_video",
+    "duration_seconds": 12.04,
+    "aspect_ratio": "16:9",
+    "resolution": "480p",
+    "model": "Seedance 2.0 Mini",
+    "timeline_name": "LiveActionValidation_v01",
+    "public_media_included": false
+  },
+  "scene_contract": {
+    "hard_facts": [
+      "a young man returns to a station at night",
+      "he hands a small object to a middle-aged uniformed worker",
+      "the worker receives it and acknowledges the handover"
+    ],
+    "required_channels": [
+      "continuous_live_action",
+      "observable_handover",
+      "readable_cjk_subtitle",
+      "restrained_performance"
+    ],
+    "anti_overrendering_constraints": [
+      "do not add melodramatic confrontation",
+      "do not infer or expose a unique inner motive",
+      "do not replace enactment with a photo slideshow"
+    ]
+  },
+  "observations": {
+    "continuous_live_action": "pass",
+    "observable_handover": "pass",
+    "cjk_subtitle_rendering": "pass_by_author_preview",
+    "restrained_performance": "pass_by_author_review",
+    "precise_lip_sync": "not_verified",
+    "spoken_dialogue_mapping": "not_verified",
+    "character_continuity_across_scenes": "not_applicable_single_scene"
+  },
+  "subtitles": [
+    {
+      "start_seconds": 5.0,
+      "end_seconds": 7.5,
+      "text": "約束します（我遵守约定）"
+    },
+    {
+      "start_seconds": 7.5,
+      "end_seconds": 10.0,
+      "text": "お待たせしました（让您久等了）"
+    }
+  ],
+  "gate_decisions": {
+    "G3_scene_realization": "pass",
+    "T1_text_rendering": "pass_by_author_preview",
+    "O1_anti_overrendering": "pass_by_author_review",
+    "D1_dialogue_audio": "not_verified",
+    "G4_cross_scene_character_continuity": "not_evaluated",
+    "E1_experiment_record": "pass_with_open_measurements"
+  },
+  "cost": {
+    "currency": "Jianying credits",
+    "budget_ceiling": 3000,
+    "exact_value": null,
+    "status": "not_returned_by_tool"
+  },
+  "provenance": {
+    "generation_date": "2026-12-14",
+    "human_corrections": [
+      "two subtitle segments created manually"
+    ],
+    "random_seed": "unknown",
+    "generation_prompt_public": false
+  },
+  "author_approval": {
+    "decision": "accepted_as_first_effective_sample",
+    "evidence": "explicit chat approval: ok，可以的",
+    "scope": "visual scene realization and bounded adaptation; not a claim of verified dialogue audio or lip sync"
+  }
+}

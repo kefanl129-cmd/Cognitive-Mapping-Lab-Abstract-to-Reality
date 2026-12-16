@@ -1,0 +1,61 @@
+{
+  "schema":"fengqiwutong-video-continuity/v1",
+  "identity": {
+    "jiang_yinzhi": {
+      "role":"present-day protagonist",
+      "scenes":["E3-S01","E3-S02","E3-S03","E3-S04","E3-S05","E3-S06"],
+      "invariants":["same East Asian male","visually mature young adult around late twenties","restrained body language","same face and base hairstyle"],
+      "allowed_variation":["campus and travel clothing may differ only at an explicit time transition","fatigue increases from S03 to S06"]
+    },
+    "lu_zhiang": {
+      "role":"memory object",
+      "scenes":["E3-S01"],
+      "invariants":["bright-eyed youthful male","memory only"],
+      "forbidden":["physical interaction with present-day Jiang Yinzhi"]
+    },
+    "station_worker": {
+      "role":"Japanese middle-aged station worker",
+      "scenes":["E3-S03","E3-S06"],
+      "invariants":["same face","same uniform","same exit gate","emotionally restrained"]
+    },
+    "elderly_couple": {
+      "role":"Japanese married couple",
+      "scenes":["E3-S07","E3-S08"],
+      "invariants":["same two people","long-married familiarity","continuous morning walk"]
+    }
+  },
+  "state_transitions":[
+    {"from":"E3-S01","to":"E3-S02","carry":["Jiang identity","Waseda location","summer light"],"change":["writing to walking"]},
+    {"from":"E3-S02","to":"E3-S03","carry":["Jiang identity"],"change":["day to 23:00","Waseda to Narita","campus clothing may change to travel clothing"]},
+    {"from":"E3-S03","to":"E3-S04","carry":["travel clothing","promise motivation","unpaid 300 JPY"],"change":["station interior to dark street"]},
+    {"from":"E3-S04","to":"E3-S05","carry":["same night","same clothing","alone"],"change":["no store found to coin found"]},
+    {"from":"E3-S05","to":"E3-S06","carry":["500 JPY coin","return decision","increasing fatigue"],"change":["street to same station gate"]},
+    {"from":"E3-S06","to":"E3-S07","carry":["Narita geography","ethical theme of honesty"],"change":["night to morning","new characters"]},
+    {"from":"E3-S07","to":"E3-S08","carry":["same couple","same clothing","same street","same walking direction"],"change":["wife speaks to husband responds"]}
+  ],
+  "text_policy": {
+    "generation":"no embedded readable text",
+    "editing":"UTF-8 subtitles only, manually verified against source",
+    "languages":["Simplified Chinese","Japanese source lines retained verbatim"]
+  },
+  "audio_modality_policy": {
+    "principle":"dialogue semantics and audible speech are independent constraints",
+    "default_for_dialogue_scenes":"audible_speech_required",
+    "required_fields":["speaker","utterance","language","verbatim_required","substitution_allowed"],
+    "substitution_allowed":false,
+    "invalid_substitutes":["gesture","facial expression","camera implication","narration","subtitle"],
+    "visual_text_prohibition_does_not_disable_audio":true,
+    "capability_failure_rule":"if the generator cannot produce reliable audible speech, record MODEL_AUDIO_CAPABILITY_GAP and do not mark dialogue as realized"
+  },
+  "language_interaction_policy": {
+    "default":"same-language interaction",
+    "cross_language_prior":"low",
+    "bayesian_gate":"P(H_cross|E) proportional to P(E|H_cross) times P(H_cross)",
+    "required_evidence":["declared multilingual ability","explicit code switching","interpreter","translation device","shared third language"],
+    "source_translation_rule":"Chinese prose may encode dialogue meaning and does not by itself prove that a Japanese character speaks Chinese",
+    "narita_scene_language":"Japanese",
+    "jiang_comprehension":"limited Japanese supported by the source",
+    "translation_display":"Simplified Chinese may be added later as manually verified subtitles",
+    "critical_failure":"UNSUPPORTED_CROSS_LANGUAGE_INTERACTION"
+  }
+}

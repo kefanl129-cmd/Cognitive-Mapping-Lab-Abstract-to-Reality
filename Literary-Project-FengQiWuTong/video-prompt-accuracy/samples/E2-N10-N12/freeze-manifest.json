@@ -1,0 +1,14 @@
+{
+  "manifest_version": "0.1.0",
+  "experiment_id": "FQWT-E2-N10-N12",
+  "frozen_at": "2026-12-16",
+  "status": "FROZEN_BEFORE_GENERATION",
+  "hash_algorithm": "sha256",
+  "files": {
+    "constraints.json": "1bf2b8c6a749f22b33be19a043abfd390278e69dbf3c2d62842a4ac6a6d71208",
+    "prompt-A-natural.txt": "b857536b588cfa23f1b06951ef2025f079e5a507430f57e08c09a2daf1c8e654",
+    "prompt-B-structured.txt": "0aa8001b0aba5508da2fd55b200de6e0e02fdca146e236e39bcfbee25a76e4cf",
+    "blind-review-packet.json": "ded5d9f0ad5f957d2a29407d6fc3d386f757195afbb101db1b4f04711f5986eb"
+  },
+  "rule": "Any content change after generation requires a new experiment id and a new freeze manifest."
+}

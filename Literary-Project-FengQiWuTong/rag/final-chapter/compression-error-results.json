@@ -1,0 +1,97 @@
+{
+  "schema": "fengqiwutong-controlled-compression/v1",
+  "scope": "Narita station scene N01-N12",
+  "target_character_budget": 220,
+  "method": "human-controlled paraphrase plus declared invariant matching",
+  "limitations": [
+    "Invariant annotations are human-declared and are not an automatic semantic proof.",
+    "Anchor matching tests explicit preservation, not literary quality or entailment.",
+    "The weighted loss is secondary; the multidimensional loss vector is authoritative."
+  ],
+  "controlled_compression": {
+    "nodes": [
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12"
+    ],
+    "text": "晚11点，他乘成田末班车。出站只能投币，他还差300日元。唯一值班者是日本中年男人。对方准他换钱，但要求回来：‘約束します。’他深夜寻找便利店未果。他想放弃：那人不认识我，只知我是中国人；但我是江隐之。钱包里忽然找到500日元。出站口3km，酒店300m且有温泉。他仍选择独自走回去。凌晨12点半，男人仍在。他交出硬币：‘約束します。お待たせしました。’男人无情绪地点头，他却如沐春风。",
+    "groups": {
+      "hard_facts": {
+        "preserved": [
+          "last_train_23_00",
+          "coin_only",
+          "shortfall_300_yen",
+          "found_500_yen",
+          "station_distance_3km",
+          "hotel_distance_300m",
+          "return_00_30"
+        ],
+        "coverage": 1.0
+      },
+      "dialogue_anchors": {
+        "preserved": [
+          "promise",
+          "identity",
+          "apology"
+        ],
+        "coverage": 1.0
+      },
+      "identity_emotion": {
+        "preserved": [
+          "worker_identity",
+          "worker_unemotional",
+          "protagonist_relief"
+        ],
+        "coverage": 1.0
+      },
+      "narrative_motifs": {
+        "preserved": [
+          "stranger_relation",
+          "chinese_identity",
+          "hotel_temptation",
+          "chose_to_return",
+          "promise_motif"
+        ],
+        "coverage": 1.0
+      }
+    },
+    "metrics": {
+      "character_cost": 193,
+      "node_coverage": 1.0,
+      "required_edge_retention": 1.0,
+      "hard_fact_coverage": 1.0,
+      "dialogue_anchor_coverage": 1.0,
+      "identity_emotion_coverage": 1.0,
+      "narrative_motif_coverage": 1.0
+    },
+    "losses": {
+      "edge_loss": 0.0,
+      "fact_loss": 0.0,
+      "dialogue_loss": 0.0,
+      "identity_emotion_loss": 0.0,
+      "narrative_motif_loss": 0.0,
+      "declared_weighted_loss": 0.0
+    }
+  },
+  "sensitivity_checks": {
+    "reversed_path_edge_retention": 0.0,
+    "order_violation_detected": true,
+    "every_anchor_deletion_detected": {
+      "hard_facts": true,
+      "dialogue_anchors": true,
+      "identity_emotion": true,
+      "narrative_motifs": true
+    }
+  },
+  "budget_status": "PASS",
+  "semantic_status": "DECLARED_CONSTRAINT_PASS"
+}

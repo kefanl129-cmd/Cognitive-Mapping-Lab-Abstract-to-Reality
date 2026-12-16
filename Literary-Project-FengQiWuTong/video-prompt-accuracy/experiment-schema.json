@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.2.0",
+  "experiment_id": "",
+  "status": "PLANNED",
+  "source": {
+    "work": "风起梧桐",
+    "chapter": "最终章 春夏秋冬",
+    "scene_id": "",
+    "source_excerpt_hash": "",
+    "private_source_reference": ""
+  },
+  "condition": {
+    "label_blind": "",
+    "prompt_type": "natural_or_structured",
+    "prompt_text": "",
+    "declared_constraints": [],
+    "declared_output_modalities": {
+      "visual": true,
+      "audible_speech": false,
+      "ambient_audio": false,
+      "subtitles": false
+    },
+    "language_interaction": {
+      "mode": "same_language_or_cross_language",
+      "scene_language": "",
+      "speaker_language_profile": {},
+      "listener_language_profile": {},
+      "cross_language_prior": "low_by_default",
+      "cross_language_evidence": [],
+      "translation_channel": "none_or_subtitle_or_interpreter_or_device",
+      "posterior_authorized": false
+    },
+    "dialogue_constraints": []
+  },
+  "generation": {
+    "provider": "",
+    "model": "",
+    "model_version": "",
+    "seed": null,
+    "duration_seconds": null,
+    "aspect_ratio": "16:9",
+    "audio_generation_supported": null,
+    "audio_track_present": null,
+    "cost": null,
+    "output_file": "",
+    "output_sha256": ""
+  },
+  "scores": {
+    "prompt_accuracy": null,
+    "video_realization_accuracy": null,
+    "human_perception_consistency": null,
+    "end_to_end_consistency": null,
+    "loss_vector": {
+      "identity": null,
+      "relationship": null,
+      "setting": null,
+      "action": null,
+      "causal_order": null,
+      "dialogue_intent": null,
+      "audible_speech_realization": null,
+      "speaker_alignment": null,
+      "dialogue_verbatim_accuracy": null,
+      "language_interaction_plausibility": null,
+      "emotion": null,
+      "continuity": null,
+      "forbidden_content": null
+    }
+  },
+  "review": {
+    "blind": true,
+    "reviewer_count": 0,
+    "rubric_version": "0.2.0",
+    "critical_failure": false,
+    "notes": ""
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "fengqiwutong-author-review/v1",
+  "experiment_id": "FQWT-E3-FINAL-CHAPTER",
+  "batch": "E3-BATCH-01",
+  "review_date": "2026-12-16",
+  "reviewer_role": "original author and final semantic adjudicator",
+  "overall_judgement": "HUMAN_ACCEPTED_NEAR_FULL_MARKS",
+  "numeric_score": null,
+  "numeric_score_note": "The author stated that the score is close to full marks but did not declare an exact number; no exact value is inferred.",
+  "samples": [
+    {
+      "scene": "E3-S01",
+      "timeline_range_seconds": [0, 12],
+      "status": "HUMAN_ACCEPTED",
+      "author_feedback": "人工非常契合，尤其是样本一与我最初的设想一模一样。",
+      "interpretation": [
+        "The realized scene closely matches the author's original mental model.",
+        "The restrained memory rendering and present-memory separation are accepted.",
+        "No corrective regeneration is required."
+      ]
+    },
+    {
+      "scene": "E3-S02",
+      "timeline_range_seconds": [12, 24],
+      "status": "HUMAN_ACCEPTED",
+      "author_feedback": "样本二也有故事感，人工评分可以给到接近满分。",
+      "interpretation": [
+        "Narrative continuity and story sense are accepted.",
+        "The transition from diary writing to reflective walking is effective.",
+        "No corrective regeneration is required."
+      ]
+    }
+  ],
+  "decision": {
+    "regenerate_batch_01": false,
+    "carry_forward_style": true,
+    "carry_forward_constraints": [
+      "restrained emotional rendering",
+      "continuous live-action situation rather than still-image montage",
+      "no model-rendered readable text",
+      "author retains final authority over high-sensitivity semantics"
+    ]
+  }
+}

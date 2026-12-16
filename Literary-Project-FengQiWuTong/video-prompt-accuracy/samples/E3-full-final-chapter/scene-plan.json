@@ -1,0 +1,67 @@
+{
+  "schema": "fengqiwutong-full-chapter-scene-plan/v1",
+  "experiment_id": "FQWT-E3-FINAL-CHAPTER",
+  "source": "../../../source-text/最终章_春夏秋冬.md",
+  "target": {"aspect_ratio":"16:9","resolution":"720p","fps":24,"unit_seconds":12,"estimated_total_seconds":96},
+  "scenes": [
+    {
+      "id":"E3-S01","chunks":["W01","W02","W03"],"title":"早稻田·写给陆之昂的日记","time":"summer daytime","location":"Waseda University campus",
+      "observable_beats":["江隐之独自在树荫下写日记","短暂凝视校园并想起眼里有光的青年","回忆只以克制的视觉闪回出现"],
+      "hard_constraints":["陆之昂是记忆对象而非现实同框者","江隐之写日记","早稻田校园"],
+      "soft_context":["十年后的怀念","克制而非煽情"],"forbidden":["墓地字面化","鬼魂互动","画面内乱码"]
+    },
+    {
+      "id":"E3-S02","chunks":["W04","W05","W06"],"title":"校园漫步·成长与一般等价物","time":"summer afternoon","location":"Waseda University campus",
+      "observable_beats":["江隐之合上日记后沿校园慢行","热气与树影呈现盛夏","由旧金融记忆转入对成长的安静反思"],
+      "hard_constraints":["同一江隐之","盛夏早稻田","由日记自然过渡到漫步"],
+      "soft_context":["边界扩大而非突然坚强","一切重新开始"],"forbidden":["金融图表漂浮特效","夸张哭泣","画面内诗句乱码"]
+    },
+    {
+      "id":"E3-S03","chunks":["N01","N02","N03","N04"],"title":"成田末班车·承诺成立","time":"23:00","location":"Narita station exit gate",
+      "observable_beats":["江隐之抵达最后一站","刷卡失败并确认差300日元","唯一的日本中年工作人员示意他去换现金","工作人员要求他必须回来"],
+      "hard_constraints":["不能刷卡","只能硬币","差300日元","工作人员只有一人","工作人员是日本中年男性"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
+      "dialogue_constraint":{"speaker":"日本中年男性工作人员","semantic_meaning_zh":"你可以去换现金，但必须回来，这是承诺。","spoken_language":"Japanese","required_japanese_meaning":"現金を両替してもいいですが、必ず戻ってきてください。約束です。","verbatim_required":false,"substitution_allowed":false,"priority":"highest"},
+      "language_interaction":{"mode":"same_language","scene_language":"Japanese","cross_language_prior":"low","cross_language_evidence":[],"translation_channel":"Simplified Chinese subtitles added only in editing"},
+      "partial_order":["arrive","card_rejected","shortage_confirmed","permission_to_leave","promise_required"],
+      "forbidden":["中国车站样式","白天","多人柜台","直接免单"]
+    },
+    {
+      "id":"E3-S04","chunks":["N05","N06"],"title":"深夜寻找·身份自问","time":"late night","location":"streets outside Narita station",
+      "observable_beats":["江隐之独自在安静街道寻找便利店","数次查看街角仍未找到","停下产生放弃念头后重新抬头"],
+      "hard_constraints":["独自一人","寻找便利店失败","异国深夜","内心冲突不由旁白角色说出"],
+      "soft_context":["他不认识我，但我是江隐之","承诺开始产生内在推力"],"forbidden":["顺利找到便利店","热闹商业街","夸张崩溃"]
+    },
+    {
+      "id":"E3-S05","chunks":["N07","N08","N09"],"title":"500日元·酒店与承诺的选择","time":"after midnight","location":"Narita street junction",
+      "observable_beats":["江隐之再次翻钱包发现500日元硬币","看向距离很近的酒店方向","转身选择更远的车站方向并独自走入夜色"],
+      "hard_constraints":["发现500日元硬币","此前未发现","车站3公里","酒店300米","最终走回车站"],
+      "partial_order":["coin_found","distance_choice","hotel_rejected","return_walk"],
+      "forbidden":["进入酒店","乘出租车返回","出现同行者"]
+    },
+    {
+      "id":"E3-S06","chunks":["N10","N11","N12"],"title":"返回交币·承诺闭环","time":"00:30","location":"same Narita station exit gate",
+      "reuse":"../E2-N10-N12/results/media/FQWT-E2-JB1-structured.mp4",
+      "observable_beats":["中年工作人员仍在原处","江隐之说約束します并交付硬币","江隐之说お待たせしました","工作人员轻轻点头","江隐之明显放松"],
+      "hard_constraints":["同一工作人员","交付硬币","两句日语意图正确","工作人员克制无明显情绪"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
+      "dialogue_constraint":{"speaker":"江隐之","utterances":["約束します","お待たせしました"],"spoken_language":"Japanese","verbatim_required":true,"substitution_allowed":false,"priority":"highest"},
+      "language_interaction":{"mode":"same_language","scene_language":"Japanese","evidence":["source explicitly states Jiang uses limited Japanese"],"translation_channel":"Simplified Chinese subtitles added only in editing"},
+      "forbidden":["拥抱","热烈庆祝","画面字幕乱码"]
+    },
+    {
+      "id":"E3-S07","chunks":["D01","D02"],"title":"清晨空巷·妻子的反问","time":"early morning","location":"quiet Narita street",
+      "observable_beats":["日本老夫妻并肩走在清晨空巷","老人伸懒腰","妻子笑着轻拍他","妻子以半抱怨半玩笑的方式谈起当年的迟钝与坚持"],
+      "hard_constraints":["日本老夫妻","清晨成田空巷","伸懒腰后被妻子笑着拍打","妻子主导第一段对白"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
+      "soft_context":["长期婚姻的熟悉感","不是争吵"],"forbidden":["江隐之加入对话","年轻情侣","暴力击打"]
+    },
+    {
+      "id":"E3-S08","chunks":["D03"],"title":"诚实的回答·余韵","time":"early morning","location":"continuous Narita street",
+      "observable_beats":["老人认真解释自己只能诚实正直","说到被妻子气恼时带一点玩笑","妻子听后轻笑，两人继续并肩走远"],
+      "hard_constraints":["与S07同一对老夫妻","老人主导回答","两人关系没有破裂","动作连续"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
+      "soft_context":["诚实、笨拙与陪伴形成结尾余韵"],"forbidden":["激烈争吵","第三者真实出现","突然切换地点"]
+    }
+  ]
+}

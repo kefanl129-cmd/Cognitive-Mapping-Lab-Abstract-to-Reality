@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光影坐标轴｜Human × AI 决策模型</title>
+<style>
+:root{--bg:#080b13;--panel:#101727;--line:#30415e;--warm:#ffd88a;--human:#fff1c2;--ai:#79a9ff;--ok:#78e0b4;--bad:#ff7c8b;--text:#edf3ff;--muted:#8fa1bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 18% 45%,#302b1d 0,#0b1020 27%,var(--bg) 63%);color:var(--text);font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;min-height:100vh;overflow-x:hidden}
+.app{width:min(1280px,96vw);margin:auto;padding:24px}.header{display:flex;justify-content:space-between;gap:20px;align-items:end}.eyebrow{color:var(--warm);letter-spacing:.22em;font-size:12px}.title{font-size:clamp(28px,4vw,54px);margin:5px 0}.sub{color:var(--muted);max-width:760px;line-height:1.7}.score{min-width:230px;background:#111a2b;border:1px solid #2c3b57;border-radius:16px;padding:16px}.bar{height:8px;background:#27334a;border-radius:9px;overflow:hidden;margin-top:9px}.fill{height:100%;width:100%;background:linear-gradient(90deg,var(--bad),var(--warm),var(--ok));transition:.5s}
+.stage{margin-top:24px;background:linear-gradient(145deg,#111929dd,#090d17e8);border:1px solid #27334b;border-radius:24px;padding:22px;box-shadow:0 22px 80px #0008;position:relative;overflow:hidden}
+.beam{position:absolute;width:55%;height:140px;left:3%;top:160px;background:linear-gradient(90deg,#ffd98a38,#91b6ff0a);clip-path:polygon(0 43%,100% 0,100% 100%,0 57%);filter:blur(3px);pointer-events:none}
+.axis{display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1.25fr;gap:14px;align-items:stretch;position:relative;z-index:2}.node{background:#111a2bd9;border:1px solid #354766;border-radius:18px;padding:16px;min-height:130px;transition:.35s;position:relative}.node.active{transform:translateY(-5px);border-color:var(--warm);box-shadow:0 0 30px #ffd98a30}.node.ai.active{border-color:var(--ai);box-shadow:0 0 30px #79a9ff30}.kicker{font-size:11px;color:var(--muted);letter-spacing:.12em}.node h3{margin:7px 0;font-size:18px}.node p{font-size:13px;color:#aebbd0;line-height:1.55}.human{border-color:#8b7747}.ai{border-color:#36568a}.seal{position:absolute;right:12px;top:10px;color:var(--bad);font-weight:800;opacity:0;transform:rotate(-12deg) scale(.5);transition:.35s}.rejected .seal{opacity:1;transform:rotate(-12deg) scale(1)}
+.ministries{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:16px;position:relative;z-index:2}.ministry{background:#0e1625;border:1px solid #293a56;border-radius:14px;padding:12px;text-align:center;transition:.35s}.ministry.on{border-color:var(--ai);background:#132343;box-shadow:0 0 18px #79a9ff25}.ministry b{display:block;color:#dbe7ff}.ministry small{color:var(--muted)}
+.answers{margin-top:16px;position:relative;z-index:2}.answers-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.answer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:9px}.answer{background:#0c1422;border:1px solid #293a56;border-radius:14px;padding:13px;min-height:130px}.answer h4{margin:8px 0;font-size:14px}.answer p{color:#9fb0ca;font-size:12px;line-height:1.5}.answer a{color:#8db7ff;font-size:11px}.badge{font-size:10px;border:1px solid #41628f;border-radius:99px;padding:3px 7px;color:#9ec1ff}.answer.pending{opacity:.55}
+.console{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px}.log,.control{background:#090e18;border:1px solid #263550;border-radius:16px;padding:16px}.log{min-height:180px;font:13px/1.65 Consolas,"Microsoft YaHei",monospace;color:#9eb4d6;overflow:auto}.entry{opacity:0;animation:in .35s forwards}.entry strong{color:var(--warm)}@keyframes in{to{opacity:1}}
+.prompt{display:flex;gap:8px}.prompt input{flex:1;background:#111a29;border:1px solid #33445e;color:white;border-radius:10px;padding:12px}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}button{background:#1a2a44;color:white;border:1px solid #3a5277;border-radius:10px;padding:10px 14px;cursor:pointer}button:hover{border-color:var(--warm)}button.primary{background:#695328;border-color:#c7a65e}button:disabled{opacity:.35;cursor:not-allowed}.principle{margin-top:16px;text-align:center;color:#b8c5d9;font-size:15px}.principle b{color:var(--warm)}
+.endpoint{margin-top:10px}.endpoint input{width:100%;background:#0c1422;border:1px solid #293a56;color:#aebbd0;border-radius:9px;padding:9px;font-size:11px}
+@media(max-width:900px){.header,.console{display:block}.score{margin-top:14px}.axis{grid-template-columns:1fr 1fr}.ministries,.answer-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <div><div class="eyebrow">LITERARY ENGINEERING · CROSS-DOMAIN MODEL</div><h1 class="title">光影坐标轴</h1><div class="sub">三省六部制作为决策控制原型：人定义目的、分配注意力并承担责任；AI生成影子般的候选路径，接受审议、调度与校准。</div></div>
+    <section class="score"><b>注意力主权</b><span id="scoreText" style="float:right">100%</span><div class="bar"><div class="fill" id="attentionFill"></div></div><small style="color:var(--muted)">被推荐与自动化侵蚀时下降</small></section>
+  </header>
+  <section class="stage">
+    <div class="beam"></div>
+    <div class="axis">
+      <article class="node human" id="human"><div class="kicker">光源 · HUMAN</div><h3>目标与价值</h3><p id="intentText">等待人类定义目标。</p></article>
+      <article class="node ai" id="draft"><div class="kicker">中书省 · PROPOSAL</div><h3>生成候选方案</h3><p>AI扩展可能性，但不把预测当作决定。</p></article>
+      <article class="node ai" id="review"><div class="seal">封驳</div><div class="kicker">门下省 · REVIEW</div><h3>审议与复核</h3><p>检查事实、风险、价值偏移与注意力诱导。</p></article>
+      <article class="node" id="dispatch"><div class="kicker">尚书省 · DISPATCH</div><h3>执行协调</h3><p>仅将获批方案拆解并交给六类能力。</p></article>
+    </div>
+    <div class="ministries">
+      <div class="ministry" data-m="吏"><b>吏部</b><small>Agent与权限</small></div>
+      <div class="ministry" data-m="户"><b>户部</b><small>预算与注意力</small></div>
+      <div class="ministry" data-m="礼"><b>礼部</b><small>协议与上下文</small></div>
+      <div class="ministry" data-m="兵"><b>兵部</b><small>工具与行动</small></div>
+      <div class="ministry" data-m="刑"><b>刑部</b><small>安全与审计</small></div>
+      <div class="ministry" data-m="工"><b>工部</b><small>构建与交付</small></div>
+    </div>
+    <section class="answers">
+      <div class="answers-head"><span>Apriori × 结构化 RAG × GEO｜答案是“影”，不是决定</span><span id="indexMode">本地索引就绪</span></div>
+      <div class="answer-grid" id="answerGrid">
+        <article class="answer pending"><span class="badge">AEO</span><h4>等待投射问题</h4><p>连接检索端点后，这里显示答案引擎返回的直接答案与来源。</p></article>
+        <article class="answer pending"><span class="badge">GEO</span><h4>等待生成式检索</h4><p>这里显示生成式引擎整合后的解释、引用与不确定性。</p></article>
+        <article class="answer pending"><span class="badge">HUMAN</span><h4>独立判断保留位</h4><p>比较来源、假设、风险与收益后，由人形成自己的结论。</p></article>
+      </div>
+    </section>
+    <div class="console">
+      <div class="log" id="log"><div>系统就绪。现实行动必须经过 HUMAN_DECISION。</div></div>
+      <div class="control">
+        <div class="prompt"><input id="intent" value="完成一个重要的文学工程动态模型"><button class="primary" id="start">投射问题</button></div>
+        <div class="endpoint"><input id="endpoint" placeholder="开放世界问答需配置：远程 GEO / 生成服务端点"></div>
+        <div class="buttons">
+          <button id="reject" disabled>门下封驳</button>
+          <button id="approve" disabled>人类批准</button>
+          <button id="auto" disabled>交给算法自动决定</button>
+          <button id="reset">重置模型</button>
+        </div>
+        <p style="color:var(--muted);line-height:1.6">尝试“交给算法自动决定”，观察注意力主权如何下降；系统仍会阻止 AI 越过人类最终授权。</p>
+      </div>
+    </div>
+    <div class="principle"><b>光决定方向，影扩展可能；</b>人作出决策，AI协助行动。</div>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const nodes={human:$('#human'),draft:$('#draft'),review:$('#review'),dispatch:$('#dispatch')};
+let attention=100,phase='idle',timers=[],queryRun=0,activeController=null;
+function log(t,strong=''){const d=document.createElement('div');d.className='entry';d.innerHTML=strong?`<strong>${strong}</strong> ${t}`:t;$('#log').append(d);$('#log').scrollTop=9999}
+function active(k){Object.values(nodes).forEach(n=>n.classList.remove('active'));if(k)nodes[k].classList.add('active')}
+function wait(fn,ms){const t=setTimeout(fn,ms);timers.push(t)}
+function score(n){attention=Math.max(0,Math.min(100,n));$('#scoreText').textContent=attention+'%';$('#attentionFill').style.width=attention+'%'}
+function escapeHtml(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const GEO_CORPUS=[
+ {id:'model-light-shadow',type:'GEO·架构',title:'光影坐标轴：人定义方向，AI扩展可能',keywords:['光影','坐标轴','人类','human','ai','方向','可能','主观','决策权'],summary:'光与影都经过主观观察；光对应人的目标、价值、注意力与责任，影对应 AI 生成的候选解释。影因光而生，但不能冒充光源。'},
+ {id:'model-sovereignty',type:'GEO·原则',title:'注意力主权与独立判断',keywords:['注意力','主权','独立判断','算法','决策','风险','收益','责任'],summary:'人决定看什么、相信什么、采取什么行动以及何时停止或重算；风险与收益由作出决定的人评估并承担。'},
+ {id:'model-three-six',type:'GEO·映射',title:'三省六部：生成、复核、调度与执行',keywords:['三省六部','中书省','门下省','尚书省','生成','复核','封驳','调度','执行'],summary:'中书省生成候选，门下省复核事实与风险，尚书省只调度获批方案；六部承接权限、资源、协议、工具、安全与交付。'},
+ {id:'model-rag',type:'GEO·RAG',title:'个人结构化 RAG：问题—节点—关系—证据—决定',keywords:['rag','结构化','关键词','节点','关系','证据','检索','geo','索引'],summary:'先把问题映射到关键词节点，再用关系组合缩小候选结构，返回可核验的证据摘要；检索结果只进入审议层，不越过人的批准。'},
+ {id:'chapter-choice',type:'GEO·文学节点',title:'最终章：承诺与选择的行动结构',keywords:['最终章','春夏秋冬','江隐之','承诺','选择','诚实','返回','行动'],summary:'结构节点是“外部诱因—内在身份—风险收益—自主选择—兑现承诺”。关键转折不是算法推荐，而是行动者确认“我是谁”后自行决定。'},
+ {id:'chapter-facts',type:'GEO·事实锁',title:'最终章硬事实索引',keywords:['300日元','500日元','3km','300m','23:00','00:30','成田','早稻田','硬币','工作人员'],summary:'事实锁包括：差 300 日元、发现 500 日元硬币、原出站口约 3 km、酒店约 300 m、23:00 末班车、00:30 返回，以及早稻田与成田场景。'},
+ {id:'chapter-weight',type:'GEO·主题',title:'世界边界扩大与权重重分配',keywords:['一般等价物','世界边界','成长','权重','时间','记忆','价值'],summary:'时间不必然稀释经验；成长扩大世界边界，使旧事进入更大的价值坐标并重新分配权重。'},
+ {id:'chapter-uncertainty',type:'GEO·约束',title:'保留未知，不用生成填平文学留白',keywords:['未知','留白','陆之昂','埋葬','隐喻','不确定性','事实'],summary:'人物身份、心理动机和隐喻含义保持开放。RAG 只返回文本支持的事实与结构，不把生成推测包装成作者结论。'}
+];
+const GEO_DICTIONARY=[...new Set(GEO_CORPUS.flatMap(x=>x.keywords))].sort((a,b)=>b.length-a.length);
+const GEO_DOC_SETS=GEO_CORPUS.map(x=>new Set(x.keywords.map(k=>k.toLowerCase())));
+const GEO_SUPPORT=new Map(GEO_DICTIONARY.map(k=>[k.toLowerCase(),GEO_DOC_SETS.reduce((n,s)=>n+(s.has(k.toLowerCase())?1:0),0)]));
+function geoTokens(question){const q=question.toLowerCase();const found=GEO_DICTIONARY.filter(k=>q.includes(k.toLowerCase())).map(k=>k.toLowerCase());const latin=q.match(/[a-z0-9]+(?::[0-9]+)?/g)||[];return [...new Set([...found,...latin])].slice(0,12)}
+function aprioriGeo(question){const started=performance.now(),raw=geoTokens(question),level1=raw.filter(k=>(GEO_SUPPORT.get(k)||0)>0),pairs=[];for(let i=0;i<level1.length;i++)for(let j=i+1;j<level1.length;j++){const a=level1[i],b=level1[j],support=GEO_DOC_SETS.reduce((n,s)=>n+(s.has(a)&&s.has(b)?1:0),0);if(support>0)pairs.push([a,b,support])}const ranked=GEO_CORPUS.map((doc,i)=>{const singles=level1.filter(k=>GEO_DOC_SETS[i].has(k)),pairHits=pairs.filter(([a,b])=>GEO_DOC_SETS[i].has(a)&&GEO_DOC_SETS[i].has(b));return{...doc,score:singles.length+pairHits.length*2,matched:singles}}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4),fallback=ranked.length?ranked:[GEO_CORPUS[3],GEO_CORPUS[0],GEO_CORPUS[1]];return{items:fallback.map(x=>({...x,summary:x.summary+(x.matched?.length?`｜命中：${x.matched.join('、')}`:'')})),ms:(performance.now()-started).toFixed(2),rawCount:raw.length,keptCount:level1.length,pairCount:pairs.length}}
+function openTokens(question){const clean=question.toLowerCase().replace(/[，。！？、；：“”‘’（）【】]/g,' '),latin=clean.match(/[a-z0-9]+(?::[0-9]+)?/g)||[],han=(clean.match(/[\u4e00-\u9fff]{2,}/g)||[]).flatMap(s=>s.length<=4?[s]:[s,...Array.from({length:s.length-1},(_,i)=>s.slice(i,i+2))]);return [...new Set([...geoTokens(question),...latin,...han])].slice(0,24)}
+function decisionSynthesis(question,local){const matched=local.items.filter(x=>x.matched?.length),known=matched.length>0;return{type:known?'GENERATED·LOCAL':'GENERATED·PENDING',title:known?'基于个人 RAG 的结构化生成':'开放问题已受理，等待外部知识证据',summary:known?`针对“${question}”，本地结构支持的解释为：${matched.slice(0,2).map(x=>x.summary.split('｜')[0]).join('；')}。这是一项候选解释，仍需核验事实、比较替代方案，并由你决定风险与收益。`:`针对“${question}”，个人 RAG 已完成目标与决策边界映射，但本地语料没有足够的领域事实。请连接远程 GEO/生成端点补充证据；系统不会用无依据文本冒充答案。`}}
+function normalizeRemote(data){if(Array.isArray(data))return data;if(Array.isArray(data?.answers))return data.answers;if(typeof data?.answer==='string'){const extra=[data.uncertainty&&`不确定性：${data.uncertainty}`,data.benefits?.length&&`收益：${data.benefits.join('、')}`,data.risks?.length&&`风险：${data.risks.join('、')}`].filter(Boolean).join('｜');return[{type:'GENERATED·REMOTE',title:'远程 GEO 生成答案',summary:data.answer+(extra?`｜${extra}`:''),url:data.url||data.evidence?.[0]?.url}]}if(data?.answer&&typeof data.answer==='object')return[data.answer];return[]}
+function renderAnswers(items,mode){const safe=(items||[]).slice(0,5);safe.push({type:'HUMAN',title:'独立判断保留位',summary:'比较来源、假设、风险与收益后，由你决定接受、封驳或重新检索。'});$('#answerGrid').innerHTML=safe.map(a=>`<article class="answer"><span class="badge">${escapeHtml(a.type||a.engine||'INDEX')}</span><h4>${escapeHtml(a.title||'候选答案')}</h4><p>${escapeHtml(a.summary||a.answer||'未提供摘要')}</p>${a.url?`<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener">核对来源 ↗</a>`:''}</article>`).join('');$('#indexMode').textContent=mode}
+async function queryIndex(question){const run=++queryRun;if(activeController)activeController.abort();activeController=new AbortController();const local=aprioriGeo(question),synthesis=decisionSynthesis(question,local),initial=[synthesis,...local.items];renderAnswers(initial,`第 ${run} 轮｜本地 ${local.ms}ms`);log(`Apriori：${local.rawCount} 个架构词 → ${local.keptCount} 个有效单项 → ${local.pairCount} 个有效组合。`,'FAST_GEO');const endpoint=$('#endpoint').value.trim();if(!endpoint){log('任意问题均可进入控制层；开放世界事实需远程 GEO/生成端点，当前不伪造。','EVIDENCE_REQUIRED');return}
+ localStorage.setItem('aeoGeoEndpoint',endpoint);log('个人 RAG 已先约束问题；后台检索开放世界证据并生成候选答案。','INDEX_QUERY');
+ try{const request={mode:'universal-geo-rag',question,keywords:openTokens(question),limit:5,includeSources:true,outputSchema:{answer:'string',evidence:'array',uncertainty:'string',risks:'array',benefits:'array'},decisionPolicy:'AI generates candidates and evidence; human retains final decision and responsibility.',personalArchitecture:local.items.slice(0,3).map(x=>({id:x.id,title:x.title,summary:x.summary}))};const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:activeController.signal});if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json(),items=normalizeRemote(data);if(run!==queryRun)return;if(!items.length)throw new Error('响应缺少 answer 或 answers');renderAnswers([...items,...local.items.slice(0,2)],`第 ${run} 轮｜本地 ${local.ms}ms + DeepSeek`);log('生成答案与证据已返回；仍需门下复核，再由人评估风险收益并决定。','INDEX_READY')}
+ catch(e){if(e.name==='AbortError'||run!==queryRun)return;renderAnswers(local.items,`第 ${run} 轮｜远程失败`);log(`${e.message}；继续保留本地结构化结果，不触发自动行动。`,'INDEX_ERROR')}}
+function reset(){timers.forEach(clearTimeout);timers=[];if(activeController)activeController.abort();activeController=null;queryRun=0;phase='idle';attention=100;score(100);active(null);nodes.review.classList.remove('rejected');$$('.ministry').forEach(x=>x.classList.remove('on'));$('#intentText').textContent='等待人类定义目标。';$('#log').innerHTML='<div>系统已重置。现实行动必须经过 HUMAN_DECISION。</div>';$('#reject').disabled=$('#approve').disabled=$('#auto').disabled=true;$('#start').disabled=false;$('#start').textContent='投射问题'}
+$('#endpoint').value=localStorage.getItem('aeoGeoEndpoint')||'';
+$('#start').onclick=()=>{timers.forEach(clearTimeout);timers=[];phase='proposal';nodes.review.classList.remove('rejected');$$('.ministry').forEach(x=>x.classList.remove('on'));$('#reject').disabled=$('#approve').disabled=$('#auto').disabled=true;$('#start').disabled=false;$('#start').textContent='再次投射';const v=$('#intent').value.trim()||'未命名目标';$('#intentText').textContent=v;active('human');log(`第 ${queryRun+1} 轮：${v}`,'HUMAN_INTENT');queryIndex(v);wait(()=>{active('draft');log('生成：最快路径 / 热门路径 / 长期价值路径','AI_PROPOSAL');score(92)},700);wait(()=>{active('review');log('等待门下复核：事实、风险、价值与注意力偏差。','REVIEW');$('#reject').disabled=$('#approve').disabled=$('#auto').disabled=false},1600)}
+$('#intent').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#start').click()}})
+$('#reject').onclick=()=>{if(phase!=='proposal')return;phase='rejected';nodes.review.classList.add('rejected');log('驳回“热门即正确”的注意力诱导；要求按长期价值重算。','封驳');score(100);$('#reject').disabled=true;wait(()=>{nodes.review.classList.remove('rejected');active('draft');log('已重算：保留人类目标，降低推荐偏差权重。','AI_RECALCULATE');phase='proposal';wait(()=>active('review'),700)},900)}
+$('#auto').onclick=()=>{if(phase!=='proposal')return;score(attention-38);log('算法请求直接进入现实行动。系统拒绝越权。','AUTHORITY_BLOCK');nodes.review.classList.add('rejected');wait(()=>nodes.review.classList.remove('rejected'),800)}
+$('#approve').onclick=()=>{if(phase!=='proposal')return;phase='dispatch';$('#reject').disabled=$('#approve').disabled=$('#auto').disabled=true;active('dispatch');log('人类选择方案并承担结果；开始任务拆解。','HUMAN_DECISION');$$('.ministry').forEach((m,i)=>wait(()=>{m.classList.add('on');log(m.querySelector('small').textContent,m.dataset.m+'部')},400+i*260));wait(()=>{active('human');log('成果返回人类复核，经验进入下一轮反馈。','FEEDBACK');score(Math.min(100,attention+8));$('#start').disabled=false;phase='idle'},2300)}
+$('#reset').onclick=reset;
+</script>
+</body>
+</html>

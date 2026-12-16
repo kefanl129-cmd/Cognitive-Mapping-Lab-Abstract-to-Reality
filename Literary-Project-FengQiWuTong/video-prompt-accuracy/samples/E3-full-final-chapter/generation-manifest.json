@@ -1,0 +1,25 @@
+{
+  "schema":"fengqiwutong-generation-manifest/v1",
+  "experiment_id":"FQWT-E3-FINAL-CHAPTER",
+  "status":"BATCH_01_HUMAN_ACCEPTED",
+  "cost_policy":"one structured production run per new scene; regenerate only after a hard-constraint failure",
+  "control_policy":"E2 supplies the natural-vs-structured local control; no full-chapter duplicate A run",
+  "queue":[
+    {"scene":"E3-S01","status":"HUMAN_ACCEPTED","duration_seconds":12,"timeline_range_seconds":[0,12],"priority":1},
+    {"scene":"E3-S02","status":"HUMAN_ACCEPTED","duration_seconds":12,"timeline_range_seconds":[12,24],"priority":2},
+    {"scene":"E3-S03","status":"HARD_FAILURE_MISSING_AUDIBLE_DIALOGUE","duration_seconds":12,"timeline_range_seconds":[23.96,35.96],"priority":3,"retention":"KEEP_AS_DEVIATION_SAMPLE"},
+    {"scene":"E3-S03-R1","status":"HARD_FAILURE_UNSUPPORTED_CROSS_LANGUAGE_INTERACTION","duration_seconds":12,"timeline_range_seconds":[35.92,47.92],"priority":3,"debug_result":"audio modality and speaker alignment passed; Chinese-Japanese code switching violated the language prior","retention":"KEEP_AS_DEVIATION_SAMPLE"},
+    {"scene":"E3-S03-R2","status":"PLANNED","duration_seconds":12,"priority":3,"debug_variable":"Japanese-only same-language interaction with Chinese meaning moved to editing subtitles"},
+    {"scene":"E3-S04","status":"HUMAN_ACCEPTED_HIGH_FIDELITY","duration_seconds":12,"timeline_range_seconds":[35.96,47.96],"priority":4},
+    {"scene":"E3-S05","status":"PENDING","duration_seconds":12,"priority":5},
+    {"scene":"E3-S06","status":"REUSE_E2_VALIDATED","duration_seconds":12,"priority":0,"asset":"../E2-N10-N12/results/media/FQWT-E2-JB1-structured.mp4"},
+    {"scene":"E3-S07","status":"PENDING","duration_seconds":12,"priority":6},
+    {"scene":"E3-S08","status":"PENDING","duration_seconds":12,"priority":7}
+  ],
+  "acceptance": {
+    "PPA_min":0.85,
+    "VRA_hard_min":0.80,
+    "HPC_min":0.75,
+    "critical_failures":["identity swap","core causal-order inversion","wrong speaker","missing declared audible dialogue","unsupported cross-language interaction","wrong decision outcome","garbled embedded text"]
+  }
+}

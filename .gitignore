@@ -149,6 +149,13 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
+**/private-rag-server/
+**/private-rag/
+**/private/
+*.key
+*.pem
 .envrc
 .venv
 env/
