@@ -52,6 +52,20 @@
 - 事件先后与因果关系
 - 禁止出现的错误内容
 
+### 输出模态约束
+
+“对白意图被画面表达”不等于“对白已经被说出”。从 `0.2.0` 起，每个场景必须显式声明输出模态：`visual`、`audible_speech`、`ambient_audio` 和 `subtitles`。当 `audible_speech=true` 时，还必须声明说话者、台词、语言、是否要求逐字准确，以及是否允许旁白或字幕替代。
+
+可听对白的默认硬规则：
+
+- 指定人物必须真实开口并产生清晰可听的人声；
+- 手势、表情、镜头暗示、旁白和字幕不得替代人物对白；
+- “禁止画面文字”只禁止视觉文字，不得被解释为禁止声音；
+- 模型或工具不支持可靠音频时必须记录能力缺口，不得把语义实现误报为对白实现；
+- 在固定时长下优先保障对白，必要时减少动作节点，而不是继续压缩台词。
+
+因此对白至少拆成三个独立指标：语义意图、可听声音实现、说话者对齐。要求逐字说出时再测量台词准确率。
+
 软语境用于判断文学转译：
 
 - 情绪方向与强度
@@ -108,6 +122,10 @@ End-to-end consistency:
 `E2E = PPA × VRA × HPC`
 
 The product exposes weak links in the serial pipeline; it does not imply statistical independence. Every result must also report a loss vector rather than a single aggregate score.
+
+### Output-modality constraint
+
+Preserving dialogue intent visually is not equivalent to generating spoken dialogue. Each scene must declare whether visual output, audible speech, ambient audio, and subtitles are required. If audible speech is required, the speaker, wording, language, verbatim requirement, and permitted substitutes must be explicit. Gesture, narration, or subtitles cannot satisfy a declared character-speech constraint.
 
 ### Minimal Experiment
 

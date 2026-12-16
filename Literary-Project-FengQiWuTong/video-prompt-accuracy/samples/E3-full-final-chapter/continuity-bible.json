@@ -37,5 +37,14 @@
     "generation":"no embedded readable text",
     "editing":"UTF-8 subtitles only, manually verified against source",
     "languages":["Simplified Chinese","Japanese source lines retained verbatim"]
+  },
+  "audio_modality_policy": {
+    "principle":"dialogue semantics and audible speech are independent constraints",
+    "default_for_dialogue_scenes":"audible_speech_required",
+    "required_fields":["speaker","utterance","language","verbatim_required","substitution_allowed"],
+    "substitution_allowed":false,
+    "invalid_substitutes":["gesture","facial expression","camera implication","narration","subtitle"],
+    "visual_text_prohibition_does_not_disable_audio":true,
+    "capability_failure_rule":"if the generator cannot produce reliable audible speech, record MODEL_AUDIO_CAPABILITY_GAP and do not mark dialogue as realized"
   }
 }

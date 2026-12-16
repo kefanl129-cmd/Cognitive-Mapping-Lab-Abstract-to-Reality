@@ -20,6 +20,8 @@
       "id":"E3-S03","chunks":["N01","N02","N03","N04"],"title":"成田末班车·承诺成立","time":"23:00","location":"Narita station exit gate",
       "observable_beats":["江隐之抵达最后一站","刷卡失败并确认差300日元","唯一的日本中年工作人员示意他去换现金","工作人员要求他必须回来"],
       "hard_constraints":["不能刷卡","只能硬币","差300日元","工作人员只有一人","工作人员是日本中年男性"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
+      "dialogue_constraint":{"speaker":"日本中年男性工作人员","utterance":"你可以去换现金，但必须回来，这是承诺。約束します。","languages":["Chinese","Japanese"],"verbatim_required":true,"substitution_allowed":false,"priority":"highest"},
       "partial_order":["arrive","card_rejected","shortage_confirmed","permission_to_leave","promise_required"],
       "forbidden":["中国车站样式","白天","多人柜台","直接免单"]
     },
@@ -41,18 +43,22 @@
       "reuse":"../E2-N10-N12/results/media/FQWT-E2-JB1-structured.mp4",
       "observable_beats":["中年工作人员仍在原处","江隐之说約束します并交付硬币","江隐之说お待たせしました","工作人员轻轻点头","江隐之明显放松"],
       "hard_constraints":["同一工作人员","交付硬币","两句日语意图正确","工作人员克制无明显情绪"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
+      "dialogue_constraint":{"speaker":"江隐之","utterances":["約束します","お待たせしました"],"language":"Japanese","verbatim_required":true,"substitution_allowed":false,"priority":"highest"},
       "forbidden":["拥抱","热烈庆祝","画面字幕乱码"]
     },
     {
       "id":"E3-S07","chunks":["D01","D02"],"title":"清晨空巷·妻子的反问","time":"early morning","location":"quiet Narita street",
       "observable_beats":["日本老夫妻并肩走在清晨空巷","老人伸懒腰","妻子笑着轻拍他","妻子以半抱怨半玩笑的方式谈起当年的迟钝与坚持"],
       "hard_constraints":["日本老夫妻","清晨成田空巷","伸懒腰后被妻子笑着拍打","妻子主导第一段对白"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
       "soft_context":["长期婚姻的熟悉感","不是争吵"],"forbidden":["江隐之加入对话","年轻情侣","暴力击打"]
     },
     {
       "id":"E3-S08","chunks":["D03"],"title":"诚实的回答·余韵","time":"early morning","location":"continuous Narita street",
       "observable_beats":["老人认真解释自己只能诚实正直","说到被妻子气恼时带一点玩笑","妻子听后轻笑，两人继续并肩走远"],
       "hard_constraints":["与S07同一对老夫妻","老人主导回答","两人关系没有破裂","动作连续"],
+      "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
       "soft_context":["诚实、笨拙与陪伴形成结尾余韵"],"forbidden":["激烈争吵","第三者真实出现","突然切换地点"]
     }
   ]

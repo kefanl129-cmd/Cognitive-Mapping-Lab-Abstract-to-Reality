@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "experiment_id": "",
   "status": "PLANNED",
   "source": {
@@ -13,7 +13,14 @@
     "label_blind": "",
     "prompt_type": "natural_or_structured",
     "prompt_text": "",
-    "declared_constraints": []
+    "declared_constraints": [],
+    "declared_output_modalities": {
+      "visual": true,
+      "audible_speech": false,
+      "ambient_audio": false,
+      "subtitles": false
+    },
+    "dialogue_constraints": []
   },
   "generation": {
     "provider": "",
@@ -22,6 +29,8 @@
     "seed": null,
     "duration_seconds": null,
     "aspect_ratio": "16:9",
+    "audio_generation_supported": null,
+    "audio_track_present": null,
     "cost": null,
     "output_file": "",
     "output_sha256": ""
@@ -38,6 +47,9 @@
       "action": null,
       "causal_order": null,
       "dialogue_intent": null,
+      "audible_speech_realization": null,
+      "speaker_alignment": null,
+      "dialogue_verbatim_accuracy": null,
       "emotion": null,
       "continuity": null,
       "forbidden_content": null
@@ -46,7 +58,7 @@
   "review": {
     "blind": true,
     "reviewer_count": 0,
-    "rubric_version": "0.1.0",
+    "rubric_version": "0.2.0",
     "critical_failure": false,
     "notes": ""
   }
