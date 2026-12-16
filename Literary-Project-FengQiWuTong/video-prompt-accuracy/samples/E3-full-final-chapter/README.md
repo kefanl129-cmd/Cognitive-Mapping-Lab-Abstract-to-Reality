@@ -55,10 +55,13 @@ and no critical identity or causal-order failure
 - `continuity-bible.json`：人物、地点、道具和跨镜头状态。
 - `generation-manifest.json`：生成队列、复用项和验收状态。
 - `batch-01-author-review.json`：S01/S02 的原作者人工感知验收记录。
+- `S03-R2-context-frequency-result.md`：语言先验修复及未声明表情由数据频率补全的实验结论。
 
 ## 当前状态
 
 `BATCH_01_HUMAN_ACCEPTED`：E3-S01 与 E3-S02 已生成并由原作者验收。S01 与最初设想高度一致，S02 的故事感成立，整体人工评价接近满分；不再重生成。E3-S06 已有 E2 样本，其余单元等待逐批生成和人工验收。
+
+S03 调试链已经形成三联样本：原 S03 缺少可听对白；S03-R1 修复声音但违反跨语种交互先验；S03-R2 采用日语同语种交互，人工判定存在偏差但未超过误差限。R2 中检票员表情受到 Prompt 约束，而江隐之表情未被原文明确声明，因此后者属于模型依据高频数据先验补全的随机变量，不作为追溯性模型错误。
 
 ## English summary
 
