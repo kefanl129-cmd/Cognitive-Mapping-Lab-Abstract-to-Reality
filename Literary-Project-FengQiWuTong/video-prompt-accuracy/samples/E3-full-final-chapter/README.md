@@ -63,6 +63,12 @@ and no critical identity or causal-order failure
 
 S03 调试链已经形成三联样本：原 S03 缺少可听对白；S03-R1 修复声音但违反跨语种交互先验；S03-R2 采用日语同语种交互，人工判定存在偏差但未超过误差限。R2 中检票员表情受到 Prompt 约束，而江隐之表情未被原文明确声明，因此后者属于模型依据高频数据先验补全的随机变量，不作为追溯性模型错误。
 
+## S05：内容信号与文化先验偏差
+
+E3-S05 已生成并落轨于 `71.96–84.00 s`。硬币发现、望向酒店、转身返回车站的因果链成立；画面无字幕、无乱码。人工观察认为距离感和人物挣扎感不明显，但原文本并未提供足够强的可观察动作与空间证据，因此本样本标记为“内容信号不足”，而非模型量化失败。
+
+前序日文同语种对答还使人物动作更接近日本影视剧与日漫男性主角的高频表演先验。该结果支持本项目关于 GEO、上下文主权与注意力定义权的工作命题：显式约束缺失时，被上下文激活且索引频率更高的文化模式会获得局部定义权。完整记录见 `S05-context-geo-attention-result.md`。
+
 ## English summary
 
 E3 expands the validated N10–N12 pilot to the complete final chapter. The chapter is divided into eight continuous live-action units of about 12 seconds each. The validated E2 clip is reused as S06, leaving seven new generations. Hard facts, identity, dialogue intent, and causal order are machine-scored; psychological age, implication, relational distance, and complex emotion remain under author adjudication. Text is added only during editing to prevent generated-character corruption.
