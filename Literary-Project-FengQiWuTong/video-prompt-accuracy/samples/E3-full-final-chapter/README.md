@@ -69,6 +69,12 @@ E3-S05 已生成并落轨于 `71.96–84.00 s`。硬币发现、望向酒店、�
 
 前序日文同语种对答还使人物动作更接近日本影视剧与日漫男性主角的高频表演先验。该结果支持本项目关于 GEO、上下文主权与注意力定义权的工作命题：显式约束缺失时，被上下文激活且索引频率更高的文化模式会获得局部定义权。完整记录见 `S05-context-geo-attention-result.md`。
 
+### 导出视频
+
+- [`results/media/FQWT-E3-through-S05-full-timeline.mp4`](results/media/FQWT-E3-through-S05-full-timeline.mp4)：包含 S01–S05 及保留对照样本的完整时间线导出，约 153.88 秒，13,463,893 bytes。
+- SHA-256：`B8AE27792E33B777240DD5945D6365619A7C3910754427DD73DEA697050878C2`
+- S05 观察区间：`00:01:11.96–00:01:24.00`。
+
 ## English summary
 
 E3 expands the validated N10–N12 pilot to the complete final chapter. The chapter is divided into eight continuous live-action units of about 12 seconds each. The validated E2 clip is reused as S06, leaving seven new generations. Hard facts, identity, dialogue intent, and causal order are machine-scored; psychological age, implication, relational distance, and complex emotion remain under author adjudication. Text is added only during editing to prevent generated-character corruption.
