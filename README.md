@@ -17,3 +17,24 @@ The long-term objective is to establish a reusable framework that connects mathe
 Abstract to Reality
 
 From Mathematical Structures to Computational Understanding.
+
+
+## Sub-project: ROS2 Lingxi Embedded Development
+
+[`ros2-lingxi/`](ros2-lingxi/README.md) applies the lab's cross-domain mapping methodology to robotics. It studies the ROS1→ROS2 architectural evolution as a dynamic process and maps it onto intuitive physical and governance structures:
+
+| Mapping layer | ROS1 | ROS2 |
+| --- | --- | --- |
+| Physics — gravity | Solar system: planets bound by the sun (Master) | Centrifugal evolution toward a centerless multi-body equilibrium, ΣF ≈ 0 |
+| Thermodynamics | Low disorder, center-ordered | Entropy S increases monotonically (energy conserved, disorder grows) |
+| Architecture — governance (topological isomorphism) | Centralized topology: single point of arbitration | Distributed topology: peer autonomy, localized faults, modular replacement |
+
+This governance analogy is a **topological isomorphism** only (centralized ↔ distributed), corresponding technically to "centralized discovery ↔ distributed discovery". It does not refer to any real-world political system, nor does it imply "zero dependency" — nodes still collaborate through explicit interfaces.
+
+Contents:
+
+- [`ros2-lingxi/README.md`](ros2-lingxi/README.md) — dance node overview, cross-domain mapping, defense notes
+- [`ros2-lingxi/docs/ROS1-to-ROS2-Evolution-Model.md`](ros2-lingxi/docs/ROS1-to-ROS2-Evolution-Model.md) — the formal evolution model, including the embedded-system boundary case study
+- [`ros2-lingxi/demos/ros1-to-ros2-gravity-evolution.html`](ros2-lingxi/demos/ros1-to-ros2-gravity-evolution.html) — interactive animated demo of the gravity-based evolution
+
+> The defense video is intentionally not published because it contains identifiable faces. Only a text transcript of the on-site remarks is kept in the project README and the evolution model document.
