@@ -28,6 +28,7 @@ From Mathematical Structures to Computational Understanding.
 
 ## Interactive demos
 
+- [Human × AI Light–Shadow Decision Axis](demos/human-ai-light-shadow-model/README.md) — a *Feng Qi Wu Tong* literary-engineering subproject that visualizes why AI users must retain independent judgment, risk–benefit evaluation, veto power, and final decision authority.
 - [Context Gravity Spatial Model](demos/04_context_gravity/README.md) — probabilistic subspaces, partial-order dependencies, weighted connectivity, Matthew–siphon feedback, and constraint-gated path selection.
 - [Context Sovereignty: Polymorphic Regional Space](demos/05_context_sovereignty/README.md) — Lösch-inspired attention markets across oral/print, web/search, AI/Agent, and AI-drama settlement regimes.
 
