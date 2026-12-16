@@ -8,6 +8,9 @@
 
 配套两个动态演示：
 
+> **推荐入口｜[在线动态多拟态实验台（GitHub Pages，点击即运行）](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/ros2-lingxi/demos/ros-evolution-polymorphic-demo.html)**  
+> 引力场、势差场、双视图与融合场共用 16 秒实时演化时间轴；无需下载、录屏或二次转码。
+
 **1. 万有引力演化**（中心化 → 多体平衡，叠加熵增）
 - **视频版（可直接在 GitHub 播放）**：[ros1-to-ros2-gravity-evolution.mp4](demos/ros1-to-ros2-gravity-evolution.mp4) — 16 秒完整演绎三阶段演化
 - **交互版（HTML）**：[ros1-to-ros2-gravity-evolution.html](demos/ros1-to-ros2-gravity-evolution.html) — 可暂停、重置、拖动进度条逐帧查看
