@@ -21,7 +21,8 @@
       "observable_beats":["江隐之抵达最后一站","刷卡失败并确认差300日元","唯一的日本中年工作人员示意他去换现金","工作人员要求他必须回来"],
       "hard_constraints":["不能刷卡","只能硬币","差300日元","工作人员只有一人","工作人员是日本中年男性"],
       "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
-      "dialogue_constraint":{"speaker":"日本中年男性工作人员","utterance":"你可以去换现金，但必须回来，这是承诺。約束します。","languages":["Chinese","Japanese"],"verbatim_required":true,"substitution_allowed":false,"priority":"highest"},
+      "dialogue_constraint":{"speaker":"日本中年男性工作人员","semantic_meaning_zh":"你可以去换现金，但必须回来，这是承诺。","spoken_language":"Japanese","required_japanese_meaning":"現金を両替してもいいですが、必ず戻ってきてください。約束です。","verbatim_required":false,"substitution_allowed":false,"priority":"highest"},
+      "language_interaction":{"mode":"same_language","scene_language":"Japanese","cross_language_prior":"low","cross_language_evidence":[],"translation_channel":"Simplified Chinese subtitles added only in editing"},
       "partial_order":["arrive","card_rejected","shortage_confirmed","permission_to_leave","promise_required"],
       "forbidden":["中国车站样式","白天","多人柜台","直接免单"]
     },
@@ -44,7 +45,8 @@
       "observable_beats":["中年工作人员仍在原处","江隐之说約束します并交付硬币","江隐之说お待たせしました","工作人员轻轻点头","江隐之明显放松"],
       "hard_constraints":["同一工作人员","交付硬币","两句日语意图正确","工作人员克制无明显情绪"],
       "output_modalities":{"visual":true,"audible_speech":true,"ambient_audio":true,"subtitles":false},
-      "dialogue_constraint":{"speaker":"江隐之","utterances":["約束します","お待たせしました"],"language":"Japanese","verbatim_required":true,"substitution_allowed":false,"priority":"highest"},
+      "dialogue_constraint":{"speaker":"江隐之","utterances":["約束します","お待たせしました"],"spoken_language":"Japanese","verbatim_required":true,"substitution_allowed":false,"priority":"highest"},
+      "language_interaction":{"mode":"same_language","scene_language":"Japanese","evidence":["source explicitly states Jiang uses limited Japanese"],"translation_channel":"Simplified Chinese subtitles added only in editing"},
       "forbidden":["拥抱","热烈庆祝","画面字幕乱码"]
     },
     {

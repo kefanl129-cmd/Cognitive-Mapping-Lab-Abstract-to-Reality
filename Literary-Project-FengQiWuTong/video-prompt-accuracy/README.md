@@ -66,6 +66,25 @@
 
 因此对白至少拆成三个独立指标：语义意图、可听声音实现、说话者对齐。要求逐字说出时再测量台词准确率。
 
+### 语种交互与贝叶斯先验
+
+同语种交互是默认高先验事件；陌生人物之间的跨语种直接交流是低先验事件。结构化 Prompt 不得因为原文用中文记录对白，就推断外国角色实际说中文。中文可能只是作者对外语对白的语义转写。
+
+设 `H_same` 为同语种交互，`H_cross` 为跨语种交互，证据为 `E`：
+
+```text
+P(H_cross | E) ∝ P(E | H_cross) × P(H_cross)
+```
+
+默认 `P(H_cross)` 较低。只有存在明确证据时，才允许提高跨语种交互的后验概率：
+
+- 角色被声明具备对应外语能力；
+- 剧情明确发生语码切换；
+- 存在翻译者、字幕、翻译设备或共同第三语言；
+- 原文明确说明角色实际使用该语种，而非仅做语义翻译。
+
+缺少上述证据时，地点与角色身份决定现场口语；源文本的中文释义进入后期字幕轨，不进入外国角色的口语轨。任何未经先验支持的跨语种对白均标记为 `UNSUPPORTED_CROSS_LANGUAGE_INTERACTION`。即使音轨、口型和对白语义均正确，端到端样本仍失败。
+
 软语境用于判断文学转译：
 
 - 情绪方向与强度
@@ -126,6 +145,10 @@ The product exposes weak links in the serial pipeline; it does not imply statist
 ### Output-modality constraint
 
 Preserving dialogue intent visually is not equivalent to generating spoken dialogue. Each scene must declare whether visual output, audible speech, ambient audio, and subtitles are required. If audible speech is required, the speaker, wording, language, verbatim requirement, and permitted substitutes must be explicit. Gesture, narration, or subtitles cannot satisfy a declared character-speech constraint.
+
+### Language-interaction prior
+
+Same-language interaction is the default high-prior event. Direct cross-language interaction between strangers has a low prior and requires explicit evidence: multilingual ability, code-switching context, an interpreter, subtitles, a translation device, or a shared third language. Source-language narration may be a semantic translation rather than the language actually spoken by a character. Unsupported cross-language speech is a critical failure even when audio, lip motion, and dialogue intent are otherwise correct.
 
 ### Minimal Experiment
 

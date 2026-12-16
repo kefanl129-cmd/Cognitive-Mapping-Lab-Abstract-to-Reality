@@ -46,5 +46,16 @@
     "invalid_substitutes":["gesture","facial expression","camera implication","narration","subtitle"],
     "visual_text_prohibition_does_not_disable_audio":true,
     "capability_failure_rule":"if the generator cannot produce reliable audible speech, record MODEL_AUDIO_CAPABILITY_GAP and do not mark dialogue as realized"
+  },
+  "language_interaction_policy": {
+    "default":"same-language interaction",
+    "cross_language_prior":"low",
+    "bayesian_gate":"P(H_cross|E) proportional to P(E|H_cross) times P(H_cross)",
+    "required_evidence":["declared multilingual ability","explicit code switching","interpreter","translation device","shared third language"],
+    "source_translation_rule":"Chinese prose may encode dialogue meaning and does not by itself prove that a Japanese character speaks Chinese",
+    "narita_scene_language":"Japanese",
+    "jiang_comprehension":"limited Japanese supported by the source",
+    "translation_display":"Simplified Chinese may be added later as manually verified subtitles",
+    "critical_failure":"UNSUPPORTED_CROSS_LANGUAGE_INTERACTION"
   }
 }

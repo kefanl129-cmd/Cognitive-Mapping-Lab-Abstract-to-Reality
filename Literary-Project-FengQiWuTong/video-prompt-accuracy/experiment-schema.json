@@ -20,6 +20,16 @@
       "ambient_audio": false,
       "subtitles": false
     },
+    "language_interaction": {
+      "mode": "same_language_or_cross_language",
+      "scene_language": "",
+      "speaker_language_profile": {},
+      "listener_language_profile": {},
+      "cross_language_prior": "low_by_default",
+      "cross_language_evidence": [],
+      "translation_channel": "none_or_subtitle_or_interpreter_or_device",
+      "posterior_authorized": false
+    },
     "dialogue_constraints": []
   },
   "generation": {
@@ -50,6 +60,7 @@
       "audible_speech_realization": null,
       "speaker_alignment": null,
       "dialogue_verbatim_accuracy": null,
+      "language_interaction_plausibility": null,
       "emotion": null,
       "continuity": null,
       "forbidden_content": null

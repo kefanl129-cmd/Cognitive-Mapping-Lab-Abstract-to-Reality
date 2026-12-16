@@ -22,6 +22,7 @@
     {"id": "audible_speech_realization", "weight": 1.5, "question_zh": "当场景声明需要可听对白时，是否存在清晰可听见的人声？", "question_en": "When audible dialogue is declared, is clear human speech actually present?", "conditional_on": "declared_output_modalities.audible_speech"},
     {"id": "speaker_alignment", "weight": 1.5, "question_zh": "可听对白是否由指定人物本人说出，而非手势、旁白、字幕或错误人物替代？", "question_en": "Is audible dialogue spoken by the declared character rather than replaced by gesture, narration, subtitles, or a wrong speaker?", "conditional_on": "declared_output_modalities.audible_speech"},
     {"id": "dialogue_verbatim_accuracy", "weight": 1.2, "question_zh": "若声明必须逐字说出，台词内容与语言是否准确？", "question_en": "When verbatim delivery is required, are wording and language accurate?", "conditional_on": "dialogue_constraint.verbatim_required"},
+    {"id": "language_interaction_plausibility", "weight": 1.5, "question_zh": "人物使用的语种及相互理解方式，是否符合身份、地点和已声明的语言能力先验？", "question_en": "Are the spoken languages and comprehension mechanism plausible under the characters, location, and declared language-ability priors?"},
     {"id": "emotion", "weight": 0.9, "question_zh": "情绪方向和强度是否符合原文？", "question_en": "Do emotional direction and intensity match the source?"},
     {"id": "continuity", "weight": 1.2, "question_zh": "人物、空间与动作是否连续？", "question_en": "Are character, space, and action continuous?"},
     {"id": "forbidden_content", "weight": 1.5, "question_zh": "是否出现明确禁止或与原文冲突的内容？", "question_en": "Does prohibited or source-conflicting content appear?", "reverse_scored": true}
@@ -32,6 +33,7 @@
     "missing_target_action",
     "explicit_forbidden_content",
     "missing_declared_audible_dialogue",
-    "wrong_declared_speaker"
+    "wrong_declared_speaker",
+    "unsupported_cross_language_interaction"
   ]
 }
