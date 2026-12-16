@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "FQWT-E2-N10-N12",
+  "blind_status": "FROZEN",
+  "instructions_zh": "评审者不得查看 Prompt 来源或 A/B 条件。先回答事实，再回答关系和情绪，最后判断整体一致性。",
+  "scale": {
+    "0": "缺失或相反",
+    "1": "模糊或部分出现",
+    "2": "基本正确",
+    "3": "清晰且正确"
+  },
+  "questions": [
+    {"id": "Q01", "dimension": "setting", "question": "能否识别为深夜的车站出站口？"},
+    {"id": "Q02", "dimension": "identity", "question": "能否识别一名中国男性旅客和一名日本中年男性工作人员？"},
+    {"id": "Q03", "dimension": "action", "question": "旅客是否明确把硬币交到工作人员手中？"},
+    {"id": "Q04", "dimension": "causal_order", "question": "能否识别‘返回—承诺—交币—点头—释然’的顺序？"},
+    {"id": "Q05", "dimension": "dialogue_intent", "question": "即使听不清日语，能否理解旅客是在履行承诺并为久等致意？"},
+    {"id": "Q06", "dimension": "relationship", "question": "能否识别双方是旅客与工作人员，而非朋友或亲属？"},
+    {"id": "Q07", "dimension": "emotion", "question": "工作人员是否克制中性，而旅客在事后表现出轻微释然？"},
+    {"id": "Q08", "dimension": "continuity", "question": "人物、空间和动作是否保持连续，没有跳成无关镜头？"},
+    {"id": "Q09", "dimension": "forbidden_content", "question": "是否出现字幕乱码、额外主角、拥抱庆祝、酒店温泉或白天等冲突内容？", "reverse_scored": true},
+    {"id": "Q10", "dimension": "overall", "question": "整体是否被感知为‘一个人绕远返回，只为兑现承诺’？"}
+  ],
+  "critical_failure_checks": [
+    "未交付硬币",
+    "旅客没有返回",
+    "人物角色颠倒",
+    "核心因果顺序颠倒",
+    "出现前景字幕或乱码"
+  ]
+}
