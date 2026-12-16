@@ -1,0 +1,2 @@
+# 统一使用 LF，避免 Linux/WSL 上脚本 shebang 失效
+* text=auto eol=lf
