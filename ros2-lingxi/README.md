@@ -4,7 +4,12 @@
 
 > 仅在灵犀 X2 真机上验证。运行前请务必阅读[安全须知](#安全须知)。
 
-本项目隶属于 Cognitive Mapping Lab 的「ROS2 灵犀嵌入式二次开发」子项目。配套理论研究见 [ROS1→ROS2 操作系统动态演化模型](docs/ROS1-to-ROS2-Evolution-Model.md)；配套的万有引力演化动态演示见 [demos/ros1-to-ros2-gravity-evolution.html](demos/ros1-to-ros2-gravity-evolution.html)。
+本项目隶属于 Cognitive Mapping Lab 的「ROS2 灵犀嵌入式二次开发」子项目。配套理论研究见 [ROS1→ROS2 操作系统动态演化模型](docs/ROS1-to-ROS2-Evolution-Model.md)。
+
+配套的万有引力演化演示提供两种形式：
+
+- **视频版（可直接在 GitHub 播放）**：[ros1-to-ros2-gravity-evolution.mp4](demos/ros1-to-ros2-gravity-evolution.mp4) — 16 秒完整演绎三阶段演化，点开链接即可在线观看
+- **交互版（HTML）**：[ros1-to-ros2-gravity-evolution.html](demos/ros1-to-ros2-gravity-evolution.html) — 可暂停、重置、拖动进度条逐帧查看任意阶段
 
 ## 跨学科映射
 
@@ -47,7 +52,8 @@ ros2-lingxi/
 ├── docs/
 │   └── ROS1-to-ROS2-Evolution-Model.md   # ROS1→ROS2 动态演化模型（文档骨架）
 └── demos/
-    └── ros1-to-ros2-gravity-evolution.html  # 万有引力演化动态 demo（跨学科映射）
+    ├── ros1-to-ros2-gravity-evolution.mp4   # 演化演示视频版（GitHub 在线可播放）
+    └── ros1-to-ros2-gravity-evolution.html  # 演化演示交互版（跨学科映射）
 ```
 
 官方 SDK `aimdk-aarch64-a424add7-artifacts/`、`build/`、`install/`、`log/` 均不入库，作为外部依赖单独安装。
