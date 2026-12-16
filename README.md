@@ -38,3 +38,10 @@ Contents:
 - [`ros2-lingxi/demos/ros1-to-ros2-gravity-evolution.html`](ros2-lingxi/demos/ros1-to-ros2-gravity-evolution.html) — interactive animated demo of the gravity-based evolution
 
 > The defense video is intentionally not published because it contains identifiable faces. Only a text transcript of the on-site remarks is kept in the project README and the evolution model document.
+
+
+## Sub-project: Economic Spatial Order
+
+[economic-spatial-order/](economic-spatial-order/README.md) is the next structurally aligned sub-project. It transfers the lab's workflow—state space, transition mechanism, constraint calibration, and live visualization—from software architecture to regional economic networks.
+
+Its initial focus is the evolution from single-center attraction to multi-center potential gradients and sustained non-equilibrium flows. The project distinguishes Lösch's self-organizing central-place network from Myrdal-style cumulative causation, and treats Δp as a model variable requiring empirical calibration rather than literal physical pressure.
