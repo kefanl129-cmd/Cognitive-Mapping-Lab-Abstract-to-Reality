@@ -1,5 +1,16 @@
 # 灵犀 X2 机器人舞蹈编排
 
+## 三个项目入口：可拆开，也可融合
+
+| 项目 | 简单描述 | 在线 Demo | 项目说明 |
+| --- | --- | --- | --- |
+| ROS1→ROS2 动态系统 | **宏观空间、增量博弈**：从 ROS1 的高并发、熵增与死锁风险演化到 ROS2 的分布式动态平衡。 | [打开 ROS Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/ros2-lingxi/demos/ros-evolution-polymorphic-demo.html) | [ROS 子项目](https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/ros2-lingxi) |
+| 注意力空间博弈 | **微观空间、存量博弈**：有限注意力在 C/S/J 与混合人格间持续重分配。 | [打开注意力 Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/attention-spatial-polymorphic-game/) | [注意力子项目](https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/attention-spatial-polymorphic-game) |
+| ROS × 注意力融合系统 | **宏观—微观共演化**：宏观改变容量与边界，微观拥塞和退出反向生成系统熵。 | [打开融合 Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/macro-micro-coevolution/) | [融合项目](https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/macro-micro-coevolution) |
+
+**拆开时**，两个子项目都有完整理论和独立 Demo；**融合时**，二者通过 `K / regulation / ambiguity / congestion / entropy` 状态接口耦合。
+
+
 > **项目状态：已收官（2026-12-16）**  
 > 代码、演化模型与 GitHub Pages 动态多拟态实验台构成最终交付。后续结构一致的研究转入 [经济空间秩序](../economic-spatial-order/README.md) 子项目。
 
