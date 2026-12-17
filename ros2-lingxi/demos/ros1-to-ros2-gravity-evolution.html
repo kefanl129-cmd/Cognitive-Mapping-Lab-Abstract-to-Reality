@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROS1 → ROS2 万有引力演化模型</title>
+<style>
+  :root{
+    --bg:#faf9f6; --card:#ffffff; --line:#e3e0d8; --line2:#cfcbc0;
+    --ink:#2c2c2a; --muted:#6b6961;
+    --amber:#ba7517; --amber-l:#fae7c7;
+    --teal:#0f6e56; --teal-l:#dff3ec;
+    --purple:#7f77dd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
+  header h1{font-size:20px;font-weight:600;margin:0 0 4px}
+  header p{margin:0;color:var(--muted);font-size:13px}
+  .badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;
+    background:var(--teal-l);color:var(--teal);margin-left:8px;vertical-align:2px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:18px}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  canvas{display:block;width:100%;height:auto}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .phase{font-size:13px;color:var(--muted)}
+  .phase b{display:block;font-size:17px;color:var(--ink);font-weight:600;margin-top:2px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+  .sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .sec h3{font-size:12px;letter-spacing:.06em;color:var(--muted);margin:0 0 8px;font-weight:600}
+  .meter{height:8px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+  .meter i{display:block;height:100%;width:0;background:var(--purple);transition:width .1s linear}
+  .entval{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  td{padding:5px 0;vertical-align:top;border-bottom:1px dashed var(--line)}
+  td:first-child{color:var(--muted);width:46%}
+  .note{font-size:12px;color:var(--muted);background:var(--bg);border-radius:8px;padding:9px 10px;margin-top:10px}
+  .controls{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  button{font:inherit;border:1px solid var(--line2);background:var(--card);color:var(--ink);
+    padding:7px 15px;border-radius:8px;cursor:pointer}
+  button:hover{border-color:var(--teal);color:var(--teal)}
+  input[type=range]{flex:1;min-width:180px;accent-color:var(--teal)}
+  .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:-6px}
+  footer{margin-top:18px;font-size:12px;color:var(--muted)}
+  footer code{background:var(--bg);padding:1px 5px;border-radius:4px}
+  @media(max-width:820px){.main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ROS1 → ROS2 万有引力演化模型 <span class="badge">跨学科动态 Demo</span></h1>
+    <p>太阳系中心约束 → 离心演化 → 无中心多体平衡 · 叠加熵增可视化 · 治理结构拓扑同构</p>
+  </header>
+
+  <div class="main">
+    <div class="stage"><canvas id="cv" width="720" height="480"></canvas></div>
+
+    <aside class="panel">
+      <div class="phase">
+        当前阶段
+        <b id="phaseName"><span class="dot" style="background:var(--amber)"></span>ROS1 · 中心化太阳系</b>
+      </div>
+      <div class="sec">
+        <h3>系统熵 S</h3>
+        <div class="meter"><i id="entBar"></i></div>
+        <div class="entval">S = <span id="entVal">0.00</span> · 无序度随演化递增</div>
+        <div class="note">只要系统未处于死寂（无能量流动），熵增不可避免。它与能量守恒并不矛盾：守恒的是能量总量，增长的是能量的无序度。</div>
+      </div>
+      <div class="sec">
+        <h3>物理 ↔ 架构 映射</h3>
+        <table>
+          <tr><td>太阳 / 万有引力</td><td>ROS Master 中心仲裁</td></tr>
+          <tr><td>行星受太阳约束</td><td>节点依赖中心发现</td></tr>
+          <tr><td>离心运动</td><td>模块解耦、脱离中心</td></tr>
+          <tr><td>多体互相约束</td><td>DDS 分布式发现</td></tr>
+          <tr><td>内力 ΣF ≈ 0</td><td>低耦合动态平衡</td></tr>
+          <tr><td>熵增</td><td>演化不可逆、持续耗能</td></tr>
+        </table>
+      </div>
+      <div class="sec">
+        <h3>治理结构拓扑同构（历史同构性）</h3>
+        <table>
+          <tr><td>中心化仲裁</td><td>中央集权式拓扑：依赖单一中心，改一处需全盘重构</td></tr>
+          <tr><td>分布式制衡</td><td>分权制衡式拓扑：节点对等，故障局部化、按块替换</td></tr>
+          <tr><td>演化方向</td><td>中心化 → 分权，与架构史同构</td></tr>
+        </table>
+        <div class="note">治理结构仅作<strong>拓扑同构</strong>类比（中心化 ↔ 分权），对应"中心化发现 ↔ 分布式发现"；不指向任何现实制度形态，也不意味着"零依赖"——节点仍通过显式接口相互协作。</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="controls">
+    <button id="play">暂停</button>
+    <button id="reset">重置</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0">
+    <span id="pct" style="font-variant-numeric:tabular-nums;min-width:44px">0%</span>
+  </div>
+  <div class="ticks"><span>ROS1 太阳系</span><span>离心演化</span><span>ROS2 多体平衡</span></div>
+
+  <footer>
+    对应文档：<code>docs/ROS1-to-ROS2-Evolution-Model.md</code> ·
+    状态空间 Sₜ = ⟨Tₜ, Nₜ, Qₜ, Gₜ⟩ 的可视化演绎。此模型为架构拓扑类比，不指向任何现实制度形态。
+  </footer>
+</div>
+
+<script>
+(function(){
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  var W = 720, H = 480, CX = 360, CY = 240;
+
+  function fitDPR(){
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.height = (H * (cv.clientWidth / W)) + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  var SUN = {name:'Master', color:'#ba7517', r:24, orbit:0, w:0, ph:0};
+  var PLANETS = [
+    {name:'N1', color:'#85b7eb', r:11, orbit:62,  w:0.95, ph:0.2},
+    {name:'N2', color:'#b5d4f4', r:10, orbit:92,  w:0.72, ph:1.7},
+    {name:'N3', color:'#9fe1cb', r:12, orbit:122, w:0.55, ph:3.0},
+    {name:'N4', color:'#5dcaa5', r:10, orbit:152, w:0.42, ph:4.4},
+    {name:'N5', color:'#fac775', r:11, orbit:182, w:0.32, ph:5.6},
+    {name:'N6', color:'#ef9f27', r:9,  orbit:212, w:0.25, ph:2.3}
+  ];
+  var BODIES = [SUN].concat(PLANETS);
+  var RING_R = 168;
+
+  var particles = [];
+  for(var i=0;i<70;i++){
+    particles.push({a:Math.random()*Math.PI*2, rf:Math.random(), sp:0.4+Math.random()*1.2});
+  }
+
+  var p = 0, playing = true, speed = 1, tGlobal = 0, last = performance.now();
+
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+  function smooth(v){v=clamp(v,0,1);return v*v*(3-2*v);}
+  function blend(e,a,b){return a+(b-a)*e;}
+
+  // e: 0 = pure ROS1, 1 = pure ROS2
+  function evolution(p){
+    if(p < 0.35) return 0;
+    if(p > 0.70) return 1;
+    return smooth((p-0.35)/(0.70-0.35));
+  }
+
+  function bodyPos(b, idx, e){
+    var a1 = b.w * tGlobal + b.ph;
+    var x1 = CX + Math.cos(a1) * b.orbit;
+    var y1 = CY + Math.sin(a1) * b.orbit * 0.86;
+    var a2 = (Math.PI*2*idx/BODIES.length) + tGlobal*0.10;
+    var x2 = CX + Math.cos(a2) * RING_R;
+    var y2 = CY + Math.sin(a2) * RING_R * 0.86;
+    return {x:blend(e,x1,x2), y:blend(e,y1,y2)};
+  }
+
+  function drawGrid(){
+    ctx.strokeStyle = '#efede6'; ctx.lineWidth = 1;
+    for(var x=0;x<=W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(var y=0;y<=H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  }
+
+  function drawEntropy(e, p){
+    var spread = 12 + p*210;
+    for(var i=0;i<particles.length;i++){
+      var q = particles[i];
+      var a = q.a + tGlobal*0.06*q.sp;
+      var r = q.rf*spread;
+      var x = CX + Math.cos(a)*r;
+      var y = CY + Math.sin(a)*r*0.86;
+      ctx.fillStyle = 'rgba(127,119,221,'+(0.10+0.22*e)+')';
+      ctx.beginPath();ctx.arc(x,y,1.6,0,Math.PI*2);ctx.fill();
+    }
+  }
+
+  function label(text,x,y,color,align){
+    ctx.fillStyle = color || '#6b6961';
+    ctx.font = '12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.textAlign = align || 'left';
+    ctx.fillText(text,x,y);
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    drawGrid();
+    var e = evolution(p);
+    drawEntropy(e,p);
+
+    var pos = BODIES.map(function(b,i){return bodyPos(b,i,e);});
+
+    // ROS1 gravity lines (fade out)
+    if(e < 0.98){
+      ctx.save();ctx.globalAlpha = 1-e;
+      ctx.strokeStyle = '#ba7517';ctx.setLineDash([5,5]);ctx.lineWidth = 1;
+      for(var i=1;i<pos.length;i++){
+        ctx.beginPath();ctx.moveTo(CX,CY);ctx.lineTo(pos[i].x,pos[i].y);ctx.stroke();
+      }
+      ctx.setLineDash([]);ctx.restore();
+    }
+
+    // ROS2 mutual constraint lines (fade in), neighbor ring
+    if(e > 0.02){
+      ctx.save();ctx.globalAlpha = e;
+      ctx.strokeStyle = '#0f6e56';ctx.lineWidth = 1.4;
+      for(var i=0;i<pos.length;i++){
+        var j = (i+1)%pos.length;
+        ctx.beginPath();ctx.moveTo(pos[i].x,pos[i].y);ctx.lineTo(pos[j].x,pos[j].y);ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // sun
+    ctx.save();ctx.globalAlpha = 1-e*0.85;
+    var g = ctx.createRadialGradient(CX,CY,2,CX,CY,SUN.r*2.4);
+    g.addColorStop(0,'#fac775');g.addColorStop(1,'rgba(250,199,117,0)');
+    ctx.fillStyle = g;ctx.beginPath();ctx.arc(CX,CY,SUN.r*2.4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle = '#ba7517';ctx.beginPath();ctx.arc(CX,CY,SUN.r*(1-e*0.5),0,Math.PI*2);ctx.fill();
+    ctx.restore();
+
+    // bodies
+    for(var i=0;i<BODIES.length;i++){
+      var b = BODIES[i], q = pos[i];
+      ctx.fillStyle = b.color;
+      ctx.beginPath();ctx.arc(q.x,q.y,b.r,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle = 'rgba(44,44,42,0.25)';ctx.lineWidth = 0.5;ctx.stroke();
+      if(i>0) label(b.name,q.x+b.r+4,q.y+4,'#6b6961');
+    }
+
+    // force-balance annotation in ROS2 phase
+    if(e > 0.55){
+      ctx.save();ctx.globalAlpha = (e-0.55)/0.45;
+      ctx.fillStyle = '#0f6e56';
+      ctx.font = '13px -apple-system,"PingFang SC",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('多力平衡 · 系统内力 ΣF ≈ 0', CX, 34);
+      ctx.font = '11px -apple-system,"PingFang SC",sans-serif';
+      ctx.fillText('分权制衡 · 节点对等自治 · 故障局部化 · 按块替换', CX, 52);
+      ctx.restore();
+    } else if(e < 0.45){
+      ctx.save();ctx.globalAlpha = 1-e/0.45;
+      ctx.fillStyle = '#ba7517';
+      ctx.font = '13px -apple-system,"PingFang SC",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('太阳（Master）中心约束 · 行星绕行', CX, 34);
+      ctx.font = '11px -apple-system,"PingFang SC",sans-serif';
+      ctx.fillText('中央集权式拓扑 · 单点决策 · 改一处牵动全局', CX, 52);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#7f77dd';
+      ctx.font = '13px -apple-system,"PingFang SC",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('离心运动 · 中心引力衰退，轨道扩张', CX, 34);
+      ctx.font = '11px -apple-system,"PingFang SC",sans-serif';
+      ctx.fillText('权力下放 · 解耦过渡', CX, 52);
+    }
+
+    updatePanel(e);
+  }
+
+  var phaseName = document.getElementById('phaseName');
+  var entBar = document.getElementById('entBar');
+  var entVal = document.getElementById('entVal');
+  var scrub = document.getElementById('scrub');
+  var pct = document.getElementById('pct');
+  var playBtn = document.getElementById('play');
+
+  function updatePanel(e){
+    var color, name;
+    if(e < 0.05){color='var(--amber)';name='ROS1 · 中心化太阳系';}
+    else if(e > 0.95){color='var(--teal)';name='ROS2 · 无中心多体平衡';}
+    else {color='var(--purple)';name='演化中 · 离心脱离中心';}
+    phaseName.innerHTML = '<span class="dot" style="background:'+color+'"></span>'+name;
+    var s = Math.round(p*100)/100;
+    entBar.style.width = (p*100)+'%';
+    entVal.textContent = s.toFixed(2);
+    pct.textContent = Math.round(p*100)+'%';
+    if(playing) scrub.value = Math.round(p*1000);
+  }
+
+  function loop(now){
+    var dt = Math.min(0.05,(now-last)/1000); last = now;
+    if(playing){
+      tGlobal += dt*speed;
+      p += dt*speed/16;
+      if(p>1){p=0;tGlobal=0;}
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  playBtn.addEventListener('click',function(){
+    playing = !playing;
+    playBtn.textContent = playing ? '暂停' : '播放';
+    last = performance.now();
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    p=0;tGlobal=0;scrub.value=0;playing=true;playBtn.textContent='暂停';last=performance.now();
+  });
+  scrub.addEventListener('input',function(){
+    p = parseInt(scrub.value,10)/1000;
+    playing=false;playBtn.textContent='播放';
+  });
+
+  window.addEventListener('resize',fitDPR);
+  fitDPR();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
