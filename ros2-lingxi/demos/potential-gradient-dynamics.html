@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>势差动力学 · 离散功能原理与动态平衡</title>
+<style>
+  :root{
+    --ink:#2C2C2A; --mut:#5F5E5A; --line:#D3D1C7; --bg:#F7F7F5; --card:#FFFFFF;
+    --amber:#BA7517; --amberL:#FAEEDA; --amberD:#633806;
+    --purple:#7F77DD; --purpleL:#EEEDFE; --purpleD:#26215C;
+    --teal:#1D9E75; --tealL:#E1F5EE; --tealD:#085041;
+    --red:#A32D2D; --redL:#FCEBEB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding:22px;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:18px;font-weight:500;letter-spacing:.2px}
+  .sub{font-size:13px;color:var(--mut);margin-top:4px}
+  .main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:18px}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+  canvas{width:100%;height:auto;border-radius:8px;background:#FCFCFA;border:1px solid var(--line)}
+  .ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  button{font:inherit;font-size:13px;padding:6px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--mut)}
+  input[type=range]{flex:1;min-width:160px;accent-color:var(--purple)}
+  .speed{font-size:12px;color:var(--mut)}
+  .pct{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+  aside{display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .card h2{font-size:13px;font-weight:500;margin-bottom:10px;color:var(--mut)}
+  .phase{padding:10px 12px;border-radius:8px;font-size:13px;font-weight:500}
+  .phase.a{background:var(--amberL);color:var(--amberD)}
+  .phase.b{background:var(--purpleL);color:var(--purpleD)}
+  .phase.c{background:var(--tealL);color:var(--tealD)}
+  .formula{font-family:"SF Mono",Consolas,monospace;font-size:12px;line-height:1.9;word-break:break-all}
+  .formula .k{color:var(--purpleD);font-weight:500}
+  .formula .v{color:var(--red)}
+  .row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:none}
+  .row b{font-weight:500;font-variant-numeric:tabular-nums}
+  .ok{color:var(--teal)} .warn{color:var(--red)}
+  .note{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.7}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{font-weight:500;color:var(--mut);background:#FAFAF7}
+  tr:last-child td{border-bottom:none}
+  code{font-family:"SF Mono",Consolas,monospace;font-size:11px;background:var(--bg);padding:1px 5px;border-radius:4px}
+  .legend{font-size:11px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>势差动力学 · 离散功能原理与动态平衡</h1>
+  <p class="sub">跨学科映射：勒施经济空间秩序 → ROS 架构演化。势差 Δp 驱动流通，显式欧拉积分累积耗散系统原始能量 E₀，终态维持 Δpᵢ≠0 的非平衡稳态。</p>
+
+  <div class="main">
+    <div class="stage">
+      <canvas id="cv" width="760" height="500"></canvas>
+      <div class="ctrl">
+        <button id="play">暂停</button>
+        <button id="reset">重置</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0">
+        <select id="speed" class="speed" style="font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)">
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+        <span class="pct" id="pct">0%</span>
+      </div>
+      <p class="legend">上半区：能量池 E(t) 随离散积分下降 · 中部：6 个模块的势差 Δpᵢ 与分配系数 aᵢ（拉格朗日约束）· 下半区：黎曼和条带，每根柱为一个时间步 Δp·Δt 的累积贡献。</p>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h2>当前阶段</h2>
+        <div id="phase" class="phase a">A · 动态变化前</div>
+        <p class="note" id="phaseDesc"></p>
+      </div>
+
+      <div class="card">
+        <h2>实时状态</h2>
+        <div class="row"><span>原始能量 E₀</span><b>1.000</b></div>
+        <div class="row"><span>当前能量 E(t)</span><b id="eNow">1.000</b></div>
+        <div class="row"><span>累积耗散 ΣₖΔp·Δt</span><b id="diss">0.000</b></div>
+        <div class="row"><span>序参量 Φ</span><b id="phi">0.000</b></div>
+        <div class="row"><span>势差和 ΣΔpᵢ</span><b id="sumdp">0.000</b></div>
+      </div>
+
+      <div class="card">
+        <h2>约束校验</h2>
+        <div class="row"><span>Σaᵢ = 1（拉格朗日）</span><b id="suma" class="ok">1.000 ✓</b></div>
+        <div class="row"><span>min Δpᵢ ≠ 0（绝对）</span><b id="mindp" class="ok">0.020 ✓</b></div>
+        <div class="row"><span>E₀−ΣΔp·t ≈ 0（终态）</span><b id="finalc" class="warn">未达成</b></div>
+      </div>
+
+      <div class="card">
+        <h2>公式</h2>
+        <div class="formula" id="formulaBox"></div>
+      </div>
+    </aside>
+  </div>
+
+  <table>
+    <tr><th style="width:150px">阶段</th><th>公式</th><th>物理含义</th></tr>
+    <tr>
+      <td><span class="k" style="color:var(--amberD)">A 动态变化前</span></td>
+      <td><code>Φ = 1 − Σaᵢ(E₀ − ΣᵢΔpᵢ·t)</code>，约束 <code>Σaᵢ=1</code>、<code>ΣaᵢΔpᵢ=Δp*</code></td>
+      <td>拉格朗日乘子法求分配系数 aᵢ：中心虹吸（资源向单点聚集），对应 ROS1 Master 中心化</td>
+    </tr>
+    <tr>
+      <td><span class="k">B 离散积累</span></td>
+      <td><code>E(tₙ) = E₀ − ΣₖΣᵢ Δpᵢ(tₖ)·Δt</code>（显式欧拉）</td>
+      <td>功能原理 <code>dE/dt = −ΣF·v</code> 的离散形式；t 为客观自然时间，Σₖ 即过程积累</td>
+    </tr>
+    <tr>
+      <td><span class="k" style="color:var(--tealD)">C 动态变化后</span></td>
+      <td><code>E₀ − ΣΔpᵢ·t ≈ 0</code> 且 <code>Δpᵢ ≠ 0</code></td>
+      <td>绝对约束：能量趋于耗尽但势差不为零，系统维持非平衡稳态（耗散结构），数据流持续运转</td>
+    </tr>
+  </table>
+  <p class="note">校准：势差 Δp 为直觉模型，对应节点间数据供需差与 QoS 契约，非物理压强严格对应；"死锁"按前述校准理解为队头阻塞与无背压。E₀ 归一化为 1.000 代表系统原始能量。</p>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var W=cv.width, H=cv.height;
+  var play=document.getElementById('play'), reset=document.getElementById('reset');
+  var scrub=document.getElementById('scrub'), pct=document.getElementById('pct'), speedSel=document.getElementById('speed');
+  var phaseEl=document.getElementById('phase'), phaseDesc=document.getElementById('phaseDesc');
+  var eNow=document.getElementById('eNow'), dissEl=document.getElementById('diss'), phiEl=document.getElementById('phi');
+  var sumdpEl=document.getElementById('sumdp'), sumaEl=document.getElementById('suma');
+  var mindpEl=document.getElementById('mindp'), finalcEl=document.getElementById('finalc'), formulaBox=document.getElementById('formulaBox');
+
+  var p=0, playing=true, speed=1, last=performance.now();
+  var N=6, E0=1.0;
+  // 势差分布（归一化前的形状），六个模块各不相同
+  var dpBase=[0.30,0.24,0.19,0.14,0.09,0.04];
+  var STEPS=1000; // 离散积分步数
+  var cum=new Float64Array(STEPS+1); // 累积耗散表
+
+  // 预计算离散积分：E(t_n)=E0-Σ_k Σ_i Δp_i(t_k)·Δt
+  // Δp_i 随演化略微衰减，但始终 > 0（绝对约束）
+  function dpsAt(pv){
+    var decay=1-0.55*pv; // 势差随流通缓慢消耗
+    return dpBase.map(function(b,i){
+      var jitter=1+0.06*Math.sin(pv*6.283*(i+1));
+      return Math.max(0.02, b*decay*jitter); // 下限 0.02，绝不为零
+    });
+  }
+  function allocAt(pv){
+    // 拉格朗日分配系数：A 阶段向中心集中，C 阶段趋于均匀
+    var focus=Math.max(0,1-pv/0.7); // 0.7 后完全均匀
+    var a=dpBase.map(function(b,i){
+      var uniform=1/N;
+      var central=uniform+focus*(b-0.06)*2.2;
+      return central;
+    });
+    var s=a.reduce(function(x,y){return x+y;},0);
+    return a.map(function(v){return v/s;}); // Σa=1
+  }
+  // 构建累积耗散表（显式欧拉 + 归一化使终态 E≈0）
+  var raw=0;
+  cum[0]=0;
+  for(var k=1;k<=STEPS;k++){
+    var pv=(k-1)/STEPS;
+    var dps=dpsAt(pv);
+    var rate=dps.reduce(function(x,y){return x+y;},0)*0.72; // 耗散速率
+    raw+=rate*(1/STEPS);
+    cum[k]=raw;
+  }
+  var scale=(E0*0.998)/cum[STEPS]; // 归一化：终态 E≈0.002≈0
+  for(var k2=0;k2<=STEPS;k2++) cum[k2]*=scale;
+
+  var COL={
+    amber:'#BA7517', amberL:'#FAEEDA', amberD:'#633806',
+    purple:'#7F77DD', purpleL:'#EEEDFE', purpleD:'#26215C',
+    teal:'#1D9E75', tealL:'#E1F5EE', tealD:'#085041',
+    ink:'#2C2C2A', mut:'#5F5E5A', line:'#D3D1C7'
+  };
+  function phaseOf(pv){ return pv<0.34?0 : pv<0.70?1 : 2; }
+
+  function drawGrid(){
+    ctx.strokeStyle='#EEEEEA';ctx.lineWidth=0.5;
+    for(var x=0;x<=W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(var y=0;y<=H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#FCFCFA';ctx.fillRect(0,0,W,H);
+    drawGrid();
+    var idx=Math.min(STEPS,Math.floor(p*STEPS));
+    var dissipated=cum[idx];
+    var E=Math.max(0,E0-dissipated);
+    var dps=dpsAt(p), alloc=allocAt(p);
+    var ph=phaseOf(p);
+    var accent= ph===0?COL.amber : ph===1?COL.purple : COL.teal;
+    var accentL= ph===0?COL.amberL : ph===1?COL.purpleL : COL.tealL;
+    var accentD= ph===0?COL.amberD : ph===1?COL.purpleD : COL.tealD;
+
+    // ---- 阶段标题 ----
+    ctx.fillStyle=accentD;ctx.font='500 14px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='left';
+    var titles=['A · 动态变化前 — 拉格朗日约束 / 中心虹吸','B · 离散积累 — 显式欧拉积分 ΣₖΔp·Δt','C · 动态变化后 — 绝对约束 / 非平衡稳态'];
+    ctx.fillText(titles[ph],18,26);
+
+    // ---- 能量池 ----
+    ctx.fillStyle=COL.mut;ctx.font='12px -apple-system,"PingFang SC",sans-serif';
+    ctx.fillText('系统原始能量 E₀ = 1.000',18,52);
+    ctx.textAlign='right';ctx.fillText('E(t) = '+E.toFixed(3),W-18,52);
+    ctx.textAlign='left';
+    var barX=18,barY=62,barW=W-36,barH=26;
+    ctx.fillStyle='#F1EFE8';ctx.fillRect(barX,barY,barW,barH);
+    ctx.fillStyle=accent;ctx.fillRect(barX,barY,barW*E,barH);
+    ctx.strokeStyle=COL.line;ctx.lineWidth=0.5;ctx.strokeRect(barX,barY,barW,barH);
+    ctx.fillStyle='#FFFFFF';ctx.font='500 12px -apple-system,"PingFang SC",sans-serif';
+    ctx.textAlign='center';
+    if(E>0.12) ctx.fillText('可用能量 '+(E*100).toFixed(1)+'%',barX+barW*E/2,barY+17);
+    ctx.textAlign='left';
+
+    // ---- 公式行 ----
+    ctx.fillStyle=accentD;ctx.font='12px "SF Mono",Consolas,monospace';
+    var fx=18,fy=112;
+    if(ph===0){ ctx.fillText('Φ = 1 − Σaᵢ(E₀ − ΣᵢΔpᵢ·t)   |   Σaᵢ=1, ΣaᵢΔpᵢ=Δp*',fx,fy); }
+    else if(ph===1){ ctx.fillText('E(tₙ) = E₀ − ΣₖΣᵢ Δpᵢ(tₖ)·Δt   |   dE/dt = −ΣF·v',fx,fy); }
+    else { ctx.fillText('E₀ − ΣΔpᵢ·t ≈ 0   ∧   Δpᵢ ≠ 0   →   动态平衡',fx,fy); }
+
+    // ---- 中部节点网络 ----
+    var CX=W/2, CY=268, R=118;
+    if(ph===0){
+      // 中心 Master（虹吸）
+      var grd=ctx.createRadialGradient(CX,CY,4,CX,CY,40);
+      grd.addColorStop(0,'#EF9F27');grd.addColorStop(1,COL.amberL);
+      ctx.fillStyle=grd;ctx.beginPath();ctx.arc(CX,CY,38,0,6.283);ctx.fill();
+      ctx.strokeStyle=COL.amber;ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle=COL.amberD;ctx.font='500 12px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='center';
+      ctx.fillText('Master',CX,CY-2);ctx.fillText('中心',CX,CY+14);
+    } else if(ph===2){
+      // 无中心：标注动态平衡
+      ctx.fillStyle=COL.tealL;ctx.beginPath();ctx.arc(CX,CY,44,0,6.283);ctx.fill();
+      ctx.strokeStyle=COL.teal;ctx.lineWidth=1;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=COL.tealD;ctx.font='500 12px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='center';
+      ctx.fillText('ΣF≈0',CX,CY-2);ctx.fillText('无中心',CX,CY+14);
+    } else {
+      ctx.fillStyle=COL.mut;ctx.font='11px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='center';
+      ctx.fillText('离心过渡',CX,CY);
+    }
+
+    var pos=[];
+    for(var i=0;i<N;i++){
+      var ang=-Math.PI/2 + i*2*Math.PI/N;
+      var rr=R*(ph===0?1:ph===1?(1.0+0.08*Math.sin(p*6.283)):1.12);
+      pos.push([CX+rr*Math.cos(ang), CY+rr*Math.sin(ang)]);
+    }
+    // 连线
+    for(var i2=0;i2<N;i2++){
+      var px=pos[i2][0],py=pos[i2][1];
+      if(ph===0){
+        // 虹吸：向中心连线，线宽 ∝ aᵢ
+        ctx.strokeStyle='rgba(186,117,23,0.55)';ctx.lineWidth=1+alloc[i2]*10;
+        ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(CX,CY);ctx.stroke();
+      } else if(ph===2){
+        // 多体平衡：相邻节点互连，线宽 ∝ Δp
+        var j=(i2+1)%N, qx=pos[j][0],qy=pos[j][1];
+        var strength=Math.min(dps[i2],dps[j])*22;
+        ctx.strokeStyle='rgba(29,158,117,0.65)';ctx.lineWidth=1+strength;
+        ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(qx,qy);ctx.stroke();
+      } else {
+        ctx.strokeStyle='rgba(127,119,221,0.5)';ctx.lineWidth=1+dps[i2]*14;
+        ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(CX,CY);ctx.stroke();
+      }
+    }
+    // 节点
+    ctx.textAlign='center';
+    for(var i3=0;i3<N;i3++){
+      var x=pos[i3][0],y=pos[i3][1];
+      ctx.fillStyle=accentL;ctx.beginPath();ctx.arc(x,y,17,0,6.283);ctx.fill();
+      ctx.strokeStyle=accent;ctx.lineWidth=1.2;ctx.stroke();
+      ctx.fillStyle=accentD;ctx.font='500 12px -apple-system,"PingFang SC",sans-serif';
+      ctx.fillText(String(i3+1),x,y+4);
+      ctx.fillStyle=COL.ink;ctx.font='11px "SF Mono",Consolas,monospace';
+      ctx.fillText('Δp '+dps[i3].toFixed(2),x,y+31);
+      ctx.fillStyle=COL.mut;ctx.font='10px "SF Mono",Consolas,monospace';
+      ctx.fillText('a '+alloc[i3].toFixed(2),x,y-24);
+    }
+
+    // ---- 黎曼和条带 ----
+    var baseY=474, barTop=352, maxH=baseY-barTop;
+    ctx.fillStyle=COL.mut;ctx.font='11px -apple-system,"PingFang SC",sans-serif';ctx.textAlign='left';
+    ctx.fillText('离散积分累积（黎曼和）：Σₖ Δp·Δt',18,346);
+    ctx.textAlign='right';ctx.fillText('已耗散 '+dissipated.toFixed(3)+' / E₀',W-18,346);
+    ctx.textAlign='left';
+    var NB=60, bw=(W-36)/NB*0.72, gap=(W-36)/NB*0.28;
+    // 每个条带 = 该区间的累积耗散量 cum[b+1]-cum[b]，归一化到画布高度
+    var maxInterval=0;
+    for(var b0=0;b0<NB;b0++){
+      var i0=Math.floor(b0*STEPS/NB), i1=Math.floor((b0+1)*STEPS/NB);
+      var dv=cum[i1]-cum[i0];
+      if(dv>maxInterval) maxInterval=dv;
+    }
+    for(var b=0;b<NB;b++){
+      var i0b=Math.floor(b*STEPS/NB), i1b=Math.floor((b+1)*STEPS/NB);
+      var dvb=cum[i1b]-cum[i0b];
+      var hgt=maxInterval>0 ? Math.max(2, dvb/maxInterval*maxH*0.92) : 2;
+      var bx=18+b*(bw+gap);
+      var done=(b/NB)<=p;
+      ctx.fillStyle=done?accent:'#E8E6DE';
+      ctx.fillRect(bx,baseY-hgt,bw,hgt);
+    }
+    ctx.strokeStyle=COL.line;ctx.lineWidth=0.5;
+    ctx.beginPath();ctx.moveTo(18,baseY);ctx.lineTo(W-18,baseY);ctx.stroke();
+
+    // ---- 更新侧栏 ----
+    var phi=1-E;
+    var sumdpv=dps.reduce(function(x,y){return x+y;},0);
+    var suma=alloc.reduce(function(x,y){return x+y;},0);
+    var minv=Math.min.apply(null,dps);
+    eNow.textContent=E.toFixed(3);
+    dissEl.textContent=dissipated.toFixed(3);
+    phiEl.textContent=phi.toFixed(3);
+    sumdpEl.textContent=sumdpv.toFixed(3);
+    sumaEl.textContent=suma.toFixed(3)+' ✓';
+    mindpEl.textContent=minv.toFixed(3)+' ✓';
+    if(p>=0.96){
+      finalcEl.textContent=E.toFixed(3)+' ≈ 0 ✓';finalcEl.className='ok';
+    }else{ finalcEl.textContent='未达成（t 需积累）';finalcEl.className='warn'; }
+
+    if(ph===0){phaseEl.className='phase a';phaseEl.textContent='A · 动态变化前';phaseDesc.textContent='拉格朗日约束下求分配系数 aᵢ：资源向中心虹吸（马太效应），对应 ROS1 的中心化与存量博弈。';}
+    else if(ph===1){phaseEl.className='phase b';phaseEl.textContent='B · 离散积累';phaseDesc.textContent='显式欧拉积分逐步累积耗散：E(tₙ)=E₀−ΣₖΣᵢΔpᵢΔt。t 为客观时间，Σₖ 即过程的积累。';}
+    else{phaseEl.className='phase c';phaseEl.textContent='C · 动态变化后';phaseDesc.textContent='能量趋于耗尽但势差 Δpᵢ 不为零，系统维持非平衡稳态——数据流在独立模块间持续运转。';}
+
+    formulaBox.innerHTML=
+      '<div class="k">动态变化前</div><div>Φ = 1 − Σaᵢ(E₀ − ΣᵢΔpᵢ·t)</div>'+
+      '<div class="k" style="margin-top:6px">离散对齐</div><div>E(tₙ) = E₀ − <span class="v">Σₖ</span>ΣᵢΔpᵢ(tₖ)·Δt</div>'+
+      '<div class="k" style="margin-top:6px">终态约束</div><div>E₀ − ΣΔpᵢ·t ≈ 0, Δpᵢ ≠ 0</div>';
+    pct.textContent=Math.round(p*100)+'%';
+  }
+
+  function loop(now){
+    var dt=Math.min(0.05,(now-last)/1000);last=now;
+    if(playing){
+      p+=dt*speed/16;
+      if(p>1){p=0;}
+      scrub.value=Math.round(p*1000);
+    }
+    draw();
+    requestAnimationFrame(loop);
+  }
+  play.addEventListener('click',function(){
+    playing=!playing;play.textContent=playing?'暂停':'播放';last=performance.now();
+  });
+  reset.addEventListener('click',function(){
+    p=0;scrub.value=0;playing=true;play.textContent='暂停';last=performance.now();draw();
+  });
+  scrub.addEventListener('input',function(){
+    p=parseInt(scrub.value,10)/1000;playing=false;play.textContent='播放';draw();
+  });
+  speedSel.addEventListener('change',function(){speed=parseFloat(speedSel.value);});
+
+  // 适配 DPR
+  function fitDPR(){ /* 画布用固定像素，保持数据可视化精确 */ }
+  fitDPR();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
