@@ -1,5 +1,8 @@
 # Cognitive Mapping Lab
 
+> **[Open the Live Demo Center / 打开动态可视化实验中心](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/demos/)**  
+> Browser-native Canvas models and online experiment review. No local setup or video conversion required.
+
 > From Mathematical Structures to Computational Understanding
 
 Cognitive Mapping Lab is an interdisciplinary open-source project dedicated to exploring how mathematics, computer science, artificial intelligence, and scientific visualization can be integrated into a unified cognitive modeling framework.
