@@ -10,6 +10,14 @@
 
 ---
 
+## 在线动态演示 | Live Interactive Demo
+
+> **[打开 GitHub Pages 实时可视化](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/demos/01_real_numbers/real-number-field-extension-demo.html)**
+>
+> 浏览器直接实时计算有理数骨架、代数闭合轨道与超越双螺旋流体轨迹；支持分层显示、拖动相机、滚轮缩放、时间轴和倍速。无需下载 MP4，也不需要二次转换。
+
+原 MP4 仅作为早期 Matplotlib 输出归档；推荐使用上述 Pages 交互版。
+
 # 项目简介 | Overview
 
 本 Demo 是 **Cognitive Mapping Lab** 的第一个数学可视化实验。
