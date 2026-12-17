@@ -48,3 +48,11 @@ Contents:
 [economic-spatial-order/](economic-spatial-order/README.md) is the next structurally aligned sub-project. It transfers the lab's workflow—state space, transition mechanism, constraint calibration, and live visualization—from software architecture to regional economic networks.
 
 Its initial focus is the evolution from single-center attraction to multi-center potential gradients and sustained non-equilibrium flows. The project distinguishes Lösch's self-organizing central-place network from Myrdal-style cumulative causation, and treats Δp as a model variable requiring empirical calibration rather than literal physical pressure.
+
+
+## Cross-domain Fusion Success Case: ROS × Attention Space
+
+[**ROS–注意力空间：宏观—微观跨领域协同演化**](macro-micro-coevolution/README.md) 将两个可独立运行的子项目融合为一个双尺度系统：ROS1→ROS2 是宏观增量博弈，注意力空间是微观存量博弈。二者通过容量 K、监管、歧义、拥塞和熵形成双向耦合，同时保持接口解耦，因此既能合并研究，也能拆开复现。
+
+- [融合动态 Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/attention-spatial-polymorphic-game/)
+- [案例 README](macro-micro-coevolution/README.md)
