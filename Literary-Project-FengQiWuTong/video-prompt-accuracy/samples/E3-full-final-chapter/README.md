@@ -75,6 +75,14 @@ E3-S05 已生成并落轨于 `71.96–84.00 s`。硬币发现、望向酒店、�
 - SHA-256：`B8AE27792E33B777240DD5945D6365619A7C3910754427DD73DEA697050878C2`
 - S05 观察区间：`00:01:11.96–00:01:24.00`。
 
+## S07：原文本与结构化文本对照
+
+S07 已完成人工评审。A（原文本）得分为 75/80/75/50，因中日语混用与说唱式中文节奏被判定为超过误差限；B（结构化文本）得分为 80/80/85/85，由原作者判定未超过误差限。
+
+本轮正确的单样本导出为 [`results/media/FQWT-E3-S07-B-structured-15s.mp4`](results/media/FQWT-E3-S07-B-structured-15s.mp4)，时长 15 秒。此前约 3 分钟的文件属于完整时间线，不能作为 S07 单样本。完整记录见 [`S07-AB-human-review.md`](S07-AB-human-review.md)，Pages 入口见 [`../../../../docs/experiments/fqwt-e3-s07/`](../../../../docs/experiments/fqwt-e3-s07/)。
+
+Token 与积分消耗尚无平台可审计数值，暂不估算。把样本延长到 17 秒会超出 Seedance 2.0 Mini 的 15 秒上限并触发模型升级，因此该复验必须标记为跨模型实验，而不是纯时长实验。
+
 ## English summary
 
 E3 expands the validated N10–N12 pilot to the complete final chapter. The chapter is divided into eight continuous live-action units of about 12 seconds each. The validated E2 clip is reused as S06, leaving seven new generations. Hard facts, identity, dialogue intent, and causal order are machine-scored; psychological age, implication, relational distance, and complex emotion remain under author adjudication. Text is added only during editing to prevent generated-character corruption.
