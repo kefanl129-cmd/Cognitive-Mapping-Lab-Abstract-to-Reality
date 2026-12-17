@@ -153,3 +153,8 @@ python3 dance.py
 ## License
 
 MIT — 详见 [LICENSE](LICENSE)。
+
+
+## 与注意力空间博弈的可拆分融合
+
+本子项目现已作为宏观增量层接入 [ROS–注意力空间跨领域协同演化案例](../macro-micro-coevolution/README.md)。ROS 源码、理论与独立 Demo 保持不变；融合层仅交换容量 K、治理强度、歧义、拥塞和熵，因此可以独立运行，也可以与微观注意力存量博弈共同运行。
