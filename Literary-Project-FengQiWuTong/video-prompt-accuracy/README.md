@@ -174,6 +174,14 @@ These thresholds are first-round engineering criteria, not universal laws. They 
 
 ## Files
 
+### Protagonist focalization and footprint continuity
+
+A continuous story requires more than visually similar adjacent shots. Each scene carries a protagonist-footprint state: place, time, body/fatigue, clothing, carried objects, known information, active intention, unresolved obligations, and affective residue. New state may enter only through direct perception, bodily action, carried state, a memory trigger, explicit disclosure, or bounded inference.
+
+Chinese narration can compress causal links through parataxis, deixis, subject omission, and contextual ellipsis. This is useful only while the protagonist's path remains recoverable. A video prompt must externalize the omitted bridge without inventing interior psychology. Any focalizer change requires an observable spatial, temporal, causal, or thematic handoff.
+
+Earlier clips did not enforce this gate. They remain evidence for local character, action, language, and shot constraints, but they are not evidence that full-chapter narrative continuity has been established.
+
 - `experiment-schema.json` — machine-readable experiment record.
 - `human-perception-rubric.json` — blind human-review instrument.
 - `samples/` — future Prompt, generation metadata and review results; no generated sample is present yet.

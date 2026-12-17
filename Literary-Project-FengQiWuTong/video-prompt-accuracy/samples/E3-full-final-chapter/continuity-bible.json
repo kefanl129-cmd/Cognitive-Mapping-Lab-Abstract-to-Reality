@@ -1,5 +1,5 @@
 {
-  "schema":"fengqiwutong-video-continuity/v1",
+  "schema":"fengqiwutong-video-continuity/v2",
   "identity": {
     "jiang_yinzhi": {
       "role":"present-day protagonist",
@@ -30,7 +30,7 @@
     {"from":"E3-S03","to":"E3-S04","carry":["travel clothing","promise motivation","unpaid 300 JPY"],"change":["station interior to dark street"]},
     {"from":"E3-S04","to":"E3-S05","carry":["same night","same clothing","alone"],"change":["no store found to coin found"]},
     {"from":"E3-S05","to":"E3-S06","carry":["500 JPY coin","return decision","increasing fatigue"],"change":["street to same station gate"]},
-    {"from":"E3-S06","to":"E3-S07","carry":["Narita geography","ethical theme of honesty"],"change":["night to morning","new characters"]},
+    {"from":"E3-S06","to":"E3-S07","carry":["Narita geography","protagonist departure route or same-place visual anchor","ethical theme of honesty"],"change":["night to morning","explicit focalizer handoff to new characters"],"bridge_required":"camera or edit must remain anchored to Jiang Yinzhi's footprint before discovering the couple; an unrelated omniscient establishing shot is invalid"},
     {"from":"E3-S07","to":"E3-S08","carry":["same couple","same clothing","same street","same walking direction"],"change":["wife speaks to husband responds"]}
   ],
   "text_policy": {
@@ -57,5 +57,19 @@
     "jiang_comprehension":"limited Japanese supported by the source",
     "translation_display":"Simplified Chinese may be added later as manually verified subtitles",
     "critical_failure":"UNSUPPORTED_CROSS_LANGUAGE_INTERACTION"
+  },
+  "focalization_policy": {
+    "default_focalizer":"jiang_yinzhi",
+    "principle":"story state advances through the active focal character's observable footprint",
+    "allowed_state_sources":["direct perception","bodily action","carried state","memory trigger","explicit dialogue or disclosure","bounded inference"],
+    "forbidden":["unbridged omniscient insertion","location jump without travel or time marker","unsupported interior emotion","cutaway that silently changes protagonist knowledge"],
+    "handoff_rule":"a focalizer change requires an observable spatial, temporal, causal, or thematic bridge",
+    "s07_handoff":"E3-S07 is valid only after Jiang's route, Narita location, or departure residue is visibly retained before the elderly couple becomes the active focal unit"
+  },
+  "protagonist_footprint": {
+    "state_vector":["location","time","body and fatigue","clothing","carried objects","known information","active intention","unresolved obligations","affective residue"],
+    "transition_equation":"F_(t+1)=T(F_t,observable_event,declared_bridge)",
+    "new_state_rule":"every new state must cite an allowed source",
+    "continuity_failure":"UNBRIDGED_FOCALIZATION_OR_FOOTPRINT_BREAK"
   }
 }

@@ -1,7 +1,7 @@
 # Model v1.4 — design specification
 Status: conceptual baseline; implementation and empirical validation pending.
 
-## Principles A0–A20
+## Principles A0-A21
 These are modeling assumptions, not universal scientific laws.
 - A0 Accumulation: gradual state accumulation may produce threshold transitions.
 - A1 Causal invariance: compare evidence-supported mechanisms rather than surface events.
@@ -24,9 +24,22 @@ These are modeling assumptions, not universal scientific laws.
 - A18 Dual-channel memory transformation.
 - A19 Causal-affective resonance: joint trigger similarity.
 - A20 Core value invariance and cognitive expansion.
+- A21 Protagonist-footprint continuity: narrative state may advance only through what the active focal character observes, does, remembers, receives through explicit disclosure, or can infer from bounded evidence. A focalizer handoff requires an observable spatial, temporal, causal, or thematic bridge.
 
 ## Architecture
 Private evidence -> atomic propositions -> time/causal graph -> five-stage response (stimulus, transmission, integration, output transmission, response) -> dynamic state -> behavior hypotheses -> validation. Keep event time, recall time and disclosure order separate. Missing labels remain unknown.
+
+## Subjective focalization and protagonist footprint
+
+The protagonist's subjective view is a routing constraint, not permission to replace facts with unrestricted interior narration. For every scene `t`, maintain this state:
+
+`F_t = (location, time, body/fatigue, clothing, carried objects, known information, active intention, unresolved obligations, affective residue)`
+
+The next scene is admissible only when `F_(t+1) = T(F_t, observable_event, declared_bridge)`. Every new state must cite direct perception, bodily action, carried state, a memory trigger, explicit dialogue/disclosure, or bounded inference. Reject omniscient insertions, unexplained location jumps, unsupported interior emotion, and cutaways that silently grant new knowledge to the protagonist.
+
+Chinese narrative can compress subjects and causal connectives through parataxis, deixis, contextual ellipsis, and relational implication. This is a practical advantage only when the protagonist footprint remains recoverable; otherwise compression becomes ambiguity. Video prompts must externalize the omitted bridge while preserving the source text's semantic restraint.
+
+When focalization changes, the handoff must be explicit. A new character may follow the protagonist's route, remain in the same observable place, inherit a causal object or obligation, or enter through a marked temporal/thematic transition. A cutaway must never be treated as knowledge possessed by the prior focalizer.
 
 ## Deterministic gate
 Accept p into the deterministic modeling space only if logical decomposition and consistency pass and a justified local linear causal error bound is <= epsilon. Evidence support is required; consistency alone does not establish truth. Unknown error routes to uncertainty. Propagate bounds by b_next <= L*b + delta. Local linearization and ridge regression are candidate implementations, not causal identification.
