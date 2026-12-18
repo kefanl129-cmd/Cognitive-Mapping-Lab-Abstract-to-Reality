@@ -187,3 +187,59 @@ M_n=PV(1+r)^n·R(τ)·g(D)
 > 模型边界：这里的工作记忆、深度记忆和神经回路是跨 AI/认知系统的计算映射，不把模型参数机制等同于真实人脑生理过程；指数遗忘与 FV 均为可解释的简化模型，参数需要实验数据校准。
 
 [▶ 打开双记忆空间与滚雪球动态 Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/macro-micro-coevolution/)
+
+
+## GEO SaaS 中间层：不知道 GenRank 公式也能量化
+
+模型不假设能够读取 GenRank Score 的私有公式，而采用 `invert / 反向工程`：固定其他条件，对结构化程度、来源一致性、更新频率、负面语境等输入做小幅受控扰动，再观察排名、提及率、拒答率和负面触发率的变化。
+
+```math
+Sensitivity_x ≈ ΔG_observed / Δx
+```
+
+这里的 `G_observed` 是可观测代理量，不声称等于平台内部 GenRank Score。通过多轮、跨模型重采样估计均值、方差和漂移，避免把偶然采样当成确定因果。
+
+### 数据结构化与机械效率 η
+
+结构化输入并不全部转化为有效竞争能量。使用机械效率类比：
+
+```math
+η = E_useful / E_input
+η_proxy = Structure × SourceConsistency × (1-Noise)
+```
+
+- `E_input`：内容量、更新成本、投喂频率等总输入；
+- `E_useful`：被正确索引、稳定理解并转化为有效提及/排序的部分；
+- 结构清晰、多源一致和实体索引稳定会提高 η；
+- 模板重复、低增量文本、信源冲突和黑箱漂移会降低 η。
+
+### Trap α 与 Trap β
+
+| 陷阱 | 数学角色 | 后果 | 触发条件 |
+| --- | --- | --- | --- |
+| Trap α | 连续软惩罚 | 降权、竞争力弱化、份额流失 | 负面信号、信源冲突、重复噪声、风险语境 |
+| Trap β | 离散吸收壁 | 清仓、退市、永久离场 | 外部证据核实的违法犯罪或硬性合规事件 |
+
+```math
+α = softplus(negative × uncertainty × sentiment)
+β ∈ {0,1}
+```
+
+**β 不能由黑箱模型的负面分类直接触发。** 模型信号只进入复核队列；必须由独立证据和外部合规程序确认，才能执行指数级绝对惩罚。这一门控同时把“模型误判”和“真实违法”分开。
+
+### 误判与行为经济学状态
+
+引入真实风险 `z`、模型观测 `z_hat` 和状态阈值 `θ_m`：
+
+```math
+z_hat = z + model_drift + sampling_noise + sentiment_bias
+FalsePositive = P(z_hat > θ_m | z ≤ θ_true)
+```
+
+- **熊市**：损失厌恶和从众恐慌使 `θ_m` 收紧，Trap α 放大；散户踩踏、流动性挤兑和边缘泡沫破裂形成正反馈。
+- **牛市**：贪婪与过度自信抬高风险容忍，J 型策略得到额外收益，K 线/代理评分可能虚高并积累泡沫。
+- **中性市场**：使用基准阈值进行受控扰动和误判校准。
+
+跨领域结构保持一致：AI 排名中的降权/退出，对应金融市场中的折价/退市；负面提示扰动对应熊市恐慌冲击；高频正面投喂对应牛市追涨，但两者都可能因群体行为偏离基本面。
+
+[▶ 在融合 Demo 中操作 GEO、Trap α/β 与牛熊市场](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/macro-micro-coevolution/)
