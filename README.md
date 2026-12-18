@@ -1,4 +1,7 @@
 # Cognitive Mapping Lab
+> **[打开个人作品集 / 工程简历](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/portfolio/)**  
+> 集成 9 个浏览器原生动态 Demo，展示结构性思维、跨领域工程融合与可持续迭代方法。
+
 
 ## 项目入口：可拆开，也可融合
 
