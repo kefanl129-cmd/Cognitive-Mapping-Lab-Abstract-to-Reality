@@ -1,12 +1,13 @@
 # Cognitive Mapping Lab
 
-## 三个项目入口：可拆开，也可融合
+## 项目入口：可拆开，也可融合
 
 | 项目 | 简单描述 | 在线 Demo | 项目说明 |
 | --- | --- | --- | --- |
 | ROS1→ROS2 动态系统 | **宏观空间、增量博弈**：系统从 ROS1 的中心耦合、高并发、熵增与死锁风险，演化到 ROS2 的分布式动态平衡。 | [打开 ROS Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/ros2-lingxi/demos/ros-evolution-polymorphic-demo.html) | [ROS 子项目](https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/ros2-lingxi) |
 | 注意力空间博弈 | **微观空间、存量博弈**：有限注意力在 C/S/J 与混合人格间持续重分配，呈现共存、极化、退出与坍缩。 | [打开注意力 Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/attention-spatial-polymorphic-game/) | [注意力子项目](https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/attention-spatial-polymorphic-game) |
 | ROS × 注意力融合系统 | **宏观—微观双尺度共演化**：宏观结构改变容量、监管与歧义；微观拥塞、退出和集中度反向生成系统熵。 | [打开融合 Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/macro-micro-coevolution/) | [融合项目](https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/macro-micro-coevolution) |
+| 政治工程·混沌系统架构博弈演化 | **长时域混沌系统、多主体博弈演化**：15 批手写稿并成的 17 层架构，从系统论第一性原理到本土化重构，以状态接口接入共演化。 | [打开架构层次图](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/political-engineering-chaos-game-evolution/) | [立项说明](https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/political-engineering-chaos-game-evolution) |
 
 **拆开时**，两个子项目各自拥有完整理论和独立 Demo；**融合时**，二者只通过 `K / regulation / ambiguity / congestion / entropy` 状态接口交换信息，因此模型可组合、可拆卸、可独立验证。
 
@@ -67,3 +68,13 @@ Its initial focus is the evolution from single-center attraction to multi-center
 
 - [融合动态 Demo](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/attention-spatial-polymorphic-game/)
 - [案例 README](macro-micro-coevolution/README.md)
+
+
+## Sub-project: Political Engineering · Chaos System Architecture · Game Evolution
+
+[**政治工程 · 混沌系统 · 架构 · 博弈演化**](political-engineering-chaos-game-evolution/README.md) 是实验室内把跨域建模方法论落到历史—政治系统上的新立项。15 批手写稿经逐字 OCR、MD5 查重与增量并入，形成 17 层架构骨架；以 `architecture.json` 为唯一结构源、`architecture.mermaid` 为主图源、`index.html` 为交互式层次图，并附一张混沌系统/博弈演化派生视角图，可直接接入动态演化。
+
+- [交互式架构层次图（Pages）](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/political-engineering-chaos-game-evolution/)
+- [主架构图源 · Mermaid](political-engineering-chaos-game-evolution/architecture.mermaid) ｜ [立项视角图](political-engineering-chaos-game-evolution/architecture-chaos-view.mermaid)
+- [机读架构数据 · JSON](political-engineering-chaos-game-evolution/architecture.json)
+- [立项说明与动态演化接口](political-engineering-chaos-game-evolution/README.md)
