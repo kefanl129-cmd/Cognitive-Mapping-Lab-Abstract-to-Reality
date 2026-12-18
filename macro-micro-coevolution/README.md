@@ -243,3 +243,52 @@ FalsePositive = P(z_hat > θ_m | z ≤ θ_true)
 跨领域结构保持一致：AI 排名中的降权/退出，对应金融市场中的折价/退市；负面提示扰动对应熊市恐慌冲击；高频正面投喂对应牛市追涨，但两者都可能因群体行为偏离基本面。
 
 [▶ 在融合 Demo 中操作 GEO、Trap α/β 与牛熊市场](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/macro-micro-coevolution/)
+
+
+## 二次反弹风险跃迁：先留在牌桌上，再谈复利
+
+下跌后的反弹不能自动视为趋势反转。本模型把完整路径拆成：
+
+```text
+稳定 → 下跌 → 首次反弹 → 回测/再跌 → 二次反弹 → 结果分化
+```
+
+二次反弹阶段同时出现两种竞争解释：基本面与流动性真正修复，或近期上涨制造 recency、贪婪和从众误判。因此引入条件性跳升项，而不是把“二次反弹”写成必然崩溃：
+
+```math
+P_{breach}=\sigma\left(z+J_2 I_{second}(1-q)(1-L)\right)
+```
+
+其中 `q` 是基本面修复度，`L` 是流动性确认，`J₂` 是二次反弹阶段的风险跃迁。只有在 `q`、`L` 较弱且杠杆、漂移较高时，打穿临界值的概率才显著跳升；若证据充分修复，跳升项会被抵消。
+
+误判率同步建模为：
+
+```math
+P_{mis}=\sigma(drift+herding+recency-evidence)
+```
+
+这与注意力空间结构一致：一次短期排名/提及回升，可能只是 recency 脉冲；如果系统把它误认成深度记忆或长期竞争力修复，就会二次投入注意力，随后面临 Trap α 降权或在外部证据确认后触发 Trap β。
+
+### Invest 不等于 Gamble
+
+复利具有生存前提：
+
+```math
+FV^*=PV\prod_t(1+r_t)\cdot I(未触发吸收壁)
+```
+
+投资优化的是长期存续概率与风险调整后收益；赌博则把存续权集中押在单一路径上。一旦本金、信誉或合规资格不可逆出局，后续复利项归零。因此 Demo 同时显示误判率、临界打穿概率、风险资本和“留桌概率”，现金/注意力储备与低杠杆不是闲置，而是购买下一轮决策权。
+
+### NVIDIA 管理层事件：非单调重定价案例
+
+2026 年 NVIDIA 的管理层离任—回归事件可以作为“灰天鹅升级、随后重新定价”的事件研究样本。NVIDIA 的[官方公告](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/)与[监管文件](https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/0ad2360f-2210-48b0-be27-c38b3268abbf.pdf#page=2)可用于确认离任和恢复任职这两个事件节点；媒体报道可用于观察事件窗口内的市场反应。
+
+需要严格区分三件事：
+
+- 管理层离任、恢复任职是可核实事件；
+- 相关私人行为属于指控时，不能写成已证实事实；
+- 股价变化是多变量结果，不能仅凭时间相邻断言单一因果。
+
+所以案例在模型中不承担“预测 NVIDIA”的角色，而用于演示：事件严重性、证据状态与市场价格可能非单调变化；灰天鹅风险区也不能在未经核实前直接标记为黑天鹅或触发 Trap β。
+
+[▶ 操作二次反弹、误判跳升与留桌概率](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/macro-micro-coevolution/)
