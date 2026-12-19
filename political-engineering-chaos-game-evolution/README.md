@@ -15,7 +15,7 @@
 | 批次 | 15 |
 | 附件 / 有效独立页 | 75 / 74 |
 | 架构层次 | 18（新增八旗权力谱系独立层） |
-| 校对记录 | 154（106 条待确认 / 37 条作者确认 / 11 条史实核验） |
+| 校对记录 | 154（103 条待确认 / 40 条作者确认 / 11 条史实核验） |
 | 核销状态 | 进行中（回填串到位后增量修正） |
 
 去重记录：q1–q5 与 p11–p15 字节级重复；z1 左页与 y5 重拍；第 14/15 批内多次重拍已按像素比对去重。
@@ -102,6 +102,14 @@ flowchart TD
 [打开对照实验](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/surplus-value/)
 
 作者确认 ω=c+v+n 中 n=m。微观个体 i 处于宏观环境 N 中，需求和竞争影响企业用工，企业决策又经工资总额、消费和投资反馈至总体。固定 m 压缩 v 与延长工作日、缩短必要劳动时间分开比较。全国比率按可变资本加权。共同极限 a 是附加假设，分层与停滞需另行检验。
+
+## B054 · 新文化运动与日本双层模型
+
+[查看并排对照](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/political-engineering-chaos-game-evolution/#B054)
+
+心理内核层，赛先生重写判断与检验规则，日本模型以天皇为共同认同参照。行动层，德先生重写权力分配与监督规则，日本模型让执行节点在共同目标下向外发散。参见 B017 的双向 ROS 映射。
+
+[B110 与 B111 的独立实验说明](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/surplus-value/#cycle) 区分降本反馈和生产与消费的周期性失衡。统一归一化方案待建。
 
 ## B034、B037、B038 · 民意场与三权动态平衡
 
