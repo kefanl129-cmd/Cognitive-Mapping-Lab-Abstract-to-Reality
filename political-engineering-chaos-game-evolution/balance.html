@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三权与民意场 · 从保路运动到北洋分化</title>
+<style>
+*{box-sizing:border-box}body{background:#09131e;color:#e7edf3;font:15px/1.65 system-ui;margin:0}main{width:min(1150px,94%);margin:26px auto}a,small,output{color:#67e4ce}a{text-decoration:none}small{letter-spacing:2px}h1{font-size:clamp(25px,4vw,43px);margin:14px 0 0}p{color:#b3c5d5;margin:6px 0 16px}nav,.buttons{display:flex;gap:6px;flex-wrap:wrap}button,select{font:inherit;color:inherit;background:#142637;border:1px solid #32495b;border-radius:7px;padding:7px 11px;cursor:pointer}nav button{flex:1;min-width:92px;font-size:14px}button:hover,button[aria-current=true],#play{background:#75e0c8;color:#071d24}section,aside,details{background:#101f2d;border:1px solid #284051;border-radius:14px;padding:18px}section{margin-top:12px}section p{margin:4px 0 0}h2{font-size:19px;margin:0}article{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;margin:14px 0}figure{margin:0;align-self:center}canvas{width:100%;aspect-ratio:1.2;display:block}figcaption{color:#a8bdcd;padding:8px;font-size:13px}label{display:block;margin:14px 0}output{float:right}input{width:100%;accent-color:#6edbc7}select{width:100%}aside p,details{font-size:14px}summary{cursor:pointer}strong{color:#f3c078}#result{border-top:1px solid #375161;padding-top:10px;margin:14px 0 0} @media(max-width:830px){article{grid-template-columns:1fr}nav button{flex-basis:28%}main{margin-top:14px}}
+</style>
+<main><a href="./">← 文明演化架构</a>　<small>L06–09 / B034 · B037 · B038</small>
+<h1>民意场与三权的动态平衡</h1><p>从清末政治认同到北洋派系分化。上方按史事推进，下方用可调参数比较制度能否维持平衡。</p>
+<nav id="years"></nav><section><h2 id="heading"></h2><p id="story"></p></section>
+<article><figure><canvas id="plot" aria-label="民意场、权力节点与派系热运动"></canvas><figcaption id="legend"></figcaption></figure>
+<aside><div class="buttons"><button id="play">播放演化</button><button id="pause">暂停动画</button><button id="reset">还原本阶段</button></div>
+<label>民意方向 m <output id="mv"></output><input id="m" type="range" min="-100" max="100"></label>
+<p>−1 强烈反对　　0 中性　　+1 强烈支持</p>
+<label>制度制衡能力 <output id="kv"></output><input id="k" type="range" min="0" max="100"></label>
+<label>军权脱离文官约束程度 <output id="av"></output><input id="a" type="range" min="0" max="100"></label>
+<label>异号球（演示假设）<select id="sign"><option>司法</option><option>立法</option><option>行政</option></select></label>
+<div class="buttons"><button id="stable">稳态对照</button><button id="split">分裂情景</button></div>
+<p id="result" aria-live="polite"></p></aside></article>
+<details open><summary>模型假设与历史边界</summary>
+<p>有符号民意 m ∈ [−1,1]，场强为 |m|。支持与反对改变环流方向。单值反映净反应，无法区分意见冷淡与两极抵消。推演假设支持提高制度恢复能力，反对增加压力。失衡裕量 D = 军权脱离程度 − 制衡能力 − 0.4m。D 高于 0.15 进入重组，低于 0.05 恢复，避免在临界值反复跳变。切换阶段重置初始条件。</p>
+<p>1912 年起，三球同号相斥、异号相吸，加入回中心力、阻尼和切向扰动。失衡后出现派系粒子，运动加剧象征组织约束减弱。场、热运动和高熵均为类比，参数是演示值，未测量历史民意或热力学熵。1912 年的分裂情景仅示意地方分散，1916 年起才标出派系。</p>
+<p>美国联邦三权制衡提供比较参照。美国也经历过南北战争与重建，未形成与北洋相同的长期派系割据。民初借鉴多种制度，1912 年《中华民国临时约法》规定参议院、临时大总统、国务员及法院等机构，国务员副署体现责任内阁取向。孙中山的三民主义、五权宪法与美式三权分立须分别理解。军队归属、财政与地方组织也影响了分化过程。</p>
+<a href="https://zh.wikisource.org/wiki/中華民國臨時約法">阅读《中华民国临时约法》</a></details></main>
+<script>
+const el=id=>document.getElementById(id), cv=el('plot'),ctx=cv.getContext('2d')
+const stages=[
+['晚清','政治认同与动员','作者假说：政治认同不足使中央节点缺少动员资源。民族主义尝试重构共同身份，重新界定政治共同体的边界。',-35,50,38],
+['1911','保路运动与武昌起义','四川保路运动后，部分湖北新军调往四川，湖北可用兵力减少。局部控制减弱给起义创造条件。革命组织与新军内部动员同样重要。',-58,36,58],
+['1912','民国成立与制衡试验','南京临时政府成立，清帝退位，临时约法公布。以三个功能节点演示行政、立法与司法如何相互牵制。',28,65,48],
+['1913–15','国会与行政权冲突','国会解散、权力集中与帝制尝试先后发生。观察军权与文官约束之间的差距怎样改变制度恢复能力。',-32,35,83],
+['1916–19','北洋分化','袁世凯去世后，北洋集团逐渐分裂。以段祺瑞为代表的皖系、冯国璋等人的直系与张作霖的奉系构成主要竞争力量。',-24,26,85],
+['1920','直皖战争','直奉联合击败皖系。皖系势力衰落，直奉关系随后发生变化。',-36,21,87],
+['1922–24','两次直奉战争','第一次直奉战争直系占优。第二次战争期间冯玉祥发动北京政变，直系受挫，国民军兴起。',-44,18,92]]
+const colors=['#75e0c8','#ffc071','#aaafff','#f28a91']
+let i=0,t=0,auto=false,paused=false,age=0,broken=false,m,k,a,D,B,nodes
+const names=['行政','立法','司法'],sign=()=>[2,1,0][el('sign').selectedIndex]
+function inputs(reset=false){
+ ;[m,k,a]=['m','k','a'].map(id=>{const v=+el(id).value/100;el(id+'v').value=v.toFixed(2);return v})
+ B=Math.abs(m);D=a-k-.4*m
+ broken=i>=2 && D>((reset||!broken) ? .15 : .05)
+ el('result').textContent='场强 '+B.toFixed(2)+(i<2?' · 三权模型尚未启动':' · D = '+D.toFixed(2)+' · '+(broken?'失衡重组':'动态平衡'))
+ el('legend').textContent=i<2?'虚线表示政治共同体边界。粒子表示动员资源。':broken?'粒子速度随失衡程度增加。派系位置、粒子数量均不代表实际兵力。':'三球表示三种职能，正负号只标示作用方向。圆环越亮，民意反应越强。'
+}
+function load(j){
+ i=j;age=t=0
+ const s=stages[i];el('heading').textContent=s[0]+'　'+s[1];el('story').textContent=s[2]
+ ;['m','k','a'].forEach((id,h)=>el(id).value=s[3+h])
+ Array.from(el('years').children).forEach((b,h)=>b.setAttribute('aria-current',h===i))
+ nodes=names.map((_,h)=>{const u=h*2*Math.PI/3-Math.PI/2;return {x:135*Math.cos(u),y:135*Math.sin(u),vx:0,vy:0}})
+ inputs(true)
+}
+function play(on){auto=on;el('play').textContent=on?'停止推进':'播放演化'}
+function freeze(on){paused=on;el('pause').textContent=on?'继续动画':'暂停动画'}
+stages.forEach((s,h)=>{let b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{play(false);load(h)};el('years').append(b)})
+el('play').onclick=()=>{if(!auto&&i===6)load(0);freeze(false);play(!auto)}
+el('pause').onclick=()=>freeze(!paused)
+el('reset').onclick=()=>{play(false);el('sign').selectedIndex=0;load(i)}
+for(const id of ['m','k','a','sign'])el(id).oninput=()=>{play(false);inputs()}
+for(const id of ['stable','split'])el(id).onclick=()=>{play(false);if(i<2)load(id==='stable'?2:4);[el('m').value,el('k').value,el('a').value]=id==='stable'?[55,85,20]:[-65,20,90];inputs(true)}
+function physics(dt){
+ nodes.forEach((p,h)=>{
+ let x=(135*Math.sin(h*2*Math.PI/3)-p.x)*(3+4*k)-p.vx*2.3-m*p.y*.68
+ let y=(-135*Math.cos(h*2*Math.PI/3)-p.y)*(3+4*k)-p.vy*2.3+m*p.x*.68
+ nodes.forEach((q,j)=>{if(j===h)return
+ const dx=p.x-q.x,dy=p.y-q.y,F=(h===sign()||j===sign()?-1:1)*2100000/(dx*dx+dy*dy+900)**1.5
+ x+=F*dx;y+=F*dy})
+ p.vx+=(x+24*Math.cos(t*2+h))*dt;p.vy+=(y+24*Math.sin(t*2+h))*dt
+ })
+ for(const p of nodes){p.x+=p.vx*dt;p.y+=p.vy*dt}
+}
+function dot(x,y,r,c,fill=true){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle=c;fill?ctx.fill():ctx.stroke()
+}
+function label(s,x,y,c='#e4edf6',size=19){
+ ctx.font='600 '+size+'px system-ui';ctx.fillStyle=c;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y)
+}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const scale=cv.width/600
+ ctx.setTransform(scale,0,0,scale,cv.width/2,cv.height/2)
+ ctx.fillStyle='#09131e';ctx.fillRect(-300,-250,600,500)
+ const col=m<0?colors[3]:colors[0]
+ for(let n=0;n<6;n++){
+ const r=203+n*6
+ ctx.setLineDash([10,11]);ctx.lineDashOffset=-t*m*48
+ ctx.globalAlpha=.11+B*.65;dot(0,0,r,col,false);ctx.setLineDash([]);ctx.globalAlpha=1
+ }
+ label(m===0?'中性':m>0?'支持  +':'反对  −',0,-188,col)
+ if(i<2){
+ for(let h=0;h<42;h++){
+ const u=h*2.4,r=48+((h*53+80*t*(.5-m))%125+125)%125
+ dot(r*Math.cos(u),r*Math.sin(u),3,colors[h%3])}
+ dot(0,0,49,'#173448');label(i?'湖北':'中央',0,0)
+ label(i?'调兵入川 → 局部控制减弱':'认同不足 → 动员减弱',0,164,colors[1],17)
+ }else if(!broken){
+ ctx.strokeStyle='#7baac4';ctx.beginPath();nodes.forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();ctx.stroke()
+ nodes.forEach((p,h)=>{dot(p.x,p.y,38,colors[h]);label(h===sign()?'−':'+',p.x,p.y-13,'#09131e',22);label(names[h],p.x,p.y+11,'#09131e',18)})
+ label('动态制衡',0,0)
+ }else{
+ const groups=i<4?['地方甲','地方乙','地方丙']:['皖系','直系','奉系']
+ if(i===6)groups.push('国民军')
+ groups.forEach((g,h)=>{
+ const u=h*2*Math.PI/groups.length-Math.PI/2,x=117*Math.cos(u),y=117*Math.sin(u)
+ ctx.globalAlpha=(i>=5&&h===0) ? .45 : 1
+ for(let j=0;j<32;j++){
+ const v=(j+1)*7.3+h*5,f=t*(.6+D)*(1+j%6*.3),r=35+26*Math.sin(v+f*1.37)
+ dot(x+r*Math.cos(v+f),y+r*Math.sin(v-f*.87),2+j%3,colors[h])
+ }
+ dot(x,y,32,'#102537');dot(x,y,32,colors[h],false);label(g,x,y,colors[h],18);ctx.globalAlpha=1
+ })
+ label('重组',0,0)
+ }
+}
+let last=performance.now()
+function frame(now){
+ const dt=Math.min(.04,Math.max(0,(now-last)/1000));last=now
+ if(!paused){age+=dt;t+=dt;if(auto&&age>5){if(i===6)play(false);else load(i+1)}
+ if(i>=2&&!broken)physics(dt)}
+ draw();requestAnimationFrame(frame)
+}
+load(0);requestAnimationFrame(frame)
+</script></html>
