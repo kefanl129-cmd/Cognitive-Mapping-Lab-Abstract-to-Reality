@@ -47,6 +47,7 @@
   tr:last-child td{border-bottom:none}
   code{font-family:"SF Mono",Consolas,monospace;font-size:11px;background:var(--bg);padding:1px 5px;border-radius:4px}
   .legend{font-size:11px;color:var(--mut);margin-top:8px}
+  @media(max-width:850px){.main{grid-template-columns:minmax(0,1fr)}.stage,aside{min-width:0}}
 </style>
 </head>
 <body>
@@ -339,7 +340,7 @@
   }
 
   function loop(now){
-    var dt=Math.min(0.05,(now-last)/1000);last=now;
+    var dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
     if(playing){
       p+=dt*speed/16;
       if(p>1){p=0;}
@@ -359,8 +360,19 @@
   });
   speedSel.addEventListener('change',function(){speed=parseFloat(speedSel.value);});
 
-  // 适配 DPR
-  function fitDPR(){ /* 画布用固定像素，保持数据可视化精确 */ }
+  // 保留模型坐标，按画布显示尺寸和屏幕像素比绘制。
+  cv.style.aspectRatio = W + ' / ' + H;
+  function fitDPR(){
+    var dpr = window.devicePixelRatio || 1;
+    var width = Math.round(cv.clientWidth * dpr);
+    var height = Math.round(cv.clientHeight * dpr);
+    if (!width || !height) return;
+    if (cv.width !== width) cv.width = width;
+    if (cv.height !== height) cv.height = height;
+    ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
+  }
+  if (window.ResizeObserver) new ResizeObserver(fitDPR).observe(cv);
+  window.addEventListener('resize',fitDPR);
   fitDPR();
   requestAnimationFrame(loop);
 })();
