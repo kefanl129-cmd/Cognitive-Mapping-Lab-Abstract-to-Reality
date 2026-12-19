@@ -4,9 +4,10 @@ const path = require('node:path')
 const vm = require('node:vm')
 const assert = require('node:assert/strict')
 const html = fs.readFileSync(path.join(__dirname,'../demo/index.html'),'utf8')
-const script = html.split('<script>')[1].split('</script>')[0]
+for(const script of [html.split('<script>')[1].split('</script>')[0],
+  fs.readFileSync(path.join(__dirname,'../../macro-micro-coevolution/demo/runtime.js'),'utf8')]){
 const elem = {style:{},appendChild(){},addEventListener(){},insertAdjacentHTML(){}}
-const ctx = {assert, console, document:{getElementById:()=>elem,createElement:()=>elem,querySelector:()=>elem},window:{}, setInterval(){}}
+const ctx = {assert, elem, console, document:{getElementById:()=>elem,createElement:()=>elem,querySelector:()=>elem},window:{}, setInterval(){}}
 vm.runInNewContext(script.replace(/window.onresize=drawAll;init\(\);[\s\S]*/, '') + `
 drawAll = log = () => {}
 let seed = 19
@@ -23,6 +24,8 @@ for(let trial=0; trial<100; trial++){
       assert(Number.isFinite(q.share) && q.share>=0)
       if(!q.alive) assert.equal(q.share,0)
     }
+    assert(Math.abs(total+reserve-1)<1e-12)
+    assert.equal(reserve,S.some(q=>q.alive)?0:1)
     if(total>0){ assert(Math.abs(total-1)<1e-10); active++ }
     else { if(S.some(q=>q.alive)) zeroWeight++; else empty++; break }
   }
@@ -36,5 +39,19 @@ assert(Math.abs(S.reduce((v,q)=>v+q.share,0)-1)<1e-10)
 for (const q of S) q.cred=0
 step()
 assert(S.every(q=>!q.alive && q.share===0))
+assert.equal(reserve,1)
+assert.equal(zeroWeight,0)
+init()
+assert.equal(reserve,0)
+S.forEach((q,i)=>q.logWeight=-10000*i)
+settle(S)
+S[0].alive=false
+assert.equal(settle(S),0)
+assert.equal(S[1].share,1)
+cfg.p=1;cfg.reg=0
+$('batch').onclick()
+assert(elem.innerHTML.includes('200 局'))
 console.log({active,empty,zeroWeight})
 `,ctx)
+
+}
