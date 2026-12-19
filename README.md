@@ -1,7 +1,9 @@
 # Cognitive Mapping Lab
 > **[打开个人作品集 / 工程简历](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/portfolio/)**  
-> 集成 10 个浏览器原生动态 Demo，展示结构性思维、跨领域工程融合与可持续迭代方法。
+> 集成 11 个浏览器原生动态 Demo，展示结构性思维、跨领域工程融合与可持续迭代方法。
 
+
+[叙事 RAG · 动态检索与生成回放](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/rag-lab/)
 
 [独立实验 · 剩余价值与宏微观经济](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/surplus-value/)
 
