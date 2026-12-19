@@ -5,6 +5,12 @@
 
 [独立实验 · 剩余价值与宏微观经济](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/surplus-value/)
 
+## 研究命题 · 关键功能的可替代性
+
+> **系统的生命力取决于关键功能的可替代性，而过度依赖个人的权力结构，即使短期高度统一，也可能积累长期脆弱性。**
+
+[北洋案例：制衡与协调如何接续](./political-engineering-chaos-game-evolution/README.md#b030--关键职能能否接替)
+
 ## 项目入口：可拆开，也可融合
 
 | 项目 | 简单描述 | 在线 Demo | 项目说明 |
