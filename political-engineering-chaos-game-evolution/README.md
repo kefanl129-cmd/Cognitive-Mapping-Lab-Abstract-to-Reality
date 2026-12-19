@@ -97,6 +97,12 @@ flowchart TD
 3. 新增批次时追加 `layers` 并更新 `status` 与 `batches`；去重按 `dedup` 规则沿用附件编号做页号。
 4. 交给 GitHub 做动态演化的推荐切口：把 `nodes / motifs / symbols` 当**状态变量**，把主图虚线关系（系统论、剩余价值、思想派系筛选、本土化重构）与立项视角图的相变边当**转移规则**，由 `E_w / 外力序列 F₁–F₆ / 内压 P` 驱动分岔，用 `熵 S` 标定吸引子切换。
 
+## 第 13–14 层 · 剩余价值与宏微观反馈
+
+[打开对照实验](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/political-engineering-chaos-game-evolution/#surplus)
+
+作者确认 ω=c+v+n 中 n=m。微观个体 i 处于宏观环境 N 中，需求和竞争影响企业用工，企业决策又经工资总额、消费和投资反馈至总体。固定 m 压缩 v 与延长工作日、缩短必要劳动时间分开比较。全国比率按可变资本加权。共同极限 a 是附加假设，分层与停滞需另行检验。
+
 ## B034、B037、B038 · 民意场与三权动态平衡
 
 [打开晚清至北洋交互演示](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/political-engineering-chaos-game-evolution/balance.html)
