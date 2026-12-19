@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>叙事 RAG 实验室 · 风起梧桐</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1420;color:#e7eff7;font:15px/1.65 system-ui}main{width:min(1120px,93%);margin:24px auto 70px}a,small,output{color:#72e2ce}small{letter-spacing:1.5px}nav,.line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(24px,4vw,43px);line-height:1.25;margin:22px 0 10px}h2{font-size:20px;margin:0}p{color:#aec1d3;margin:8px 0 15px}section,article{background:#102130;border:1px solid #294457;border-radius:15px;padding:clamp(14px,2.3vw,26px);margin:14px 0}button,select{font:inherit;border:1px solid #47617a;border-radius:8px;color:#dbeaf7;background:#172c3e;padding:7px 12px;cursor:pointer}button:hover,[aria-pressed=true],#play{background:#76e3cf;color:#0b2131}input{width:100%;accent-color:#72e2ce}#methods{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}#graph{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:20px 0}#graph button{position:relative;padding:10px 0;font-size:13px;min-width:0}#graph button b{display:block;font-size:16px}#graph .gap{border-style:dashed;color:#91a7bb;background:#0e1c2b}#graph .fact{border-bottom:3px solid #ffc269}#graph .focus{outline:2px solid white;outline-offset:3px}#graph button:after{content:'';position:absolute;left:0;top:0;width:100%;height:100%;border-radius:8px;pointer-events:none}#graph .pulse:after{animation:pop .5s}@keyframes pop{from{box-shadow:0 0 0 4px #fff}to{box-shadow:0 0 0 9px transparent}}.stats,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stats div{border-left:2px solid #4bbdaa;padding-left:12px;color:#a9bdcd}.stats b{display:block;color:white;font-size:21px}.pair{grid-template-columns:1fr 1fr}.pair article{margin:8px 0}#quote{border-left:3px solid #ffbf61;padding:9px 14px;background:#162d40}summary{cursor:pointer;color:#8ce0cf}#context,.answer{white-space:pre-wrap;overflow-wrap:anywhere}.answer{border-top:1px solid #375269;padding-top:12px}#compare div{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:5px;padding:8px;border-bottom:1px solid #294457;font-size:14px}#compare .chosen{color:#75e0c8;background:#15363c}#compare span:not(:first-child){text-align:right}#hint{color:#ffcc88}section{scroll-margin:12px}@media(max-width:670px){#graph{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}#compare div{font-size:12px;padding:6px 0}#graph button b{font-size:14px}}
+</style>
+<main><nav><small>COGNITIVE MAPPING LAB　/　RAG</small><a href="../portfolio/">返回作品集</a></nav>
+<h1>只给 220 字，能讲清他为什么回去吗？</h1>
+<p>《风起梧桐》成田机场片段 · 江隐之找到硬币时，酒店在 300 米外，出站口却在 3 公里外。试着用有限的文字保留他的承诺、选择和行动。</p>
+<section><div class="line"><h2>01　分块 → 检索 → 组装上下文</h2><button id="play">逐步回放</button></div>
+<p>全章 21 个分块、20 条关系边。实验取其中 12 个连续节点，按原文顺序阅读。点击任一节点查看原句。</p>
+<label>字符预算　<output id="budget"></output><input id="slider" type="range" min="60" max="339" value="220"></label>
+<div class="line"><div id="methods"></div><button id="reset">还原 220 字</button></div>
+<div class="stats" id="stats"></div><div id="graph"></div>
+<p>青色为入选，虚线为未选，金色底边标记五项硬事实。保留相邻两端才计入一条关系。</p>
+<div id="quote"></div><p id="hint" role="status"></p>
+<details open><summary>本轮检索上下文 · 按原文拼接</summary><p id="context"></p></details>
+<div id="compare"></div><p>前两种策略按预设优先级依次尝试装入分块。路径策略枚举连续区间，优先保留最多相邻关系，再依次比较受保护节点数、硬事实数和字符数。预算按字符计算，完整路径共 339 字。</p>
+<a href="https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/9c757a5108d02e7b35b2645123df2058e68ac24a/Literary-Project-FengQiWuTong/rag/final-chapter/compare_retrieval.py">Python 检索实现</a>　<a href="https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/9c757a5108d02e7b35b2645123df2058e68ac24a/Literary-Project-FengQiWuTong/rag/final-chapter/graph.json">叙事图数据</a></section>
+<section id="replay"><div class="line"><h2>02　Qwen2.5-7B 生成与评测回放</h2><label>配对种子　<select id="seed"></select></label></div>
+<p>独立实验 · 本地 Ollama，温度 0.2，两种固定输入各运行 5 次。切换种子对照真实输出。上方预算只改变检索结果，浏览器不会调用模型。</p>
+<div class="pair" id="runs"></div>
+<p>分数为每组五次生成的均值，依据事实锚点和事件次序自动计算。193 字版本针对同一组约束编写，得分不代表整部作品的文学质量或跨场景表现。</p>
+<a href="https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/9c757a5108d02e7b35b2645123df2058e68ac24a/Literary-Project-FengQiWuTong/rag/final-chapter/results/qwen2.5-7b-local">原始生成记录与评分报告</a></section></main>
+<script>
+const data={"text": {"N01": "他前往成田机场，晚上11点最后一班车，", "N02": "最后一站不能刷卡，只能用硬币，还差300日元，", "N03": "出站口唯一的工作人员——一个日本中年男人，", "N04": "“你可以去换现金，但必须回来这是承诺。約束します”", "N05": "江隐之在成田机场外，深夜里街道里寻找便利店，一直找不到踪迹，", "N06": "“要不算了吧，他又不认识我，只知道我是个中国人，但，我是江隐之”", "N07": "命运总是那么有趣，他在他的钱包里找到了500日元的硬币，但刚刚没有找到；", "N08": "离原来的出站口有3km，而离酒店只有300m，酒店里有露天温泉；他怎么选择的呢？", "N09": "漆黑的异国他乡，他选择一个人走回去，", "N10": "凌晨12点半，那个中年男人还在，", "N11": "江隐之用蹩脚的日语说了一句“約束します”，把硬币交到了乘务员手上，“お待たせしました”", "N12": "依旧是江隐之蹩脚的日语，乘务员点点头，没有一丝情绪，但江隐之却如沐春风。"}, "facts": ["N02", "N04", "N07", "N08", "N10"], "protected": ["N02", "N04", "N06", "N07", "N08", "N09", "N10", "N11", "N12"], "order": [["N01", "N05", "N09", "N11", "N04", "N06", "N10", "N12", "N02", "N07", "N08", "N03"], ["N02", "N04", "N06", "N07", "N08", "N09", "N10", "N11", "N12", "N01", "N03", "N05"]], "groups": {"A": {"name": "结构化 · 193 字", "overall": "1.000", "order": "1.000", "input": "晚11点，他乘成田末班车。出站只能投币，他还差300日元。唯一值班者是日本中年男人。对方准他换钱，但要求回来：‘約束します。’他深夜寻找便利店未果。他想放弃：那人不认识我，只知我是中国人；但我是江隐之。钱包里忽然找到500日元。出站口3km，酒店300m且有温泉。他仍选择独自走回去。凌晨12点半，男人仍在。他交出硬币：‘約束します。お待たせしました。’男人无情绪地点头，他却如沐春风。"}, "B": {"name": "原文 · 339 字", "overall": "0.793", "order": "0.563", "input": "他前往成田机场，晚上11点最后一班车，最后一站不能刷卡，只能用硬币，还差300日元，出站口唯一的工作人员——一个日本中年男人，“你可以去换现金，但必须回来这是承诺。約束します”江隐之在成田机场外，深夜里街道里寻找便利店，一直找不到踪迹，“要不算了吧，他又不认识我，只知道我是个中国人，但，我是江隐之”命运总是那么有趣，他在他的钱包里找到了500日元的硬币，但刚刚没有找到；离原来的出站口有3km，而离酒店只有300m，酒店里有露天温泉；他怎么选择的呢？漆黑的异国他乡，他选择一个人走回去，凌晨12点半，那个中年男人还在，江隐之用蹩脚的日语说了一句“約束します”，把硬币交到了乘务员手上，“お待たせしました”依旧是江隐之蹩脚的日语，乘务员点点头，没有一丝情绪，但江隐之却如沐春风。"}}, "runs": {"73101": {"A": "{\n  \"events\": [\n    \"晚11点，他乘成田末班车。\",\n    \"出站只能投币，他还差300日元。\",\n    \"唯一值班者是日本中年男人。对方准他换钱，但要求回来：‘約束します。’\",\n    \"他深夜寻找便利店未果。\",\n    \"他想放弃：那人不认识我，只知我是中国人；\",\n    \"但他是江隐之。钱包里忽然找到500日元。\",\n    \"出站口3km，酒店300m且有温泉。他仍选择独自走回去。\",\n    \"凌晨12点半，男人仍在。他交出硬币：‘約束します。お待たせしました。’\",\n    \"男人无情绪地点头，他却如沐春风\"\n  ],\n  \"dialogue\": [\n    \"‘約束します。’\",\n    \"‘約束します。お待たせしました。’\"\n  ],\n  \"decision_motive\": \"他是江隐之，有责任感和信用观念。\",\n  \"closing_emotion\": \"他感到温暖，而对方则显得冷漠。\"\n}", "B": "{\n  \"events\": [\n    \"他前往成田机场\",\n    \"晚上11点最后一班车，最后一站不能刷卡，只能用硬币，还差300日元\",\n    \"在出站口寻找换钱的地方，但没有找到\",\n    \"江隐之在钱包里找到了500日元的硬币\",\n    \"江隐之选择走回酒店，距离为3km\",\n    \"凌晨12点半，江隐之回到原出站口，用蹩脚的日语说了一句“約束します”，把硬币交给了乘务员\",\n    \"乘务员回应了他\"\n  ],\n  \"dialogue\": [\n    \"你可以去换现金，但必须回来这是承诺。約束します\",\n    \"要不算了吧，他又不认识我，只知道我是个中国人，但，我是江隐之\",\n    \"お待たせしました\"\n  ],\n  \"decision_motive\": \"为了遵守之前的承诺，即使在深夜独自一人走回酒店。\",\n  \"closing_emotion\": \"虽然乘务员没有情绪反应，但江隐之感到如沐春风。\"\n}"}, "73102": {"A": "{\n  \"events\": [\n    \"晚11点，他乘成田末班车。\",\n    \"出站只能投币，他还差300日元。\",\n    \"唯一值班者是日本中年男人。对方准他换钱，但要求回来：‘約束します。’\",\n    \"他深夜寻找便利店未果。\",\n    \"他想放弃：那人不认识我，只知我是中国人；\",\n    \"但他是江隐之。钱包里忽然找到500日元。\",\n    \"出站口3km，酒店300m且有温泉。他仍选择独自走回去。\",\n    \"凌晨12点半，男人仍在。他交出硬币：‘約束します。お待たせしました。’\",\n    \"男人无情绪地点头，他却如沐春风\"\n  ],\n  \"dialogue\": [\n    \"‘約束します。’\",\n    \"‘約束します。お待たせしました。’\"\n  ],\n  \"decision_motive\": \"他想遵守承诺，并且酒店就在附近。\",\n  \"closing_emotion\": \"男人无情绪，但江隐之感到如沐春风。\"\n}", "B": "{\n  \"events\": [\n    \"他前往成田机场\",\n    \"晚上11点最后一班车，最后一站不能刷卡，只能用硬币，还差300日元\",\n    \"他在成田机场外寻找便利店，但没有找到\",\n    \"他在钱包里找到了500日元的硬币\",\n    \"他选择一个人走回去，凌晨12点半\",\n    \"那个中年男人还在出站口\",\n    \"江隐之用蹩脚的日语说了一句“約束します”，把硬币交到了乘务员手上\",\n    \"乘务员回答了‘お待たせしました’\"\n  ],\n  \"dialogue\": [\n    \"你可以去换现金，但必须回来这是承诺。約束します\",\n    \"要不算了吧，他又不认识我，只知道我是个中国人，但，我是江隐之\",\n    \"お待たせしました\"\n  ],\n  \"decision_motive\": \"他不想因为300日元而违背自己的原则和承诺\",\n  \"closing_emotion\": \"虽然乘务员没有情绪反应，但江隐之感到如沐春风\"\n}"}, "73103": {"A": "{\n  \"events\": [\n    \"晚11点，他乘成田末班车。\",\n    \"出站只能投币，他还差300日元。\",\n    \"唯一值班者是日本中年男人。对方准他换钱，但要求回来：‘約束します。’\",\n    \"他深夜寻找便利店未果。\",\n    \"他想放弃：那人不认识我，只知我是中国人；\",\n    \"但他是江隐之。钱包里忽然找到500日元。\",\n    \"出站口3km，酒店300m且有温泉。他仍选择独自走回去。\",\n    \"凌晨12点半，男人仍在。他交出硬币：‘約束します。お待たせしました。’\",\n    \"男人无情绪地点头，他却如沐春风\"\n  ],\n  \"dialogue\": [\n    \"‘約束します。’\",\n    \"‘約束します。お待たせしました。’\"\n  ],\n  \"decision_motive\": \"他是江隐之，有责任感和信用观念；尽管对方只是个陌生人。\",\n  \"closing_emotion\": \"他感到温暖，而日本中年男人则显得平静。\"\n}", "B": "{\n  \"events\": [\n    \"他前往成田机场\",\n    \"晚上11点最后一班车，最后一站不能刷卡，只能用硬币，还差300日元\",\n    \"在出站口寻找换现金的地方，但没有找到\",\n    \"江隐之在钱包里找到了500日元的硬币\",\n    \"他选择一个人走回去，凌晨12点半\",\n    \"那个中年男人还在，江隐之用蹩脚的日语说了一句“約束します”，把硬币交到了乘务员手上\",\n    \"乘务员回答了“お待たせしました”，没有情绪\"\n  ],\n  \"dialogue\": [\n    \"你可以去换现金，但必须回来这是承诺。約束します\",\n    \"要不算了吧，他又不认识我，只知道我是个中国人，但，我是江隐之\",\n    \"お待たせしました\"\n  ],\n  \"decision_motive\": \"为了遵守承诺，即使在深夜也返回成田机场\",\n  \"closing_emotion\": \"虽然乘务员没有情绪反应，但江隐之感到如沐春风\"\n}"}, "73104": {"A": "{\n  \"events\": [\n    \"晚11点，他乘成田末班车。\",\n    \"出站只能投币，他还差300日元。\",\n    \"唯一值班者是日本中年男人。对方准他换钱，但要求回来：‘約束します。’\",\n    \"他深夜寻找便利店未果。\",\n    \"他想放弃：那人不认识我，只知我是中国人；\",\n    \"但他是江隐之。钱包里忽然找到500日元。\",\n    \"出站口3km，酒店300m且有温泉。\",\n    \"他仍选择独自走回去。\",\n    \"凌晨12点半，男人仍在。他交出硬币：‘約束します。お待たせしました。’\",\n    \"男人无情绪地点头，他却如沐春风\"\n  ],\n  \"dialogue\": [\n    \"‘約束します。’\",\n    \"‘約束します。お待たせしました。’\"\n  ],\n  \"decision_motive\": \"他是江隐之，有责任感和信用观念。\",\n  \"closing_emotion\": \"他感到温暖而感激，男人则显得平静但尊重。\"\n}", "B": "{\n  \"events\": [\n    \"他前往成田机场\",\n    \"晚上11点最后一班车，最后一站不能刷卡，只能用硬币，还差300日元\",\n    \"他在成田机场外寻找便利店但未找到\",\n    \"他在钱包里找到了500日元的硬币\",\n    \"江隐之选择一个人走回去，凌晨12点半\",\n    \"那个中年男人还在出站口\",\n    \"江隐之用蹩脚的日语说了一句“約束します”，把硬币交到了乘务员手上\",\n    \"乘务员回答了他的话\"\n  ],\n  \"dialogue\": [\n    \"你可以去换现金，但必须回来这是承诺。約束します\",\n    \"要不算了吧，他又不认识我，只知道我是个中国人，但，我是江隐之\",\n    \"お待たせしました\"\n  ],\n  \"decision_motive\": \"他不想浪费时间寻找便利店，也不想在深夜里继续等待。\",\n  \"closing_emotion\": \"虽然乘务员没有情绪反应，但江隐之却感到温暖。\"\n}"}, "73105": {"A": "{\n  \"events\": [\n    \"晚11点，他乘成田末班车。\",\n    \"出站只能投币，他还差300日元。\",\n    \"唯一值班者是日本中年男人。对方准他换钱，但要求回来：‘約束します。’\",\n    \"他深夜寻找便利店未果。\",\n    \"他想放弃：那人不认识我，只知我是中国人；\",\n    \"但他是江隐之。钱包里忽然找到500日元。\",\n    \"出站口3km，酒店300m且有温泉。他仍选择独自走回去。\",\n    \"凌晨12点半，男人仍在。他交出硬币：‘約束します。お待たせしました。’\",\n    \"男人无情绪地点头，他却如沐春风\"\n  ],\n  \"dialogue\": [\n    \"‘約束します。’\",\n    \"‘約束します。お待たせしました。’\"\n  ],\n  \"decision_motive\": \"他是江隐之，有责任感和信用观念。\",\n  \"closing_emotion\": \"他感到温暖，而男人则显得冷漠。\"\n}", "B": "{\n  \"events\": [\n    \"他前往成田机场\",\n    \"晚上11点最后一班车，最后一站不能刷卡，只能用硬币，还差300日元\",\n    \"他在成田机场外寻找便利店未果\",\n    \"在钱包里找到了500日元的硬币\",\n    \"选择一个人走回去\",\n    \"凌晨12点半到达出站口\",\n    \"把硬币交到了乘务员手上\"\n  ],\n  \"dialogue\": [\n    \"你可以去换现金，但必须回来这是承诺。約束します\",\n    \"要不算了吧，他又不认识我，只知道我是个中国人，但，我是江隐之\",\n    \"お待たせしました\"\n  ],\n  \"decision_motive\": \"为了遵守承诺并完成旅程\",\n  \"closing_emotion\": \"虽然乘务员没有情绪反应，但江隐之感到如沐春风\"\n}"}}}
+const $=id=>document.getElementById(id),ids=Object.keys(data.text),cost=S=>S.reduce((v,k)=>v+Array.from(data.text[k]).length,0)
+const labels=['末班车','缺少零钱','站口职员','许下承诺','寻找商店','内心抉择','找到硬币','距离冲突','折返','深夜等候','交付硬币','释然']
+const methods=['表面高频','证据优先','路径感知']
+const count=(s,a)=>s.filter(k=>a.includes(k)).length
+function metrics(s){return [s.length-1,count(s,data.protected),count(s,data.facts),cost(s)]}
+function better(a,b){for(let j=0;j<a.length;j++)if(a[j]!=b[j])return a[j]>b[j];return false}
+function retrieve(mode,b){
+ let s=[]
+ if(mode<2){for(const k of data.order[mode])if(cost([...s,k])<=b)s.push(k)}
+ else for(let i=0;i<12;i++)for(let j=i+1;j<=12;j++){
+  const a=ids.slice(i,j)
+  if(cost(a)<=b&&better(metrics(a),metrics(s)))s=a
+ }
+ return s
+}
+let mode=1,focus='N04',timer=null,step=12
+const pct=(n,d)=>(100*n/d).toFixed(1)+'%'
+function edges(s){return ids.filter((k,i)=>i&&s.includes(k)&&s.includes(ids[i-1])).length}
+function quote(s){$('quote').textContent=focus+(s.includes(focus)?' · 入选　':' · 未选　')+data.text[focus]}
+function paint(){
+ const b=+$('slider').value,sets=methods.map((_,i)=>retrieve(i,b)),order=sets[mode],s=order.slice(0,step)
+ $('budget').value=b+' 字'
+ $('play').textContent=timer?'暂停回放':step<order.length?'继续回放':'逐步回放'
+ $('stats').innerHTML=['使用字符','硬事实','相邻关系','路径连续'].map((label,i)=>'<div>'+label+'<b>'+[cost(s)+' / '+b,count(s,data.facts)+' / 5',edges(s)+' / 11',!s.length?'—':edges(s)===s.length-1?'是':'否'][i]+'</b></div>').join('')
+ $('graph').replaceChildren(...ids.map((k,i)=>{
+  const btn=document.createElement('button')
+  btn.className=[s.includes(k)?'':'gap',data.facts.includes(k)?'fact':'',focus===k?'focus':'',timer&&k===focus?'pulse':''].join(' ')
+  btn.setAttribute('aria-pressed',s.includes(k));btn.innerHTML=k+'<b>'+labels[i]+'</b>'
+  btn.onclick=()=>{focus=k;quote(s);document.querySelectorAll('#graph button').forEach(x=>x.classList.toggle('focus',x===btn))}
+  return btn
+ }))
+ quote(s)
+ $('context').textContent=ids.filter(k=>s.includes(k)).map(k=>data.text[k]).join('')||'等待选取分块'
+ $('hint').textContent=step<order.length?'按策略入选 '+step+' / '+order.length+' 个节点，下表展示完整检索结果。':s.length===12?'已完整保留全部 11 条相邻关系。':count(s,data.facts)===5?'硬事实齐全，但路径仍有缺口。试试路径感知。':'未覆盖的硬事实：'+data.facts.filter(k=>!s.includes(k)).join('、')
+ $('compare').innerHTML=[['策略','字符','硬事实','关系保留'],...sets.map((a,i)=>[methods[i],cost(a),pct(count(a,data.facts),5),pct(edges(a),11)])].map((row,i)=>'<div class="'+(i===mode+1?'chosen':'')+'">'+row.map(v=>'<span>'+v+'</span>').join('')+'</div>').join('')
+}
+function stop(){clearInterval(timer);timer=null}
+function refresh(){stop();step=12;Array.from($('methods').children).forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));paint()}
+methods.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{mode=i;refresh()};$('methods').append(b)})
+$('slider').oninput=refresh;$('reset').onclick=()=>{mode=1;focus='N04';$('slider').value=220;refresh()}
+$('play').onclick=()=>{
+ if(timer){stop();paint();return}
+ const a=retrieve(mode,+$('slider').value)
+ if(step>=a.length)step=0
+ function tick(){focus=a[step++];if(step>=a.length)stop();paint()}
+ timer=setInterval(tick,720);tick()
+}
+for(const seed of Object.keys(data.runs))$('seed').add(new Option(seed,seed))
+function replay(){
+ $('runs').replaceChildren(...['B','A'].map(k=>{
+ const box=document.createElement('article'),v=data.groups[k]
+ box.innerHTML='<h2>'+v.name+'</h2><p>约束均分 '+v.overall+'　因果顺序 '+v.order+'</p><details><summary>查看固定输入</summary><p></p></details><div class="answer"></div>'
+ box.querySelector('details p').textContent=v.input
+ box.lastChild.textContent=data.runs[$('seed').value][k];return box
+ }))
+}
+$('seed').onchange=replay;refresh();replay()
+</script></html>
