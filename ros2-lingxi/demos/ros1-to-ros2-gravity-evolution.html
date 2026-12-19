@@ -112,12 +112,18 @@
   var ctx = cv.getContext('2d');
   var W = 720, H = 480, CX = 360, CY = 240;
 
+  // 保留模型坐标，按画布显示尺寸和屏幕像素比绘制。
+  cv.style.aspectRatio = W + ' / ' + H;
   function fitDPR(){
     var dpr = window.devicePixelRatio || 1;
-    cv.width = W * dpr; cv.height = H * dpr;
-    cv.style.height = (H * (cv.clientWidth / W)) + 'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var width = Math.round(cv.clientWidth * dpr);
+    var height = Math.round(cv.clientHeight * dpr);
+    if (!width || !height) return;
+    if (cv.width !== width) cv.width = width;
+    if (cv.height !== height) cv.height = height;
+    ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
   }
+  if (window.ResizeObserver) new ResizeObserver(fitDPR).observe(cv);
 
   var SUN = {name:'Master', color:'#ba7517', r:24, orbit:0, w:0, ph:0};
   var PLANETS = [
