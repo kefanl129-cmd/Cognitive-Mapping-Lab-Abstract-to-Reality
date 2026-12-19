@@ -99,7 +99,7 @@ flowchart TD
 
 ## 第 13–14 层 · 剩余价值与宏微观反馈
 
-[打开对照实验](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/political-engineering-chaos-game-evolution/#surplus)
+[打开对照实验](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/surplus-value/)
 
 作者确认 ω=c+v+n 中 n=m。微观个体 i 处于宏观环境 N 中，需求和竞争影响企业用工，企业决策又经工资总额、消费和投资反馈至总体。固定 m 压缩 v 与延长工作日、缩短必要劳动时间分开比较。全国比率按可变资本加权。共同极限 a 是附加假设，分层与停滞需另行检验。
 
