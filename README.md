@@ -2,6 +2,8 @@
 > **[打开个人作品集 / 工程简历](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/portfolio/)**  
 > 集成 11 个浏览器原生动态 Demo，展示结构性思维、跨领域工程融合与可持续迭代方法。
 
+[**高德智能开发黑客松 · 经济空间秩序**](economic-spatial-order/) ｜ 盐城悦达889 · 门店数据核验与取餐路径实验
+
 
 [叙事 RAG · 动态检索与生成回放](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/rag-lab/)
 
@@ -70,7 +72,7 @@ Contents:
 
 ## Sub-project: Economic Spatial Order
 
-[economic-spatial-order/](economic-spatial-order/README.md) is the next structurally aligned sub-project. It transfers the lab's workflow—state space, transition mechanism, constraint calibration, and live visualization—from software architecture to regional economic networks.
+[economic-spatial-order/](economic-spatial-order/README.md) includes the ESO-001 hackathon prototype. It transfers the lab's workflow—state space, transition mechanism, constraint calibration, and live visualization—from software architecture to regional economic networks.
 
 Its initial focus is the evolution from single-center attraction to multi-center potential gradients and sustained non-equilibrium flows. The project distinguishes Lösch's self-organizing central-place network from Myrdal-style cumulative causation, and treats Δp as a model variable requiring empirical calibration rather than literal physical pressure.
 
