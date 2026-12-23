@@ -1,5 +1,7 @@
 # 经济空间秩序 · Economic Spatial Order
 
+**[打开 ESO V010 注意力棋局](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V010/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V010 博弈规则](V010/)
+
 **[打开 ESO V009 客流预测与误差反馈实验台](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V009/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V009 演示说明](V009/)
 
 **立足当下，以最低必要条件，创造可验证的未来改善。**
