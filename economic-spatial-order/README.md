@@ -1,5 +1,9 @@
 # 经济空间秩序 · Economic Spatial Order
 
+**立足当下，以最低必要条件，创造可验证的未来改善。**
+
+[决策与约束测试](audit/decision.py) · [客流回测](audit/backtest.py)
+
 > Cognitive Mapping Lab 子项目：把区域经济、中心地网络与资源流动抽象为可计算、可交互、可验证的动态模型。
 
 ## 高德智能开发黑客松 · 盐城悦达889
@@ -44,18 +48,154 @@ $$
 
 **分流示例（模拟）**　100 次机会中，甲店从 30 增至 40，乙店从 50 降至 43，外部选项从 20 降至 17。甲店增加 10 次，商圈净增只有 3 次。区域评价应同时报告这两个数。
 
-### 运筹学三要素与双分支
+### 可迁移决策规则 · 从当前条件选择下一期行动
 
-1. **决策变量**　选择既有门店可用的取餐点、服务时段及各客源组的服务量 $y_{ij}$。六边形网格用于生成候选位置，逐点核查实际入口、道路和营业条件。
-2. **约束**　令 $0\le y_{ij}\le D_iP_{ij}(x)$，$\sum_i y_{ij}\le U_j$。$U_j$ 是按同一时段、同一机会单位折算的承接上限。不可达路线强制流量为零，预算和已承诺服务量同时满足。无可行方案时报告缺口。
-3. **目标**　记 $S_J=\sum_{j\in J}\sum_i y_{ij}$。单店分析取目标门店，区域分析取全部参与门店。各方案都要复算区域总量和相对现状的变化。
+**先约定下一期必须守住的服务，再问最少需要多少资源。** 以决策时刻 $t$ 为界，只使用已发布的信息预测 $t+h$。每次登记区域、时区、边界、单位、预测期、数据可用时间、规则版本和现状方案 $x_0$。下列约束适用于有限候选、互斥选择、单期可分的期望流量。一次多店消费要先改用行程或多次选择模型。
 
-| 分支 | 优化目标 | 求解思路 |
-|---|---|---|
-| 勒施 · 稳定扩张 | $\max S_J$，争取可承接的有效注意力 | 连续可微子问题用多起点阻尼牛顿法，离散点位逐一比较 |
-| 韦伯 · 收缩或中断 | 在 $S_J\ge S_{\min}>0$ 下最小化 $\sum_{ij}d_{ij}y_{ij}$ | 固定路线后用线性约束和等成本超平面求解，成本单位为机会·分钟 |
+**1. 生成方案并核算流量。** 对同一情景 $s$，所有方案共用客源规模与外部选项。用上面的核函数逐方案重算 $q_{ij}=D_iP_{ij}$。固定 $w_0=1$ 作为尺度，估计合并参数 $\theta_j=\alpha\ln w_j$，避免同时自由拟合吸引力与指数。$\beta$ 的单位为分钟的倒数。缺路线不能当作零分钟，只有确认不可达才置零概率。
 
-服务下限由业务承诺给定，防止零服务成为最低成本解。保留多个局部候选及并列解。只有穷举有限候选并核实各子问题最优性后，才声明在该候选集内全局最优。
+假设超容量时按比例接待，未接待者离开，暂不模拟二次选择。令 $U_j$ 为同单位承接上限，下面省略方案和情景下标。
+
+$$
+y_{ij}=q_{ij}\frac{U_j}{\max(U_j,A_j)}\quad(U_j+A_j>0),\qquad
+y_{ij}=0\quad(U_j=A_j=0).
+$$
+
+每组外流 $L_i=D_i-\sum_j y_{ij}\ge0$ 同时包含主动放弃与超容量损失。核对 $\sum_i y_{ij}\le U_j$ 和 $\sum_{ij}y_{ij}+\sum_iL_i=\sum_iD_i$。服务结果由方案决定，优化器不能任意删减高成本客流。存在排队反馈时，必须另行验证通行与等待时间的一致性。
+
+**2. 固定任务和预算。** $x$ 是可执行的点位、取餐时段或服务组合。网格只生成候选，先核验入口、时限和权限。令 $B(x)$ 为同一单位的资源投入，$B_{\max}$ 为当前预算。$T_i=\sum_j y_{ij}$，$S_J=\sum_{j\in J,i}y_{ij}$，$S$ 为全区服务量。每个纳入任务的客源组有事先约定的正下限 $b_i$。在所有预设情景中要求
+
+$$
+B(x)\le B_{\max},\qquad T_i(x,s)\ge b_i,\qquad S(x,s)\ge S(x_0,s).
+$$
+
+区域不减是本版明确采用的保护条件。只知单店时不能声称满足它。去掉预算上限、保留其他约束，最小化 $B(x)$ 得到最低可行投入。若仍无解，列出逐方案的缺口，不静默降低承诺。
+
+**3. 选择唯一主目标。** 记满足上述条件的集合为 $\mathcal F$。单店取 $J$ 为目标店并固定其他门店规则，区域取全部门店。成本分支始终按全区固定任务计量。
+
+| 分支 | 在可行集内比较的量 |
+|---|---|
+| 勒施 · 扩张 | 最大化最差情景的增量 $\min_s[S_J(x,s)-S_J(x_0,s)]$ |
+| 韦伯 · 保障 | 最小化最差情景的固定任务出行负担 $\max_s\sum_i b_i\sum_j d_{ij}y_{ij}/T_i$ |
+
+保障分支按每组平均分钟数乘相同任务量，单位为机会·分钟。它衡量用户出行负担，企业货币成本另需账本。主目标相同时选投入更少者，仍并列则全部保留。固定方案和任务分配后，线性等成本面可用于比较。含竞争归一化或容量截断时，超平面距离不能直接证明成本最小。阻尼牛顿法只用于光滑子问题。有限枚举只能保证给定候选和情景内最优。
+
+**4. 反馈与迁移。** 决策前冻结预测、基线、执行方案、观察窗口及可接受损失。执行后用同口径记录实际服务、出行时间和预算。服务违约或超预算时暂停推广并复核现状是否仍可行。未执行方案没有实测结果，优先用随机交替时段或匹配对照估计增量并检查邻店分流。将成熟观测加入下一轮，重新拟合后在后续窗口与原规则比较。缺对照只报告预测偏差。换区域时重新校准选择权重、时距、容量、日历和阈值，按整区留出检验迁移，禁止直接沿用盐城系数。
+
+<details>
+<summary>Python 3 参考实现 · 已核验情景表的方案比较与反例测试</summary>
+
+输入为上游已核验的预期接待量和分钟数，按来源与门店配对。所有情景显式保留零流量行。用整数或十进制字符串精确比较输入表值，指数核的浮点误差仍需单独检查。空集合代表无可行解。示例为模拟数据，覆盖分配、决策和反馈检查，反馈增量下界需由独立对照实验提供，尚未接入真实执行反馈。
+
+```python
+from fractions import Fraction as F
+
+def choose(plans, current, mode, target, budget, scope=None):
+    # plans[x] = (resource, scenarios), scenarios[s][(origin, store)] = (flow, minutes)
+    if mode not in ("grow", "protect") or current not in plans:
+        raise ValueError("missing mode or baseline")
+    def qty(v):
+        if type(v) not in (int, str, F):
+            raise ValueError("use integers or decimal strings")
+        v = F(v)
+        if v < 0:
+            raise ValueError("negative input")
+        return v
+    b = {i: qty(v) for i, v in target.items()}
+    if not b or min(b.values()) <= 0:
+        raise ValueError("positive tasks required")
+    ref = plans[current][1]
+    if not ref:
+        raise ValueError("no scenarios")
+    def evaluate(rows):
+        if not rows or {i for i,j in rows} != set(b):
+            raise ValueError("incomplete origins")
+        if scope is not None and scope not in {j for i,j in rows}:
+            raise ValueError("unknown store")
+        flow = {k: qty(v) for k,(v,d) in rows.items()}
+        served = {i: sum(v for (h,j),v in flow.items() if h == i) for i in b}
+        cost = sum(qty(rows[i,j][1])*v*b[i]/served[i]
+                   for (i,j),v in flow.items() if served[i])
+        focus = sum(v for (i,j),v in flow.items() if scope is None or j == scope)
+        return focus, sum(flow.values()), cost, served
+    base = {s:evaluate(rows) for s,rows in ref.items()}
+    scores = {}
+    for name,(resource,scenarios) in plans.items():
+        if scenarios.keys() != ref.keys():
+            raise ValueError("scenario mismatch")
+        resource = qty(resource)
+        values = []
+        for s,rows in scenarios.items():
+            if rows.keys() != ref[s].keys():
+                raise ValueError("route mismatch")
+            focus,total,cost,served = evaluate(rows)
+            if any(served[i] < b[i] for i in b) or total < base[s][1]:
+                continue
+            values.append(focus-base[s][0] if mode=="grow" else -cost)
+        if len(values)==len(ref) and resource<=qty(budget):
+            scores[name]=(min(values),-resource)
+    return {k for k,v in scores.items() if v==max(scores.values())}
+
+def plan(a,b,d=5,r=0):
+    return r, {"normal":{("zone","A"):(a,d),("zone","B"):(b,d)}}
+
+p = {"old":plan(30,50),"shift":plan(40,40),"net":plan(35,50,6),
+     "loss":plan(60,10),"fast":plan(30,50,3),"over":plan(99,1,1,9)}
+def check(mode,scope=None,n=60):
+    return choose(p,"old",mode,{"zone":n},1,scope)
+assert check("grow","A")=={"shift"}
+assert check("grow")=={"net"}
+assert check("protect")=={"fast"}
+assert check("protect",n=101)==set()
+p["tie"]=plan(35,50,6)
+assert check("grow")=={"net","tie"}
+p["net"][1]["normal"]["zone","A"]=(0,6)
+assert check("grow")=={"tie"}
+
+def allocate(demand, weights, capacity, minutes, beta):
+    from math import exp, isfinite
+    if not demand or not capacity or weights.keys()!=capacity.keys():
+        raise ValueError("incomplete")
+    pairs={(i,j) for i in demand for j in capacity}
+    if minutes.keys()!=pairs:
+        raise ValueError("unknown route")
+    for v in [beta,*demand.values(),*capacity.values(),*weights.values(),
+              *(d for d in minutes.values() if d is not None)]:
+        if not isfinite(v) or v<0:
+            raise ValueError("invalid quantity")
+    if min(weights.values())<=0:
+        raise ValueError("invalid attraction")
+    # None is reserved for confirmed closure. weights = exp(theta)
+    k={(i,j):0 if d is None else weights[j]*exp(-beta*d)
+       for (i,j),d in minutes.items()}
+    q={(i,j):demand[i]*k[i,j]/(1+sum(k[i,h] for h in capacity))
+       for i,j in pairs}
+    a={j:sum(q[i,j] for i in demand) for j in capacity}
+    return {(i,j):(str(q[i,j]*min(1,capacity[j]/a[j]) if a[j] else 0),
+                   str(minutes[i,j] or 0)) for i,j in pairs}
+
+def feedback(expected_key, observed_key, served, tasks, spent, budget,
+             effect_lower_bound, minimum_gain):
+    # key includes site, boundary, metric, unit, horizon and assigned action
+    if not tasks or expected_key!=observed_key or served.keys()!=tasks.keys():
+        return "hold"
+    if spent>budget or any(served[i]<tasks[i] for i in tasks):
+        return "review"
+    if effect_lower_bound is None or not effect_lower_bound>=minimum_gain:
+        return "hold"
+    return "eligible_for_review"
+
+z=allocate({"i":100},{"a":1,"b":1},{"a":20,"b":80},
+           {("i","a"):3,("i","b"):None},0)
+assert F(z["i","a"][0])==20 and F(z["i","b"][0])==0
+assert feedback("site1","site2",{1:6},{1:6},0,1,2,1)=="hold"
+assert feedback("x","x",{1:5},{1:6},0,1,2,1)=="review"
+assert feedback("x","x",{1:6},{1:6},0,1,None,1)=="hold"
+assert feedback("x","x",{1:6},{1:6},0,1,2,1)=="eligible_for_review"
+
+```
+
+</details>
 
 ### 如何区分周期与注意力变化
 
@@ -174,7 +314,7 @@ M_{t-1} & |D_t|<\delta
 \end{cases}
 $$
 
-已核实的重大供应中断优先触发熊市，并同步更新可用产能与路线。常规输入缺失时暂停自动判断。首次落在中间区间且没有历史状态时，记录为待判定。
+已核实的重大供应中断优先触发熊市，并同步更新可用产能与路线。上式为方向候选。扩张还须满足预先校准的稳定性上限和最低可用产能，产能下降导致缺口增加时禁止仅凭该项进入扩张。超出风险上限转入保障评估。阈值未校准、历史不足或常规输入缺失时暂停自动判断。首次落在中间区间且没有历史状态时，记录为待判定。
 
 **切换示例（模拟）**　取 $\delta=0.2$，连续信号为 $0.30,0.08,-0.25,-0.06,0.21$，分支依次为牛、牛、熊、熊、牛。两次进入中间区间都保留前态，减少反复切换。
 
@@ -199,7 +339,7 @@ b_j\leq\sum_m x_{jm}\leq Q_j,\qquad
 x_{jm}\leq Q_j A_{jm}.
 $$
 
-若排队时间随产量变化，需按候选方案重新验证时限。熊市必须明确最低服务任务，全部下限为零时应提示停产可能最便宜。若承诺超过产能或路线中断导致无解，报告缺口，保留原约束。
+若排队时间随产量变化，需按候选方案重新验证时限。熊市必须明确最低服务任务，未指定正服务任务时暂停成本优化。若承诺超过产能或路线中断导致无解，报告缺口，保留原约束。
 
 ### 4. 检验理论方案能否改善现实
 
@@ -243,7 +383,9 @@ Sₜ = ⟨Vₜ, Eₜ, Pₜ, Jₜ, Cₜ, Gₜ⟩
 
 候选流动方程：
 
-Jᵢⱼ(t) = κᵢⱼ · max(0, Δpᵢⱼ(t) − Cᵢⱼ(t))
+期望流量 Jᵢⱼ(t) = κᵢⱼ · max(0, Δpᵢⱼ(t) − Cᵢⱼ(t))
+
+该式只生成未约束的流动意愿。Δp 和 C 必须同量纲，κ 非负，实际流量还须满足流出资源和流入容量限制。不得与选择核的结果重复累加。
 
 其中 Δp 是供需与机会差的抽象序参量，不等同于物理压强；κᵢⱼ 表示连接的传导能力。
 
@@ -294,3 +436,4 @@ Jᵢⱼ(t) = κᵢⱼ · max(0, Δpᵢⱼ(t) − Cᵢⱼ(t))
 现实问题 → 状态空间 → 转移机制 → 约束校准 → 在线动态可视化
 
 ROS 子项目已经收官，其最终在线成果是 [ROS1→ROS2 多拟态动态演化实验台](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/ros2-lingxi/demos/ros-evolution-polymorphic-demo.html)。经济空间秩序将沿用这条工作流，形成独立的第二个跨学科映射案例。
+
