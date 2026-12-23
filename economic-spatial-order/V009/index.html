@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ESO 009 · 盐城客流实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f6;color:#142e40;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header div{max-width:1160px;margin:auto;padding:0 4%}header{background:#122e40;color:white;padding:17px 0}header b{letter-spacing:3px;color:#74e3cc}span{float:right}h1{font-size:clamp(25px,4vw,36px);margin:26px 0 0;letter-spacing:-1px}p,small{color:#536b79}p{margin:6px 0 18px}section,article{background:white;border:1px solid #dde5e9;border-radius:16px;padding:22px;min-width:0}h2{margin:0 0 12px;font-size:19px}button{cursor:pointer;background:#eaf0f3;color:#183947;border:0;border-radius:8px;padding:9px 13px;font:inherit}button:hover,button.on{background:#123a50;color:white}button:disabled{opacity:.4;cursor:default}.row,.stats,nav{display:grid;gap:14px;margin:16px 0}.row{grid-template-columns:1.9fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}strong{display:block;font-size:clamp(20px,4vw,32px)}.active{background:#093f43;color:white}.active small{color:#a0e5d7}nav{grid-template-columns:repeat(7,1fr);gap:4px}nav button{padding:7px 0}svg{width:100%;display:block;margin-top:12px}input{width:100%;accent-color:#008678}label{display:block;margin:15px 0 7px}hr{border:0;border-top:1px solid #e3ebee;margin:18px 0}#result{background:#edf7f4;padding:12px;border-radius:9px}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #edf1f3}td:first-child,th:first-child{text-align:left}i{display:inline-block;height:10px;background:#008678;border-radius:3px}summary{cursor:pointer;font-weight:bold}footer{margin:24px 0 50px;color:#536b79}em{color:#007b70;font-style:normal} @media(max-width:760px){.row{grid-template-columns:1fr}section,article{padding:13px}.stats{gap:5px}.stats article{padding:9px}header{font-size:12px}td,th{padding:7px}body{font-size:14px}}
+</style>
+<header><div><span>盐城　/　2026.12　 •　离线回放</span><b>ESO　009</b>　经济空间秩序工程</div></header>
+<main><h1>客流预测与误差反馈</h1><p>悦达889　·　12 月 7–13 日启动，14–20 日回测。下方为整周加权绝对百分比误差（WAPE），越低越好。</p>
+<div class="stats"><article>上周同日<strong id="s0"></strong><small>简单基准</small></article><article>周期两组<strong id="s1"></strong><small>工作日 / 周末</small></article><article class="active">延迟反馈<strong id="s2"></strong><small id="diff"></small></article></div>
+<div class="row"><section><span><button id="play">▶ 回放</button></span><h2>01　逐日复盘</h2>
+<small>● 实测　 <em>● 反馈预测</em>　 <b style="color:#ae5a13">┄ 周期预测</b>　/　台</small>
+<svg id="chart" viewBox="0 0 560 245" role="img" aria-label="七日实测与两种预测，选中日以色带标记"></svg>
+<nav id="days" aria-label="选择日期"></nav><div id="result" aria-live="polite"></div></section>
+<section><h2>02　调整反馈</h2><label for="gain"><span id="lambda"></span>修正系数 λ</label><input type="range" min="0" max="1" step=".05" value=".5" id="gain">
+<small>0 关闭修正　·　0.5 默认　·　1 全量修正</small><hr><div id="calc"></div><hr><button id="reset">恢复默认</button> <button id="save">导出明细 ↓</button></section></div>
+<section><h2>03　同日对照 · 悦达889 与盐城宝龙广场</h2><p>仅比较有配对记录的 5 天。绿条表示悦达在两处到达计数之和中的占比。</p><div style="overflow:auto"><table><thead><tr><th>12 月</th><th>悦达（台）</th><th>宝龙（台）</th><th>悦达占比</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p>12 日到 13 日，悦达少了 2,549 台，宝龙少了 5,027 台。宝龙降幅更大，悦达占比仍上升 1.69 个百分点。</p>
+<details><summary>计算规则与证据边界</summary><p>来源为高德单日到达汇总，按场内跨网格去重设备计数。两场可能重复计入同一设备，围栏范围不同。到达量仅代理线下注意力，无法据此认定跨场迁移、市场份额或利润。宝龙不参与预测。</p><p>模拟提前一天预测，假设数据延迟两天。对目标日 t 只取截至 t−3 的同组历史均值。周一至五一组，周六日一组。反馈预测取原预测加 λ 倍已公布的平均残差，最低为零。残差取实测减当时的原预测，跨组汇总，无记录时按零处理。WAPE 为绝对误差总和除以实测总和。图表与评分展示完整历史，计算时隔离未来记录。</p></details></section>
+<footer>本页使用已查看过的一周数据。调节系数只用于敏感性分析，未来效果与跨城市表现待验证。</footer></main>
+<script>
+const $=id=>document.getElementById(id),A=[10185,10713,10788,10920,13795,19035,16486,11018,11032,13194,11959,14022,18019,18731],B={7:15879,9:17085,11:20159,12:26239,13:21212}
+const sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>a.length?sum(a)/a.length:0,fmt=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:1})
+let day=6,timer,rows
+for(let [d,b] of Object.entries(B)){
+ let a=A[d-7],s=100*a/(a+b)
+ $('pairs').insertAdjacentHTML('beforeend','<tr><td>'+d+' 日<td>'+fmt(a)+'<td>'+fmt(b)+'<td><i style="width:'+s+'%"></i> '+s.toFixed(2)+'%')
+}
+function draw(){
+ let k=+$('gain').value
+ rows=[]
+ for(let t=7;t<14;t++){
+ let base=mean(A.slice(0,t-2).filter((_,i)=>(i%7<5)==(t%7<5))),known=rows.filter(r=>r.t<=t-3),e=mean(known.map(r=>r.a-r.base))
+ rows.push({t,a:A[t],week:A[t-7],base,n:known.length,e,f:Math.max(0,base+k*e)})
+ }
+ let scores=['week','base','f'].map(key=>100*sum(rows.map(r=>Math.abs(r.a-r[key])))/sum(A.slice(7)))
+ scores.forEach((s,i)=>$('s'+i).textContent=s.toFixed(2)+'%')
+ let delta=scores[2]-scores[1]
+ $('diff').textContent='较周期 '+(delta>0?'+':'')+delta.toFixed(2)+' 个百分点'
+ $('lambda').textContent=k.toFixed(2)
+ let x=i=>60+78*i,y=v=>210-(v-10000)*.019
+ let svg='<rect x="'+(x(day)-21)+'" y="5" width="42" height="211" rx="8" fill="#e0f3ee"/>'
+ for(let v=10000;v<=20000;v+=2500)svg+='<path d="M48 '+y(v)+'H552" stroke="#dce6eb"/><text y="'+(y(v)+5)+'" fill="#5b7482" font-size="14">'+v/1000+'k</text>'
+ for(let [key,c] of [['a','#153449'],['base','#c46a22'],['f','#008678']]){
+ svg+='<polyline fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+(key=='base'?'5 4':'none')+'" points="'+rows.map((r,i)=>x(i)+','+y(r[key])).join(' ')+'"/>'
+ rows.forEach((r,i)=>svg+='<circle cx="'+x(i)+'" cy="'+y(r[key])+'" r="'+(i==day?6:3)+'" fill="'+c+'"/>')
+ }
+ rows.forEach((r,i)=>svg+='<text x="'+x(i)+'" y="240" text-anchor="middle" fill="#536b79">周'+'一二三四五六日'[i]+'</text>')
+ $('chart').innerHTML=svg
+ $('days').innerHTML=rows.map((r,i)=>'<button class="'+(day==i?'on':'')+'" onclick="stopPlay();day='+i+';draw()">'+(14+i)+'日</button>').join('')
+ let r=rows[day],gain=Math.abs(r.a-r.base)-Math.abs(r.a-r.f)
+ $('result').textContent='12 月 '+(14+day)+' 日　实测 '+fmt(r.a)+' 台，反馈预测 '+fmt(r.f)+' 台。'+(gain?'绝对误差'+(gain>0?'减少':'增加')+fmt(Math.abs(gain))+' 台。':'误差未变。')
+ $('calc').innerHTML='<small>截至 12 月 '+(11+day)+' 日 · '+r.n+' 条可用残差</small><br>周期预测　'+fmt(r.base)+'<br>平均残差　'+(r.n?fmt(r.e):'暂无')+'<br>修正量　　 '+fmt(r.f-r.base)+'<br><br><small>反馈预测（台）</small><strong>'+fmt(r.f)+'</strong>'
+}
+function stopPlay(){clearInterval(timer);timer=null;$('play').textContent='▶ 回放'}
+$('play').onclick=()=>{if(timer)return stopPlay();day=0;draw();$('play').textContent='■ 暂停';timer=setInterval(()=>{day++;draw();if(day===6)stopPlay()},1700)}
+$('gain').oninput=draw
+$('reset').onclick=()=>{stopPlay();day=6;$('gain').value=.5;draw()}
+$('save').onclick=()=>{
+ let a=document.createElement('a'),csv='日期,可见截止,系数,可见残差数,上周同日,周期预测,反馈预测,实测,反馈绝对误差\n'+rows.map(r=>['2026-12-'+(r.t+7),'2026-12-'+(r.t+4),$('gain').value,r.n,r.week,r.base,r.f,r.a,Math.abs(r.f-r.a)].join(',')).join('\n')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ESO009.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+draw()
+</script></html>
