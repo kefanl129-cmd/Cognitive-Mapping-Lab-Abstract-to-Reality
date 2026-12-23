@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>注意力棋局 · 盐城双场 | ESO 010</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:22px 4%;background:#09111e;color:#eef3fa;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums;--a:#56e2ca;--b:#ffba70;--r:#ff858f}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #29394f;padding-bottom:15px;letter-spacing:2px}a,b{color:var(--a)}a{text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(26px,4vw,40px);margin:20px 0 0}h2{font-size:17px;margin:0 0 10px}small,p,summary{color:#aebed3}p{margin:5px 0 16px}button,select{border:1px solid #35465e;border-radius:8px;background:#192941;padding:8px 12px;color:inherit;font:inherit;cursor:pointer}button:hover,button.on,#play{background:var(--a);color:#062622}section,aside{background:#101d30;border:1px solid #263750;border-radius:16px;padding:19px;min-width:0}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin:14px 0}.arena{background:radial-gradient(ellipse at 22% 48%,#123839,transparent 60%),radial-gradient(ellipse at 88% 50%,#392b27,transparent 66%),#101b2b}strong{font-size:26px;display:block}svg{width:100%;display:block}polygon{transition:fill .2s}input{accent-color:var(--a);width:100%;margin:9px 0}label{display:block;margin-top:11px}label span{float:right}select{width:48%;padding:8px 4px}#clock{font-size:22px}#time{flex:1;min-width:90px}.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.nums div{padding:10px 14px;background:#0a1525;border-radius:10px}.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap}th,td{padding:7px 10px;border-bottom:1px solid #273650}tr:hover{background:#203249}summary{cursor:pointer}details{margin:16px 0}i{font-style:normal;color:var(--b)}.red{color:var(--r)}#story{border-left:3px solid var(--a);padding-left:12px;margin:12px 0}footer{margin:20px 0} @media(max-width:780px){.grid{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}section,aside{padding:13px}button{padding:7px;font-size:13px}body{font-size:14px}strong{font-size:21px}#plot{min-width:740px}}
+</style>
+<header><b>ESO　/　010</b><small>盐城　·　2026　/　随机演化实验</small><a href="../../attention-spatial-polymorphic-game/">原注意力博弈 ↗</a></header>
+<h1>注意力棋局 <small>悦达889 × 宝龙广场</small></h1>
+<p>两个商场争夺有限注意力。改变策略，观察随机轨迹，再用留出的到达设备数检验预测。</p>
+<div class="flex"><div id="tabs"><button>10 → 12 月压力测试</button> <button>12 月同口径回测</button> <button>未来 7 天推演</button></div><button id="reset">恢复初始设置</button></div>
+<div id="story"></div>
+<div class="grid"><section class="arena">
+<div class="flex"><b>悦达889 · A<strong id="sa"></strong></b><div style="text-align:center"><div id="clock"></div><small>第 1 条随机路径</small></div><i>宝龙广场 · B<strong id="sb"></strong></i></div>
+<svg viewBox="0 0 550 195" id="board" aria-label="模拟份额棋盘"></svg>
+<div class="flex"><small>100 格模拟注意力 · 每格约 1%　非地理网格</small><small id="obs"></small></div>
+<div class="flex" style="margin-top:14px"><button id="play">▶ 演化</button><input aria-label="时间" id="time" type="range" min="0"><button id="next">下一日</button><button id="end">到末日</button></div>
+</section><aside><h2>策略与随机性</h2>
+<div class="flex"><select aria-label="悦达策略" id="a"></select><select aria-label="宝龙策略" id="b"></select></div>
+<label>随机冲击强度<span id="sv"></span><input id="shock" type="range" min="0" max="2" step=".1" value="1"></label>
+<label>每日相对误差限<span id="lv"></span><input type="range" id="limit" min="1" max="40" value="10"></label>
+<div class="flex"><small id="seed"></small><button id="reroll">换一组随机路径</button></div>
+<p><small>C 波动小，S 积累优势，J 有机会跃升也可能急跌。双方策略作用于相对吸引力。以下预测取 1,000 条路径的中位数。</small></p>
+</aside></div>
+<section><div class="flex"><h2>悦达889　/　预测与实测 · 台</h2><button id="export">导出本轮 CSV</button></div>
+<div class="nums" id="nums"></div>
+<small><b>━ 模拟中位数　 ▧ P10–P90</b>　<i>┄ 无博弈基线</i>　● 实测　<span class="red">● 超过误差限</span>　│ 当前日期</small>
+<div class="scroll"><svg id="plot" viewBox="0 0 980 230"></svg></div>
+<div id="verdict"></div><p id="note"></p>
+<details><summary>逐日核验与未来预测</summary><div class="scroll"><table><thead><tr><th>日期</th><th>基线</th><th>中位预测</th><th>P10–P90</th><th>实测</th><th>相对误差</th><th>区间</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section>
+<details><summary>10 月样本、计算规则与局限</summary>
+<p id="oct"></p><p>10 月为悦达围栏总设备数，按请求日排列。12 月为跨网格去重到达设备数。跨月暂设换算比例为 1。宝龙 10 月无数据，起始份额假设各半。12 月改用五个配对日的悦达占比均值。两地围栏不同，设备可重复出现，无法据此认定真实客流转移或利润。</p>
+<p>按周一至五、周末计算训练期悦达均值 M。总量情景为 M ÷ 初始份额。双方策略得分之差推动对数胜算，每天保留上日偏离的 85%。悦达预测为总量情景 × 模拟份额 × 随机需求因子。无博弈基线直接使用 M。缺测日无评分。WAPE 为绝对误差之和除以实测之和。每日越限按未舍入的绝对误差除以实测严格大于阈值判定。P10–P90 是模型情景带，未经覆盖率校准。调参后结果仅供探索。</p></details>
+<footer class="flex"><a href="../V009/">V009 误差反馈 ↗</a><small>高德历史汇总 · 浏览器本地计算 · 无实时查询</small><a href="https://github.com/kefanl129-cmd/Cognitive-Mapping-Lab-Abstract-to-Reality/tree/main/economic-spatial-order/V010">公式与代码 ↗</a></footer>
+<script>
+const $=s=>document.getElementById(s),O={1:19441,2:17316,3:17325,4:17196,5:16983,6:16247,7:15796,10:12372,12:10181,15:10565,17:18047,18:17506},D=[10185,10713,10788,10920,13795,19035,16486,11018,11032,13194,11959,14022,18019,18731],B={7:15879,9:17085,11:20159,12:26239,13:21212}
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,fmt=x=>Math.round(x).toLocaleString('en-US'),pct=x=>(x*100).toFixed(2)+'%',date=t=>new Date(Date.UTC(2026,11,t)).toISOString().slice(5,10),weekend=t=>(t%7+7)%7>=5,share=d=>D[d-7]/(D[d-7]+B[d])
+let mode=0,seed=889,paths=[],timer,anchor,start,finish
+function simulate(m,seed,a,b,s){
+ let x=seed,rand=()=>((x=(1664525*x+1013904223)>>>0)+.5)/4294967296,z=()=>Math.sqrt(-2*Math.log(rand()))*Math.cos(6.283185307*rand())
+ let n=[0,7,14][m],train=D.slice(0,n),base=m?[0,1].map(w=>avg(train.filter((v,i)=>Number(weekend(i))===w))):[avg([O[12],O[15]]),avg([O[17],O[18]])]
+ anchor=m?avg(Object.keys(B).map(share)):.5
+ start=[-42,14,21][m];finish=[20,20,27][m]
+ let state=Array(1000).fill(0),out=[]
+ for(let t=start;t<=finish;t++){
+ let M=base[+weekend(t)],values=[],first
+ function score(c){
+ let u=z(),r=rand()
+ return c==='C'?.025*s*u:c==='S'?.008*(1-Math.exp(-(t-start+1)/7))+.045*s*u:s*(.06*u+(r<.08?.24:r>.92?-.24:0))
+ }
+ for(let j=0;j<1000;j++){
+ state[j]=.85*state[j]+score(a)-score(b)
+ let f=1/(1+(1-anchor)/anchor*Math.exp(-state[j]))
+ if(!j)first=f
+ values.push(M*f/anchor*Math.exp(.06*s*z()))
+ }
+ values.sort((a,b)=>a-b)
+ out.push({t,M,first,lo:values[99],hi:values[899],p:(values[499]+values[500])/2,y:D[t-7]})
+ }
+ return out
+}
+</script>
+<script>
+for(let id of ['a','b'])$(''+id).innerHTML=['C 保守','S 复利','J 冒进'].map(v=>'<option value="'+v[0]+'">'+(id=='a'?'悦达 ':'宝龙 ')+v+'</option>').join('')
+$('oct').textContent='10 月每日总设备数 · '+Object.entries(O).map(([k,v])=>k+'日 '+fmt(v)).join(' / ')+'。国庆七天均值 '+fmt(avg(Object.values(O).slice(0,7)))+'，调休及假期单列。13、14、16 日缺失。'
+let order=Array.from({length:100},(_,j)=>j).sort((a,b)=>a%20-b%20+1.6*(Math.sin(a)-Math.sin(b)))
+$('board').innerHTML=order.map(j=>{
+ let u=j%20,v=Math.floor(j/20),cx=20+26*u+13*(v%2),cy=52+22.5*v
+ return '<polygon points="'+Array.from({length:6},(_,k)=>[cx+13.7*Math.sin(k*Math.PI/3),cy+13.7*Math.cos(k*Math.PI/3)].join(',')).join(' ')+'"/>'
+}).join('')
+let cells=[...$('board').children], tabs=[...$('tabs').children]
+function setup(m){
+ pause();mode=m;tabs.forEach((b,i)=>b.className=i===m?'on':'')
+ $('story').textContent=['10/18 截止 · 悦达普通工作日仅 2 天，周末 2 天。10/19 起逐日模拟，11 月无实测。12 月只作跨口径压力测试。','12/07–13 训练 · 用悦达 7 天及双场 5 个配对日初始化，预测 12/14–20。结果已知，属于历史回测。','12/20 截止 · 用悦达两周及宝龙已有 5 天，推演样本之后的 12/21–27。未提供这七天实测。'][m]
+ run(true)
+}
+function run(last=false){
+ paths=simulate(mode,seed,$('a').value,$('b').value,+$('shock').value)
+ $('time').max=paths.length-1;if(last)$('time').value=paths.length-1
+ $('sv').textContent=(+$('shock').value).toFixed(1)+' ×';$('seed').textContent='随机种子　'+seed
+ render()
+}
+const err=r=>Math.abs(r.p-r.y)/r.y,over=r=>err(r)>+$('limit').value/100,inside=r=>r.y>=r.lo&&r.y<=r.hi
+function render(){
+ let i=+$('time').value,r=paths[i],q=paths.slice(0,i+1),seen=q.filter(d=>d.y),N=seen.length,bad=seen.filter(over),hits=seen.filter(inside).length
+ $('lv').textContent=$('limit').value+'%'
+ $('sa').textContent=pct(r.first);$('sb').textContent=pct(1-r.first);$('clock').textContent=date(r.t)
+ cells.forEach((c,k)=>c.setAttribute('fill',k<Math.round(100*r.first)?'#56e2ca':'#ffba70'))
+ $('obs').textContent=B[r.t]?'实测 A 占比 '+pct(share(r.t)):'无同日双场实测'
+ $('next').disabled=i===paths.length-1
+ const w=key=>N?sum(seen.map(v=>Math.abs(v[key]-v.y)))/sum(seen.map(v=>v.y)):null
+ let W=w('p'),base=w('M')
+ $('nums').innerHTML=[['当日预测',fmt(r.p)],['当日实测',r.y?fmt(r.y):'—'],['累计 WAPE',N?pct(W):'—'],['越限天数',N?bad.length+' / '+N:'—']].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')
+ let x=t=>54+890*(t-start)/(finish-start),top=Math.ceil(Math.max(...paths.map(d=>Math.max(d.hi,d.M,d.y||0)))/4000)*4000,y=v=>195-v*177/top,points=(a,key)=>a.map(d=>x(d.t)+','+y(d[key])).join(' ')
+ let g=''
+ for(let j=0;j<=4;j++){let v=top*j/4;g+='<path d="M50 '+y(v)+'H960" stroke="#2c415a"/><text x="5" y="'+(y(v)+4)+'">'+v/1000+'k</text>'}
+ for(let t of mode?paths.map(v=>v.t):[start,-29,-15,1,7,14,20])g+='<text text-anchor="middle" x="'+x(t)+'" y="220">'+date(t)+'</text>'
+ g+='<polygon fill="#235054" points="'+points(q,'lo')+' '+points([...q].reverse(),'hi')+'"/><polyline fill="none" stroke="#ffba70" stroke-dasharray="6 4" points="'+points(q,'M')+'"/><polyline fill="none" stroke="#56e2ca" stroke-width="2.5" points="'+points(q,'p')+'"/><path stroke="#99bad3" d="M'+x(r.t)+' 5V195"/>'
+ for(let d of seen)g+='<circle cx="'+x(d.t)+'" cy="'+y(d.y)+'" r="5" fill="'+(over(d)?'#ff858f':'white')+'"><title>'+date(d.t)+' / '+fmt(d.y)+'</title></circle>'
+ $('plot').innerHTML='<g fill="#b7c8dd" font-size="13">'+g+'</g>'
+ $('verdict').textContent=N?'基线 WAPE '+pct(base)+'　·　博弈模型'+(Math.abs(W-base)<1e-10?'持平':(W<base?'降低':'增加')+' '+(100*Math.abs(W-base)).toFixed(2)+' 个百分点')+'　·　情景带覆盖 '+hits+'/'+N+' 天':mode===2?'样本外情景，尚无实测可判定。':'尚未走到有实测的日期。'
+ $('note').textContent=N?(bad.length?'超过 '+$('limit').value+'% 的日期　'+bad.map(d=>date(d.t)).join('、'):'已评分日期均未越限。'):'模拟不能替代观测。'
+ $('rows').innerHTML=q.map(d=>'<tr><td>'+date(d.t)+'<td>'+fmt(d.M)+'<td>'+fmt(d.p)+'<td>'+fmt(d.lo)+'–'+fmt(d.hi)+'<td>'+(d.y?fmt(d.y):'—')+'<td class="'+(over(d)?'red':'')+'">'+(d.y?pct(err(d)):'—')+'<td>'+(d.y?inside(d)?'带内':'带外':'—')+'</tr>').join('')
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='▶ 演化'}
+function advance(){$('time').stepUp();render();if($('next').disabled)pause()}
+$('play').onclick=()=>{if(timer)return pause();if($('next').disabled)$('time').value=0;render();$('play').textContent='Ⅱ 暂停';timer=setInterval(advance,mode?900:180)}
+$('time').oninput=()=>{pause();render()};$('end').onclick=()=>{pause();$('time').value=paths.length-1;render()}
+$('next').onclick=()=>{pause();advance()}
+$('limit').oninput=render
+for(let id of ['a','b','shock'])$(id).oninput=()=>run()
+$('reroll').onclick=()=>{seed=(seed+1)>>>0;run()}
+tabs.forEach((b,i)=>b.onclick=()=>setup(i))
+$('reset').onclick=()=>{seed=889;$('a').value='S';$('b').value='C';$('shock').value=1;$('limit').value=10;setup(mode)}
+$('export').onclick=()=>{
+ let csv='日期,模式,A策略,B策略,种子,强度,限值%,起始A份额,路径1份额,基线,P10,中位数,P90,实测,绝对相对误差,越限\n'+paths.map(d=>['2026-'+date(d.t),tabs[mode].textContent,$('a').value,$('b').value,seed,$('shock').value,$('limit').value,anchor,d.first,d.M,d.lo,d.p,d.hi,d.y??'',d.y?err(d):'',d.y?over(d):''].join(',')).join('\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='ESO010-'+mode+'-'+seed+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('reset').click()
+</script></html>
