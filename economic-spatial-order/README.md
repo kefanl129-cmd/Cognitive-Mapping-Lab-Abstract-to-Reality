@@ -437,3 +437,6 @@ Sₜ = ⟨Vₜ, Eₜ, Pₜ, Jₜ, Cₜ, Gₜ⟩
 
 ROS 子项目已经收官，其最终在线成果是 [ROS1→ROS2 多拟态动态演化实验台](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/ros2-lingxi/demos/ros-evolution-polymorphic-demo.html)。经济空间秩序将沿用这条工作流，形成独立的第二个跨学科映射案例。
 
+## 双商场客流对照
+
+[ESO V006 · 悦达889与盐城宝龙广场](V006/README.md) 使用五组同日到达数据，分解客流总量与相对份额的变化，附原始配对表、计算结果和离线复算脚本。
