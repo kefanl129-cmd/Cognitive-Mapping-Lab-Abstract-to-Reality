@@ -2,6 +2,8 @@
 > **[打开个人作品集 / 工程简历](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/portfolio/)**  
 > 集成 11 个浏览器原生动态 Demo，展示结构性思维、跨领域工程融合与可持续迭代方法。
 
+**[抹茶 AI Ⅱ · 跨学科决策预训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V033/)**　股市是决策力的放大器。先在日常故事里练习独立核验与风险纪律，再到历史行情里观察群体压力和逐利冲动如何改变选择。先评过程，再看盈亏。训练目标是能力迁移，不以预测涨跌计分。
+
 [**高德智能开发黑客松 · 经济空间秩序**](economic-spatial-order/) ｜ 盐城悦达889 · 门店数据核验与取餐路径实验
 
 

@@ -1,5 +1,7 @@
 # 经济空间秩序 · Economic Spatial Order
 
+**[抹茶 AI Ⅱ · 跨学科决策预训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V033/)**　股市是决策力的放大器。先在日常故事里练习独立核验与风险纪律，再到历史行情里观察群体压力和逐利冲动如何改变选择。先评过程，再看盈亏。训练目标是能力迁移，不以预测涨跌计分。
+
 **[打开 ESO V032 抹茶 AI Ⅱ 跨领域金融决策训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V032/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V032 机制说明](V032/)
 
 **[打开 ESO V031 抹茶 AI Ⅱ 两场注意力博弈](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V031/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V031 机制说明](V031/)
