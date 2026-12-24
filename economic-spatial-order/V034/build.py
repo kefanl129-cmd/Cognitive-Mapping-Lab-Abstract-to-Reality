@@ -1,0 +1,5 @@
+from pathlib import Path
+import json
+base=Path(__file__).resolve().parent
+mods={i:(base.parent/f'V{i:03}/index.html').read_text() for i in range(19,34)}
+(base/'index.html').write_text((base/'app.html').read_text().replace('MODULE_DATA',json.dumps(mods,ensure_ascii=False).replace('<',r'\u003c')))
