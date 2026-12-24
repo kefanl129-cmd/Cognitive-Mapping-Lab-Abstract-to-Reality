@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>抹茶 AI · 二阶矩实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 4% 40px;max-width:1190px;background:#f3f5ed;color:#143d36;font:16px/1.65 system-ui}header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccd7cc}strong{margin-right:auto;font-size:20px}button,input,select,a{font:inherit;color:inherit;border:1px solid #bccfc1;padding:8px 14px;border-radius:22px;background:transparent;max-width:100%;text-decoration:none}button,select{cursor:pointer}button:hover,a:hover{background:#ceefbd}button.active,.primary{background:#124a3d;color:white}.primary:hover{background:#236959}button:disabled{opacity:.55;cursor:default}h1{font-size:clamp(26px,4vw,43px);line-height:1.2;margin:24px 0 8px;letter-spacing:-1px}p{margin:8px 0 16px;color:#506b61}article{background:white;padding:22px;border-radius:24px;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.night{background:#103d35;color:white}.night p{color:#bfdbcc}small{color:#568372;letter-spacing:1px}.night small{color:#bcf594}svg{width:100%;display:block}b{font-variant-numeric:tabular-nums}#metrics{display:flex;justify-content:space-between;gap:10px}#metrics b{font-size:22px;display:block}input[type=range]{width:100%;padding:0;accent-color:#23705b}label{display:block;margin:12px 0}#log,#quotes,#reply{white-space:pre-line;overflow-wrap:anywhere}#log{max-height:155px;overflow:auto}#reply,#quotes{background:#e8f3de;padding:14px;border-radius:15px;margin:10px 0}#question{flex:1;min-width:140px}summary{cursor:pointer;font-weight:bold}details{margin-top:18px}#rot{transform-origin:135px 110px;animation:turn 10s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rot{animation:none}}@media(max-width:720px){.grid{grid-template-columns:1fr}header strong{width:100%}article{padding:16px}button,a{font-size:14px;padding:7px 10px}#metrics b{font-size:18px}}
+</style>
+<header><strong>◒ 抹茶 AI Ⅱ　<small>022</small></strong><button id="sim" class="active">01　模拟挑战</button><button id="market">02　沪深行情</button><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V021/" id="prev">商圈对话 ↗</a></header>
+<main id="game">
+<h1>在冲击到来前，调好你的转子。</h1>
+<p>虚拟资产 · 12 轮挑战。初始净值 100，目标终值 ≥ 102，最大回撤低于 20%。先提交权重，再抽取事件。</p>
+<div class="grid"><article class="night">
+<div id="metrics"></div>
+<svg viewBox="0 0 440 225" aria-label="转子质量与时钟偏移"><g transform="translate(0 0)" fill="none" stroke="#488070"><circle cx="135" cy="110" r="92"/><circle cx="135" cy="110" r="54"/><path d="M20 110H250M135 4V216"/></g><g id="rot"></g><g id="clock" fill="white" font-size="14"></g></svg>
+<div id="moment"></div><p>点的面积表示样本权重，半径表示偏离均值的绝对值。相同角动量下，惯量越大转速越慢。</p>
+<div id="log" aria-live="polite">尚未抽取事件</div></article>
+<article><small>配置台　/　模拟专用</small>
+<label>成长 A　⇄　防守 B　<b id="weights"></b><input id="mix" type="range" value="50" aria-label="成长资产权重"></label>
+<div class="bar"><label><input id="a" type="checkbox" checked>A 数据有效</label><label><input id="b" type="checkbox" checked>B 数据有效</label><button id="opt">最小方差</button></div>
+<label>总敞口 / 净值　<select id="lev"><option value="1">1 ×</option><option value="1.5">1.5 ×</option><option value="2">2 ×</option><option value="3">3 × 熔断</option></select></label>
+<div id="risk"></div><p id="gate"></p>
+<div class="bar"><button class="primary" id="go">锁定配置 · 下一轮 →</button><button id="restart">另开一局</button></div>
+<details><summary>黑天鹅与防火墙规则</summary><p>每轮提交后用浏览器安全随机数抽取一组虚拟收益，另有 8% 概率发生尾部冲击，冲击方向和幅度也在此时抽取。概率是游戏设定。回撤 ≥ 20%、敞口 ≥ 3 倍或单轮上涨 ≥ 20% 时本局锁定。缺失数据禁止参与，全部无效时拒绝推进。布尔放行仅类比 WAF，不提供网络防护。</p></details></article></div>
+<article><small>抹茶 · 实验对话</small><div id="reply">试试「最小方差」「为什么」「时钟」「风险贡献」「黑天鹅」。对话不会代你推进回合。</div>
+<form id="talk" class="bar"><input id="question" maxlength="160" placeholder="问问这组权重…" aria-label="实验问题"><button class="primary">发送 ↑</button></form>
+<details open><summary>同一个二阶矩，三种解释</summary><p>把组合的六个虚拟收益 rₜ（百分点）映射成六次时钟偏移（毫秒）及六个等质量质点的位置（米）。以均值为轴，质点总质量 1 kg，惯量 I = Σ mₜ(rₜ−μ)²。金融方差为 wᵀΣw，时钟相对零基准的均方偏移为方差 + 均值²。数值映射不代表物理单位相同。</p><div id="check"></div></details></article>
+</main>
+<main id="real" hidden><h1>沪深 A 股 · 只读快照</h1><p>腾讯证券 qt.gtimg.cn　/　只在手动查询时发送证券代码。无账户、交易或模拟数据回填。</p>
+<article><form id="lookup" class="bar"><input id="ticker" aria-label="股票代码" value="sh600519" maxlength="8" required><button id="fetchQ" class="primary">查询行情</button></form><p>格式为 sh600519 或 sz000001。仅支持沪深主板、创业板、科创板常见代码段。</p><div id="quotes" role="status">尚未请求。此页不接受 API 密钥。</div>
+<p>北京时间，单位元。行情可能延迟，超过 120 秒标记为历史快照，休市时亦然。时间差依赖本机时钟。数据未经交易所交叉核验。接口异常时停止显示价格。</p></article></main>
+<script>
+const $=id=>document.getElementById(id),sum=x=>x.reduce((s,v)=>s+v,0),avg=x=>sum(x)/x.length,fmt=x=>x.toFixed(2)
+const A=[-4,7,-2,5,-3,4],B=[2,-1,1,1,0,-1],cov=(x,y)=>avg(x.map((v,i)=>(v-avg(x))*(y[i]-avg(y))))
+const aa=cov(A,A),bb=cov(B,B),ab=cov(A,B)
+const rand=()=>crypto.getRandomValues(new Uint32Array(1))[0]/4294967296
+let n,nav,peak,dd,stop,topic='风险'
+const delta=(i,j)=>Number(i===j)
+function project(raw,mask){
+ const y=raw.map((_,i)=>sum(raw.map((v,j)=>delta(i,j)*(mask[j]?v:0))))
+ const z=sum(y)
+ return z?y.map(v=>v/z):mask.map(Number)
+}
+function config(){
+ const okA=$('a').checked,okB=$('b').checked,L=+$('lev').value
+ if(!okA&&!okB)return null
+ const u=+$('mix').value/100,[w,v]=project([u,1-u],[okA,okB])
+ const x=A.map((a,i)=>w*a+v*B[i]),ca=w*(w*aa+v*ab),cb=v*(w*ab+v*bb)
+ return {L,w,v,x,ca,cb,V:ca+cb}
+}
+function draw(){
+ const c=config()
+ if(+$('lev').value>=3&&!stop)stop='杠杆触线 · 本局熔断'
+ $('metrics').innerHTML=['回合','净值','最大回撤'].map((t,i)=>'<div><small>'+t+'</small><b>'+[n+' / 12',fmt(nav),fmt(dd*100)+'%'][i]+'</b></div>').join('')
+ $('go').disabled=!!stop||!c
+ $('gate').textContent=stop||(!c?'0　拒绝 · 没有有效资产':'1　放行 · 可提交本轮配置')
+ for(let k of ['mix','a','b','lev','opt'])$(k).disabled=!!stop||k==='mix'&&(!$('a').checked||!$('b').checked)
+ for(let k of ['rot','moment','clock','weights','risk','check'])$(k).textContent=''
+ if(!c)return
+ const {w,v,x,ca,cb,V,L}=c,m=avg(x),I=cov(x,x),ms=avg(x.map(t=>t*t))
+ $('weights').textContent=fmt(w*100)+'% / '+fmt(v*100)+'%'
+ $('risk').textContent='基础组合波动 '+fmt(Math.sqrt(V))+' 个百分点，杠杆后 '+fmt(L*Math.sqrt(V))+'。方差贡献 A '+fmt(ca)+'，B '+fmt(cb)+'（百分点²）。均未计尾部冲击。'
+ $('moment').textContent='惯量 '+fmt(I)+' kg·m²　/　时钟均方偏移 '+fmt(ms)+' ms²'
+ $('check').textContent='样本 '+x.map(fmt).join('  ·  ')+'　｜　方差 '+fmt(V)+'，均值平方 '+fmt(m*m)+'。恒等式残差 '+Math.max(Math.abs(V-I),Math.abs(ms-I-m*m)).toExponential(1)
+ $('rot').style.animationDuration=I*.9+'s'
+ $('clock').innerHTML='<text x="270" y="20">相对基准 / ms</text>'
+ x.forEach((t,i)=>{
+ const angle=i*Math.PI/3,r=Math.abs(t-m)*12,X=135+r*Math.cos(angle),Y=110+r*Math.sin(angle),color=t<0?'#ffb091':'#b8f493'
+ $('rot').innerHTML+='<path d="M135 110L'+X+' '+Y+'" stroke="#8eac9f"/><circle cx="'+X+'" cy="'+Y+'" r="6" fill="'+color+'"/>'
+ $('clock').innerHTML+='<rect x="'+(320+Math.min(0,t*7))+'" y="'+(35+i*30)+'" width="'+Math.abs(t*7)+'" height="9" fill="'+color+'"/><text x="380" y="'+(46+i*30)+'">'+fmt(t)+'</text>'
+ })
+}
+function optimize(){
+ if(stop||!config())return
+ $('mix').value=Math.round(100*Math.max(0,Math.min(1,(bb-ab)/(aa+bb-2*ab))))
+ draw()
+}
+function nextRound(){
+ const c=config()
+ if(!c||stop||c.L>=3)return
+ const i=Math.floor(6*rand()),shock=rand()<.08?(rand()<.8?-1:1)*(12+rand()*20):0
+ const change=c.L*(c.x[i]+shock)
+ nav*=1+change/100;peak=Math.max(peak,nav);dd=Math.max(dd,1-nav/peak);n++
+ stop=dd>=.2?'回撤触线 · 本局熔断':change>=20?'急涨保护 · 本局熔断':n===12?(nav>=102?'挑战成功':'未达到终值目标'):''
+ $('log').textContent='第 '+n+' 轮　A '+fmt(c.w*100)+'% × '+c.L+'　'+(shock?'黑天鹅 '+fmt(shock)+' pp':'常规')+'　收益 '+fmt(change)+'%\n'+(n>1?$('log').textContent:'')
+ draw()
+}
+function start(){n=dd=0;nav=peak=100;stop='';$('lev').value=1;$('mix').value=50;$('a').checked=$('b').checked=true;$('log').textContent='尚未抽取事件';draw()}
+$('go').onclick=nextRound;$('restart').onclick=()=>{start();$('reply').textContent='已开启新局。';topic='风险'}
+$('opt').onclick=optimize
+for(let k of ['a','b','mix','lev'])$(k).oninput=draw
+$('talk').onsubmit=e=>{
+ e.preventDefault();let q=$('question').value.trim()
+ if(!q)return
+ if(!/为什么|然后呢/.test(q))topic=q
+ if(/最小|优化/.test(q))optimize()
+ let c=config()
+ $('reply').textContent=q+'\n'+(!c?'两项数据均无效，已拦截。':/克罗|空值|过滤|WAF/i.test(topic)?'δᵢⱼ 选择坐标。有效掩码为 '+[+$('a').checked,+$('b').checked]+'，单项有效时分配 100%，全部缺失时禁止计算。':/黑天鹅/.test(topic)?'提交配置后才抽签。8% 是模拟概率，历史六个样本无法描述这种冲击。':/时钟|惯量/.test(topic)?$('moment').textContent+'。相对零基准的偏移还包含均值平方。':/最小|优化/.test(topic)?(stop?'本局已锁定。':'')+'当前 '+$('weights').textContent+'。两项均有效时，最小方差的 A 权重为 (ΣBB−ΣAB)/(ΣAA+ΣBB−2ΣAB)，限于 0—100%，按 1% 取整。':/风险|贡献|方差/.test(topic)?$('risk').textContent:'可问「最小方差」「风险贡献」「黑天鹅」「克罗内克」「时钟」。')
+ $('question').value=''
+}
+start()
+function tab(real){
+ $('game').hidden=real;$('real').hidden=!real
+ $('sim').classList.toggle('active',!real);$('market').classList.toggle('active',real)
+}
+$('sim').onclick=()=>tab(false);$('market').onclick=()=>tab(true)
+const valid=s=>/^(sh(600|601|603|605|688)|sz(000|001|002|003|300|301))\d{3}$/.test(s)
+function parseQuote(text,code,now=Date.now()){
+ const fail=()=>{throw Error('行情缺失、时间异常或代码不符，已拒绝。')}
+ const line=text.trim(),prefix='v_'+code+'="'
+ if(!valid(code)||!line.startsWith(prefix)||!line.endsWith('";')||line.includes('\n'))fail()
+ const f=line.slice(prefix.length,-2).split('~'),t=f[30]
+ if(!f[1]?.trim()||f[2]!==code.slice(2)||!/^\d{14}$/.test(t)||![f[3],f[4]].every(v=>/^\d{1,6}(\.\d{1,4})?$/.test(v)&&+v>0))fail()
+ const stamp=t.replace(/(....)(..)(..)(..)(..)(..)/,'$1-$2-$3T$4:$5:$6')
+ const ms=Date.parse(stamp+'Z')
+ if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,19)!==stamp)fail()
+ const age=(now-ms)/1000+28800
+ if(age< -5)fail()
+ return (age>120?'历史快照 · 已过期':'近期快照 · 非逐笔实时')+'\n'+f[1]+'　'+code+'\n最新价 '+f[3]+'　昨收 '+f[4]+'　涨跌 '+fmt(100*(+f[3]/+f[4]-1))+'%\n行情时间 '+stamp.replace('T',' ')+' UTC+8'
+}
+let quoteTimer
+$('lookup').onsubmit=async e=>{
+ e.preventDefault()
+ if($('fetchQ').disabled)return
+ const code=$('ticker').value.trim().toLowerCase(),out=$('quotes')
+ clearInterval(quoteTimer)
+ if(!valid(code)){out.textContent='代码不在支持范围。';return}
+ $('fetchQ').disabled=$('ticker').disabled=true;out.textContent='正在核验腾讯证券快照…'
+ try{
+ const r=await fetch((location.origin==='http://127.0.0.1:8022'?'/quote/':'https://qt.gtimg.cn/q=')+code,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
+ if(!r.ok)throw Error()
+ const raw=new TextDecoder('gb18030',{fatal:true}).decode(await r.arrayBuffer())
+ const show=()=>{out.textContent=parseQuote(raw,code)}
+ show();quoteTimer=setInterval(()=>{try{show()}catch{clearInterval(quoteTimer);out.textContent='时间校验失败。'}},1000)
+ }catch{out.textContent='请求或校验失败。无可用行情，请检查代码、网络与本机时间。'}
+ finally{$('fetchQ').disabled=$('ticker').disabled=false}
+}
+$('ticker').oninput=()=>{clearInterval(quoteTimer);$('quotes').textContent='代码已更改，请重新查询。'}
+</script></html>
