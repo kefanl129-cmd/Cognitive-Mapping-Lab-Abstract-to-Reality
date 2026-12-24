@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>抹茶 AI · 开放经济模拟实验</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 4% 40px;max-width:1190px;background:#f3f5ed;color:#143d36;font:16px/1.65 system-ui}header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccd7cc}strong{margin-right:auto;font-size:20px}button,input,select,a{font:inherit;color:inherit;border:1px solid #bccfc1;padding:8px 14px;border-radius:22px;background:transparent;max-width:100%;text-decoration:none}button,select{cursor:pointer}button:hover,a:hover{background:#ceefbd}button.active,.primary{background:#124a3d;color:white}.primary:hover{background:#236959}button:disabled{opacity:.55;cursor:default}h1{font-size:clamp(26px,4vw,43px);line-height:1.2;margin:24px 0 8px;letter-spacing:-1px}p{margin:8px 0 16px;color:#506b61}article{background:white;padding:22px;border-radius:24px;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.night{background:#103d35;color:white}.night p{color:#bfdbcc}small{color:#568372;letter-spacing:1px}.night small{color:#bcf594}svg{width:100%;display:block}b{font-variant-numeric:tabular-nums}#metrics{display:flex;justify-content:space-between;gap:10px}#metrics b{font-size:22px;display:block}input[type=range]{width:100%;padding:0;accent-color:#23705b}label{display:block;margin:12px 0}#log,#quotes,#reply{white-space:pre-line;overflow-wrap:anywhere}#log{max-height:155px;overflow:auto}#reply,#quotes{background:#e8f3de;padding:14px;border-radius:15px;margin:10px 0}#question{flex:1;min-width:140px}summary{cursor:pointer;font-weight:bold}details{margin-top:18px}#rot{transform-origin:135px 110px;animation:turn 10s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#rot{animation:none}}@media(max-width:720px){.grid{grid-template-columns:1fr}header strong{width:100%}article{padding:16px}button,a{font-size:14px;padding:7px 10px}#metrics b{font-size:18px}}
+</style>
+<style>table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{padding:7px 0;border-bottom:1px solid #8ca79c40}td:first-child,th:first-child{text-align:left}#read{font-size:24px;color:#bcf594}#sources a{border:none;text-decoration:underline;padding:0}output{float:right}article{margin-top:14px}.grid article{margin:0}#diag{color:#ad5517}#reply{white-space:pre-line}button{margin:2px}select{padding:5px 10px} @media(max-width:520px){table{font-size:13px}}</style>
+<header><strong>◒ 抹茶 AI Ⅱ　<small>023　/　模拟研究</small></strong><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V022/">组合实验与沪深行情 ↗</a></header>
+<h1>当算力投入增加，谁承担调整？</h1>
+<p>让两家虚拟企业参与实验。先看固定趋势下的成本替代，再允许需求变化与企业进出。所有模拟数值均为假设指数。</p>
+<div class="bar"><button id="fixed">① 存量替代</button><button id="open">② 开放空间</button><button id="split">③ 同均值，异分布</button><button id="save">导出逐期 CSV</button></div>
+<div class="grid"><article class="night"><small id="title"></small><div id="read"></div>
+<div id="plot"></div><p id="note"></p>
+<table><thead><tr><th>主体</th><th>c</th><th>v</th><th>n = m</th><th>m / v</th></tr></thead><tbody id="ledger"></tbody></table>
+<p id="gap"></p></article>
+<article><small>干预与回放　/　24 期</small>
+<label>观察期 <output id="timeV"></output><input id="time" type="range" min="0" max="24" value="18"></label>
+<button id="run">从头播放</button>
+<label>算力相关转移价值增量上限 <output id="costV"></output><input id="cost" type="range" min="0" max="38" value="24"></label>
+<label>开放空间 · 需求趋势（全期）<output id="trendV"></output><input id="trend" type="range" min="-15" max="30" value="8"></label>
+<label>开放空间 · 剩余价值规则 <select id="rule"><option>总 m 固定</option><option>m 随需求变化</option></select></label>
+<label>参考比率 a <output id="targetV"></output><input id="target" type="range" min="20" max="150" value="50"></label>
+<p id="diag"></p>
+<details><summary>为什么不能同时指定所有变量？</summary><p>采用 ω=c+v+n 且 n=m。ω、m 固定时，Δv=−Δc。固定空间允许 ω 围绕 100 振荡，因此 Δv=Δω−Δc。固定 m > 0 时，v 趋近 0 会使比率发散。要收敛到有限正数 a，必须且只需 v 趋近 m/a。可变资本耗尽即停止，不用极小正数掩盖除零。</p></details>
+</article></div>
+<article><small>02　/　平行轴定理与振荡</small><h2>分层程度与整体偏移可以分开</h2>
+<div class="bar"><select aria-label="规模参考" id="mass"><option>2025 前三季度</option><option selected>2026 前三季度</option></select><label>阻尼比 <select id="z"><option value="0">0 · 简谐</option><option value="0.15" selected>0.15 · 欠阻尼</option><option value="0.6">0.60 · 欠阻尼</option></select></label></div>
+<div id="inertia"></div><p id="balance"></p>
+<details><summary>公式与模型假设</summary><p>每期活跃企业组成父空间 Nₜ。令 rᵢ=mᵢ/vᵢ，pᵢ=vᵢ/Σvᵢ，R=Σpᵢrᵢ。类比质量 M 取所选年度前三季度名义 GDP / 2025 同期名义 GDP。I₀=MΣpᵢ(rᵢ−R)²，d=R−a。直接计算的 MΣpᵢ(rᵢ−a)² 应等于 I₀+Md²。固定 M 时偏移翻倍，偏移项变四倍。GDP 是流量，此处仅用作无量纲尺度。</p>
+<p>偏移 x=4 exp(−ζνt) cos(ν√(1−ζ²)t)，ν=π/6。ω=趋势线+x。振荡周期与阻尼为人为设定，平行轴分解用于诊断，不决定振荡方程。企业是截面组成部分。只有真正从同一条收敛时间序列抽取的子列才必然共享极限。</p></details></article>
+<article id="sources"><small>03　/　国家统计局 · 两次同期发布</small><h2>用实际数据检查假设</h2>
+<table><tr><th>全国指标</th><th>2025</th><th>2026</th></tr><tr><td>前三季度 GDP（亿元）</td><td>1,015,036</td><td>1,071,071</td></tr><tr><td>实际 GDP 同比</td><td>+5.2%</td><td>+4.6%</td></tr><tr><td>固定资产投资同比¹</td><td>−0.5%</td><td>−7.2%</td></tr><tr><td>人均工资性收入（元）</td><td>18,659</td><td>19,653</td></tr><tr><td>工资性收入名义同比</td><td>+5.4%</td><td>+5.3%</td></tr><tr><td>可支配收入中位数 / 均值</td><td>83.51%</td><td>82.93%</td></tr><tr><td>规上工业利润同比²</td><td>+0.9%</td><td>+15.7%</td></tr></table>
+<p>¹ 前三季度，不含农户。² 仅 1—8 月。其余为前三季度。采用各期发布值及公布增速。收入比值按 27149/32509 与 28388/34230 计算。比值下降只是分布线索。全国实际产出仍增长。固定投资、工资性收入、工业利润各有不同统计范围，无法直接代入 c、v、m，也无法据此判断 AI 裁员或恶性竞争。</p>
+<a href="https://www.stats.gov.cn/sj/zxfb/202510/t20251020_1961612.html">2025 原文 ↗</a>　<a href="https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965618.html">2026 原文 ↗</a></article>
+<article><small>抹茶 · 规则问答</small><div id="reply">试问「宏观稳定，微观会收敛吗」「算力翻倍」「工资下降意味着裁员吗」。</div><form class="bar" id="talk"><input id="question" aria-label="问题" placeholder="追问当前情景…"><button class="primary">提问</button></form></article>
+<script>
+const $=id=>document.getElementById(id),val=id=>+$ (id).value,F=x=>x.toFixed(2),pct=x=>F(x*100)+'%',sum=x=>x.reduce((a,b)=>a+b,0)
+let mode='fixed',timer,history23=[]
+function model(t){
+ const u=t/24,free=mode==='open',split=mode==='split',z=val('z'),a=val('target')/100,M=$('mass').selectedIndex?1071071/1015036:1
+ const line=100*(1+(free?val('trend')/100*u:0)),x=split?0:4*Math.exp(-z*Math.PI*t/6)*Math.cos(Math.PI*t/6*Math.sqrt(1-z*z))
+ const W=line+x,C=40+(split?0:val('cost')*u*u),m=20*(free&&$('rule').selectedIndex?line/100:1),v=W-C-m
+ if(v<=0)return null
+ const ids=!free?[0,1]:t<8?[0,1]:t<17?[0,1,2]:[0,2]
+ const alloc=arr=>ids.map(i=>arr[i]/sum(ids.map(j=>arr[j])))
+ const cw=alloc([1+(split?0:u),1,1.5]),vw=alloc([1,1,1]),mw=alloc(split?[1+.8*u,1-.8*u,1]:[1,1,1.8])
+ const firms=ids.map((i,j)=>({name:'ABC'[i],c:C*cw[j],v:v*vw[j],m:m*mw[j],r:m*mw[j]/(v*vw[j])}))
+ const R=m/v,I0=M*sum(firms.map(i=>i.v/v*(i.r-R)**2)),shift=M*(R-a)**2,I=M*sum(firms.map(i=>i.v/v*(i.r-a)**2))
+ return {t,W,line,C,v,m,R,I0,shift,I,gap:Math.max(...firms.map(i=>Math.abs(i.r-a))),firms}
+}
+function plot(keys,colors,labels){
+ let data=history23,ys=data.flatMap(r=>keys.map(k=>r[k])),lo=Math.min(...ys),hi=Math.max(...ys),span=hi-lo||1
+ return '<svg viewBox="0 0 490 164"><g fill="#d2e7db" font-size="13">'+[0,.5,1].map(p=>'<path d="M58 '+(36+95*p)+'H470" stroke="#41685e"/><text x="0" y="'+(40+95*p)+'">'+F(hi-span*p)+'</text>').join('')+keys.map((k,i)=>'<text fill="'+colors[i]+'" x="'+(55+134*i)+'" y="17">'+labels[i]+'</text><polyline fill="none" stroke="'+colors[i]+'" stroke-width="3" points="'+data.map(r=>[58+r.t*17,36+(hi-r[k])/span*95].join(',')).join(' ')+'"/>').join('')+'<path stroke="white" stroke-dasharray="3" d="M'+(58+Math.min(val('time'),data.length-1)*17)+' 28v110"/><text x="58" y="156">0</text><text x="438" y="156">24 期</text></g></svg>'
+}
+function render(){
+ const t=val('time')
+ history23=[]
+ for(let i=0;i<=24;i++){let r=model(i);if(!r)break;history23.push(r)}
+ const r=history23[Math.min(t,history23.length-1)]
+ for(let k of ['fixed','open','split'])$(k).className=k===mode?'active':''
+ for(let k of ['trend','rule'])$(k).disabled=mode!=='open'
+ $('cost').disabled=$('z').disabled=mode==='split'
+ for(let k of ['time','cost','target','trend'])$(k+'V').value=val(k)+(['trend','target'].includes(k)?'%':'')
+ $('title').textContent='第 '+r.t+' 期　/　活跃主体 '+r.firms.length+' 家'
+ $('read').textContent='总值 '+F(r.W)+'　剩余价值率 '+pct(r.R)
+ $('plot').innerHTML=plot(['W','C','v'],['#fff','#ffc18e','#a6edb4'],['总值 ω','转移价值 c','可变资本 v'])+plot(['R','gap'],['#fff','#ffc18e'],['宏观比率 R','最大偏差 |rᵢ−a|'])
+ $('note').textContent=mode==='open'?'第 8 期 C 进入，第 17 期 B 退出。总量重新分配，进入退出时间由实验设定。':mode==='split'?'隔离分配效应。总量不变，A 与 B 的剩余价值份额逐步拉开。':'两家企业固定，趋势线 100。c 按时间平方增加，v 承担剩余变化。'
+ $('ledger').innerHTML=r.firms.map(i=>'<tr><td>'+i.name+'</td><td>'+F(i.c)+'</td><td>'+F(i.v)+'</td><td>'+F(i.m)+'</td><td>'+pct(i.r)+'</td></tr>').join('')
+ $('gap').textContent='各主体距参考值的最大差 '+F(r.gap*100)+' 个百分点'
+ $('diag').textContent=history23.length<25?'第 '+history23.length+' 期 v ≤ 0，轨迹截止于最后可行期。':'24 期内 v 均为正。有限轨迹无法证明极限存在。'
+ $('inertia').textContent='内部离散 '+r.I0.toFixed(4)+'　＋　整体偏移 '+r.shift.toFixed(4)+'　＝　总惯量 '+r.I.toFixed(4)
+ $('balance').textContent='平衡线 '+F(r.line)+'，偏移 '+F(r.W-r.line)+'。平行轴等式残差 '+Math.abs(r.I-r.I0-r.shift).toExponential(1)
+}
+for(let k of ['fixed','open','split'])$(k).onclick=()=>{mode=k;render()}
+document.oninput=e=>{if(e.target.id!=='question')render()}
+$('run').onclick=()=>{clearInterval(timer);$('time').value=0;render();timer=setInterval(()=>{ $('time').stepUp();render();if(val('time')>=history23.length-1)clearInterval(timer)},260)}
+$('talk').onsubmit=e=>{
+ e.preventDefault();let q=$('question').value
+ $('reply').textContent=/收敛|子列|分层/.test(q)?'试选③。R 一直为 50%，第 24 期 A 为 90%，B 为 10%。若保持该分配，两者极限不同。若要共同收敛，可要求 max |rᵢ−a| → 0。':/裁员|工资/.test(q)?'工资总额还受工时、工资率和岗位结构影响。判断裁员需要同一企业的就业人数与工时记录。':/算力|资本/.test(q)?'设备购置额不能整笔计入当期 c。需区分折旧、算力租赁与电耗。若 ω=100、m=20，c 从 40 翻倍至 80，则 v=0，剩余价值率无定义。':'可问「收敛」「算力」「裁员」。三个情景均为机制实验。'
+}
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.download=mode+'.csv';a.href=URL.createObjectURL(new Blob(['期,总值,平衡线,c,v,m,R,I0,偏移项,I,最大偏差,主体,主体c,主体v,主体m,主体比率\n'+history23.flatMap(({firms,...r})=>firms.map(f=>[...Object.values(r),...Object.values(f)].join(','))).join('\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script></html>
