@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>最后一张奖状 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px 4%;background:#f5efdf;color:#253f36;font:16px/1.7 system-ui}header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #989e87;padding-bottom:12px;letter-spacing:2px}a{color:inherit}h1,h2,blockquote{font-family:serif}h1{font-size:clamp(40px,6vw,68px);margin:14px 0 0;letter-spacing:.12em}h2{margin:8px 0}blockquote{margin:0;color:#a34229;font-size:20px}main{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:20px 0}section,aside,article{border:1px solid #c9c3ab;padding:20px;border-radius:12px;min-width:0}section{background:#123f36;color:#fff6d9}article,aside{background:#fffaf0;margin-bottom:14px}aside{margin:0}button,input,select{font:inherit;max-width:100%;accent-color:#ab482c}button,select,input[type=text]{background:#fffaf0;color:#24493d;border:1px solid #adb7a7;border-radius:6px;padding:6px 10px}button{cursor:pointer}button:hover,.hot{background:#a53d22;color:white}button:disabled{opacity:.45}label,input[type=range]{display:block;width:100%}label{margin:10px 0}b{font-size:24px;color:#ffd091;display:block}small{opacity:.87}svg{width:100%}table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{padding:7px 0;border-bottom:1px solid #ddd5bf}td:first-child,th:first-child{text-align:left}#log{max-height:245px;overflow:auto}#log div{border-top:1px solid #ddd5bf;padding:6px}#story{min-height:85px}summary{cursor:pointer}output{float:right}form{display:flex;gap:5px}form input{flex:1;min-width:0}@media(max-width:730px){main{grid-template-columns:1fr}article,section,aside{padding:13px}table{font-size:13px}}
+</style>
+<style>#seats{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}#seats span{text-align:center;border-radius:4px;padding:4px 0}p{margin:10px 0}h1{letter-spacing:.04em}#scene{min-height:100px}aside button{margin:4px 0}article p{max-width:49em}</style>
+<header>抹茶 AI Ⅱ　/　025　信任与周期<a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V024/">上回 · 一纸功名 ↗</a></header>
+<h1>最后一张奖状</h1>
+<blockquote>“老师，我把打球的时间也用来做题了。现在，您说的休息，算分吗？”</blockquote>
+<p>一间教室，24 个学生，20 周。每周只有 100 份辅导资源。试着改写分配规则，看看谁还能留在教室里。</p>
+<main><section>
+<small id="chapter"></small><h2 id="headline"></h2><div id="scene"></div>
+<div class="row" id="stats"></div>
+<div id="plot"></div><small style="color:#ffcd86">━ 林舟成绩</small>　<small style="color:#99edc8">━ 恢复储备</small>　<small>┄ 班级信任</small>
+<div id="seats"></div><small>舟 = 林舟　绿 = 留校　橙 = 信任低于 50　× = 已退学</small>
+</section><aside><h2>如果你是班主任</h2>
+<label>观察周<output id="weekV"></output><input id="week" type="range" min="0" max="20" value="6"></label>
+<nav><button id="play" class="hot">继续故事</button><button id="final">看结局</button><button id="reset">重读</button></nav>
+<label>辅导规则<select id="rule"><option>只看成绩</option><option>保留四成均分名额</option><option>均分四成 + 保护休息</option></select></label>
+<label>新规生效周<output id="startV"></output><input type="range" id="start" min="1" max="20" value="5"></label>
+<label>高分吸走资源的强度<output id="biasV"></output><input type="range" id="bias" min="0" max="10" value="7"></label>
+<label>同伴退学的影响<output id="peerV"></output><input type="range" id="peer" max="100" value="70"></label>
+<label><input type="checkbox" id="idol" checked> 林舟失速影响全班信任</label><p id="detail"></p><button id="reroll">换一个班</button> <small id="seed"></small></aside></main>
+<article><h2>把同一学期再过三次</h2><small>同一批学生，同一组考试波动。下表截至所选周。集中度为当周获得辅导最多的五人合计份额。</small>
+<table><thead><tr><th>规则</th><th>集中度</th><th>首次退学</th><th>单周最多</th><th>累计退学</th></tr></thead><tbody id="compare"></tbody></table>
+<p id="effect"></p><button id="save">导出三组周报</button></article>
+<article><h2>那年冬天，教室里的灯</h2>
+<p>第一次考到九十六分，林舟拿到了一支钢笔。老师把笔帽扣好，郑重地交到他手里。“你答应我的事，做到了。”林舟喜欢那句话。后来每次听见笔帽咔哒一响，他都觉得自己还有人信。</p>
+<p>学校把晚自习的答疑时间按成绩分。上周分高的人，这周坐在老师旁边。林舟的错题当天就能问明白。后排的小满攒了三页问题，排到她时，走廊的灯已经灭了。</p>
+<p>林舟先退了球队，又把和朋友吃饭的时间省下来。老师在评语里写“注意均衡”，他就把一周七夜平均分给了七门课。母亲发现，他连生病请假的那一天，都在纸上给自己记了一笔欠账。</p>
+<p>月考那天，他盯着一道讲过三遍的题，想起了老师当时穿的衬衫，想不起第一步怎么算。放榜后，答疑名单上也没了他的名字。老师追到楼梯口说：“你先回去睡一觉。”林舟问：“那明天的位置，您替我留吗？”老师望了一眼墙上的排名表，没有回答。</p>
+<p>小满听见了。第二天，她把三页问题从书里抽出来。她原以为只要再熬一阵，总能排到前面。如今她看见，连坐过第一排的人，摔下来时也没有人接。她办了退学。和她合租的同学独自付不起房租，也走了。再后来，每空出一张桌子，就有人开始打听别的学校。</p>
+<p>期末，墙上贴出一张喜报，留校生平均分又提高了。老师拿着最后一张奖状，第一次去数开学合影里的人头。</p>
+<small>短篇为虚构情节。合租、奖状和喜报属于叙事细节，模拟只计算下方列出的机制。你可以让班级走向不同结局。</small></article>
+<article><h2>从教室看 2008 年次贷危机</h2>
+<p>把镜头对准两张表。一张是学生当下的成绩，另一张是家庭每月还款后还剩多少现金。房价上涨时，部分借款人可以借再融资周转。房价下跌后，这条路变窄，原来被遮住的偿付压力开始暴露。</p>
+<p>抵押贷款被打包出售，风险通过证券化进入多家机构。评级失准、杠杆和短期融资依赖放大损失。当出资人怀疑抵押品价值、拒绝续借，机构被迫出售资产，进一步压低价格。教室里与之相似的是，失去信任会改变下一轮行动，行动又使其他人更难坚持。</p>
+<p>高分集中获得辅导刻画马太效应。退学传染刻画反馈放大。两者可以分别关闭。家庭违约、证券分层和融资挤兑有各自的合同机制，课堂模型无法估算危机损失或证明经济周期必然重复。</p>
+<a href="https://www.govinfo.gov/app/details/GPO-FCIC">美国金融危机调查委员会 · 最终报告 ↗</a>
+<details><summary>模型、假设与边界</summary>
+<p>每周按上周成绩 s 分配，权重 ∝ exp(βs/20)。新规下每人先分 40%/在校人数，余下按权重分配。投入强度由周次及落后压力决定，第 5 周起误读提醒会加码，保护休息则封顶。储备按恢复与消耗之差累积，低储备拉低成绩。信任受资源、成绩下滑、林舟的失速和上周退学比例影响。低于个人阈值即退出，不追溯修改往期。退学后林舟的曲线停止。班级信任取周末留校者均值，需同时看人数以免幸存者偏差。</p>
+<p>“熵增”是叙事比喻，恢复储备为虚构指数，未测量热力学熵或临床焦虑。20 周只展示一次扩张和收缩的可能路径。公式参数为演示假设，未用历史数据拟合。</p></details></article>
+<script>
+const $=id=>document.getElementById(id),v=id=>+$(id).value,clip=x=>Math.max(0,Math.min(100,x))
+let seed=2008,timer,series
+function run(rule,peer=v('peer'),bias=v('bias')){
+ let z=seed,rng=()=>((z=(Math.imul(z,1664525)+1013904223)>>>0)/4294967296)
+ let group=Array.from({length:24},(_,i)=>({i,s:i?65+24*rng():96,h:94,trust:86,limit:16+26*rng(),ability:i?52+17*rng():72,out:false}))
+ let rows=[],last=0,first=0,peak=0
+ for(let t=0;t<=20;t++){
+  const active=group.filter(x=>!x.out),n=active.length,mode=t>=v('start')?rule:0
+  let weights=active.map(x=>Math.exp(bias*x.s/20)),sum=weights.reduce((a,b)=>a+b,0)
+  let share=weights.map(x=>mode?.4/n+.6*x/sum:x/sum)
+  let noise=group.map(()=>6*rng()-3),leader=group[0],shock=leader.out?1:clip(85-leader.s)/40
+  if(t)active.forEach((x,j)=>{
+   let load=Math.min(mode===2?.66:1,.62+.025*t+(t>=5?.12:0)+(x.s<75?.07:0))
+   x.h=clip(x.h+13-20*load)
+   let score=clip(x.ability+23*load+Math.min(9,share[j]*n*3)-.55*(94-x.h)+noise[x.i])
+   x.trust=clip(x.trust+2+Math.min(2,share[j]*n)-3*load-.7*Math.max(0,x.s-score)-($("idol").checked?3.5:0)*shock-peer*last)
+   x.s=score;x.out=x.trust<x.limit
+  })
+  let left=group.filter(x=>!x.out),count=n-left.length
+  last=n?count/n:0;peak=Math.max(peak,count);if(count&&!first)first=t
+  rows.push({t,score:leader.out?null:leader.s,health:leader.out?null:leader.h,trust:left.length?left.reduce((a,x)=>a+x.trust,0)/left.length:null,top:t&&n?100*share.slice().sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0):null,first,peak,count,out:24-left.length,allocation:t?share.reduce((a,b)=>a+b,0):0,seats:group.map(x=>x.out?'×':Math.round(x.trust))})
+ }
+ return rows
+}
+const fmt=x=>x==null?'—':x.toFixed(1)
+function render(){
+ const t=v('week'),k=$('rule').selectedIndex
+ series=[0,1,2].map(i=>run(i))
+ let data=series[k],r=data[t]
+ for(let name of ['week','bias','peer','start'])$(name+'V').value=v(name)
+ $('seed').textContent='班号 '+seed
+ $('chapter').textContent='第 '+t+' 周　/　20'
+ let story=r.out===24?['空教室','黑板上还写着下周的考试时间。已经没有人来考了。']:r.count?['有人离开','这一周又空出 '+r.count+' 张桌子。下一周，留下来的人会怎样解读这些空位？']:r.out?['空位还在','本周没有新增退学。留意班级平均信任的变化，离开的人已经不在分母里。']:t<5?['第一支钢笔','林舟考了九十六分。老师奖励他一支钢笔，他第一次觉得，分数是兑现信任的凭据。']:k===2&&t>=v('start')?['球场又亮了','老师把休息写进了课程表。林舟不用再靠猜测，来判断少做两道题的代价。']:r.health<60?['老师，明天的位置还留吗？','林舟开始忘记做过的题。后排的同学也在看，曾经排第一的人能不能得到帮助。']:['一句被听错的提醒','老师说要均衡。林舟把一周七夜平均分给七门课。']
+ $('headline').textContent=story[0];$('scene').textContent=story[1]
+ $('stats').innerHTML=['成绩','恢复储备','信任','在校'].map((s,i)=>'<small>'+s+'<b>'+[fmt(r.score),fmt(r.health),fmt(r.trust),24-r.out][i]+'</b></small>').join('')
+ $('plot').innerHTML='<svg viewBox="0 0 460 144"><g fill="#ddd" font-size="12"><text y="14">100</text><text y="116">0</text><text x="30" y="139">开学</text><text x="400" y="139">20 周</text></g><path d="M30 12H430M30 112H430M'+(30+t*20)+' 12v100" stroke="#669182"/>'+['score','health','trust'].map((key,i)=>'<polyline fill="none" stroke="'+['#ffcd86','#99edc8','white'][i]+'" stroke-width="2.6" stroke-dasharray="'+(i===2?'5 4':'none')+'" points="'+data.slice(0,t+1).filter(d=>d[key]!=null).map(d=>[30+20*d.t,112-d[key]]).join(' ')+'"/>').join('')+'</svg>'
+ $('seats').innerHTML=r.seats.map((a,i)=>'<span style="background:'+(a==='×'?'#314a43':a<50?'#a54b27':'#297358')+'">'+(a==='×'?a:i?i+1:'舟')+'</span>').join('')
+ $('detail').textContent='本周新增退学 '+r.count+' 人。'+(r.top===null?'本周无分配。':'前五人占用 '+fmt(r.top)+'% 辅导资源。')
+ $('compare').innerHTML=series.map((s,i)=>{let x=s[t];return '<tr><td>'+['只看成绩','保留名额','再加休息'][i]+'</td><td>'+fmt(x.top)+(x.top===null?'':'%')+'</td><td>'+(x.first||'—')+'</td><td>'+x.peak+'</td><td>'+x.out+'</td></tr>'}).join('')
+ $('effect').textContent='当前规则下，关闭同伴退学影响后，累计退学 '+run(k,0)[t].out+' 人。单独把资源改成全员均分，累计退学 '+run(k,v('peer'),0)[t].out+' 人。两项效果可能相互影响。'
+ if(t===20)pause()
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent=v('week')===20?'重新播放':'继续故事'}
+function jump(t){$('week').value=t;pause();render()}
+$('play').onclick=()=>{if(timer)return pause();if(v('week')===20)jump(0);$('play').textContent='暂停';timer=setInterval(()=>{$('week').stepUp();render()},1000)}
+$('reset').onclick=()=>jump(0);$('final').onclick=()=>jump(20)
+$('reroll').onclick=()=>{seed=crypto.getRandomValues(new Uint32Array(1))[0];jump(v('week'))}
+document.oninput=()=>jump(v('week'))
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF班号,规则,生效周,集中强度,同伴影响,榜样影响,周,成绩,储备,信任,前五份额百分比,首次退学周(0为尚无),峰值,新增,累计,分配比例\n'+series.flatMap((s,i)=>s.map(({seats,...r})=>[seed,$('rule').options[i].text,v('start'),v('bias'),v('peer'),+$('idol').checked,...Object.values(r)].join(','))).join('\n')],{type:'text/csv'}))
+ a.download='学期周报.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script></html>
