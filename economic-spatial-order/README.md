@@ -1,6 +1,6 @@
 # 经济空间秩序 · Economic Spatial Order
 
-**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V039/)**　双城夜宴，逐轮切换人格，争夺集群与店铺两层客流。
+**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V040/)**　双城夜宴，比较未完成的期待与担忧如何影响关注和到访。
 
 **[打开 ESO V032 抹茶 AI Ⅱ 跨领域金融决策训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V032/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V032 机制说明](V032/)
 

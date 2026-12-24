@@ -2,7 +2,7 @@
 > **[打开个人作品集 / 工程简历](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/portfolio/)**  
 > 集成 11 个浏览器原生动态 Demo，展示结构性思维、跨领域工程融合与可持续迭代方法。
 
-**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V039/)**　双城夜宴，逐轮切换人格，争夺集群与店铺两层客流。
+**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V040/)**　双城夜宴，比较未完成的期待与担忧如何影响关注和到访。
 
 [**高德智能开发黑客松 · 经济空间秩序**](economic-spatial-order/) ｜ 盐城悦达889 · 门店数据核验与取餐路径实验
 
