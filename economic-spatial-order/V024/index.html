@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一纸功名 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px 4%;background:#f5efdf;color:#253f36;font:16px/1.7 system-ui}header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #989e87;padding-bottom:12px;letter-spacing:2px}a{color:inherit}h1,h2,blockquote{font-family:serif}h1{font-size:clamp(40px,6vw,68px);margin:14px 0 0;letter-spacing:.12em}h2{margin:8px 0}blockquote{margin:0;color:#a34229;font-size:20px}main{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:20px 0}section,aside,article{border:1px solid #c9c3ab;padding:20px;border-radius:12px;min-width:0}section{background:#123f36;color:#fff6d9}article,aside{background:#fffaf0;margin-bottom:14px}aside{margin:0}button,input,select{font:inherit;max-width:100%;accent-color:#ab482c}button,select,input[type=text]{background:#fffaf0;color:#24493d;border:1px solid #adb7a7;border-radius:6px;padding:6px 10px}button{cursor:pointer}button:hover,.hot{background:#a53d22;color:white}button:disabled{opacity:.45}label,input[type=range]{display:block;width:100%}label{margin:10px 0}b{font-size:24px;color:#ffd091;display:block}small{opacity:.87}svg{width:100%}table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{padding:7px 0;border-bottom:1px solid #ddd5bf}td:first-child,th:first-child{text-align:left}#log{max-height:245px;overflow:auto}#log div{border-top:1px solid #ddd5bf;padding:6px}#story{min-height:85px}summary{cursor:pointer}output{float:right}form{display:flex;gap:5px}form input{flex:1;min-width:0}@media(max-width:730px){main{grid-template-columns:1fr}article,section,aside{padding:13px}table{font-size:13px}}
+</style>
+<header>抹茶 AI Ⅱ　/　024　流动性实验<a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V023/">上回 · 经济分层 ↗</a></header>
+<h1>一纸功名</h1><blockquote>「相公若高中，望无负娘子。」</blockquote>
+<p>你在渡口设了一座助学亭。每旬来一位书生，丫鬟愿意跟投。两旬后才见考籍，四旬后才放榜。能让多少人走进考场？</p>
+<main><section>
+<div class="row"><small id="date"></small><small id="status"></small></div>
+<div id="story"></div>
+<div class="row" id="stats"></div>
+<div id="chart"></div>
+<small style="color:#9aebca">━ 可用银两</small>　<small style="color:#ffc485">┄ 未核实承诺面额</small>
+<p id="fund"></p>
+<nav><button id="step" class="hot">过一旬 →</button><button id="auto">连续推演</button><button id="end">看到放榜</button></nav>
+</section><aside><h2>助学亭章程</h2>
+<select id="policy" aria-label="准入规则"><option>凭口碑 · 可复领</option><option>核对名册 · 一人一次</option><option>名册 + 预留 6 两</option></select>
+<label>重复申领者出现概率<output id="pv"></output><input type="range" id="prob" value="55"></label>
+<label>口碑门槛<output id="rv"></output><input type="range" id="rep" value="35"></label>
+<label><input type="checkbox" id="follow" checked> 丫鬟跟投一两，另赠一次鼓励</label>
+<small>女子每次赠二两。两人分账，余款不足时丫鬟可停投。调参会按同一批随机数重算历史。</small>
+<p class="row"><button id="reset">回到开局</button><button id="new">另抽一局</button></p><small id="seed"></small></aside></main>
+<article><h2>同一批书生，三种结局</h2><small>只比较当前旬以前的结果。缺银指女子因现金不足拒付，预留拒付单列。未赴考在核验后计入。</small><table><thead><tr><th>章程</th><th>余银</th><th>赴考</th><th>高中</th><th>未赴考</th><th>缺银</th><th>预留拒付</th></tr></thead><tbody id="compare"></tbody></table><p id="insight"></p>
+<form id="talk"><input type="text" id="q" placeholder="问账房：跟投有用吗？为何缺银？" aria-label="问账房"><button>问账房</button></form><p id="reply"></p></article>
+<article><div class="row"><h2>渡口流水</h2><button id="save">下载账簿</button></div><div id="log"></div></article>
+<article><details><summary>读懂实验 · 银两、信任与泡沫</summary><p>24 旬资助，另留 4 旬结算。初始女子 24 两，丫鬟 12 两。每次受助者许诺高中后回馈所获的两倍。承诺不入现金账。未应考者从三位循环来访者中抽取，口碑 55–99，真实考生口碑 20–99。口碑是有偏信号。核验前凭名册可识别重复身份，首次冒领仍可能成功。</p>
+<p>每笔资助带来一或两次鼓励。真考生高中概率设为 25% + 每次鼓励 5 个百分点。高中后另有 80% 概率回馈，来源视为外部新增收入。落榜、未赴考与高中未回馈分别记录。未核实承诺在考籍核验后移出，赴考者的承诺另记至放榜。未核实面额只衡量风险敞口，无法直接识别资产泡沫。</p>
+<p>固定频率、固定金额的资助借用定投纪律，分散支持不同人也有组合投资特征。跟投会增加单笔支持和共同暴露。这里的流动性只指助学亭的支付能力。人物、概率、收益和行为关系均为虚构。问答使用本地规则。</p></details></article>
+<script>
+const $=id=>document.getElementById(id),draw=()=>crypto.getRandomValues(new Uint32Array(1))[0]
+let seed=20261224,t=8,timer
+function run(policy,follow,prob,rep,horizon){
+ let s=seed,rand=()=>((s=(Math.imul(1664525,s)+1013904223)>>>0)/4294967296)
+ let a=24,b=12,paid=0,back=0,exam=0,win=0,empty=0,dry=0,hold=0,cheer=0,seen=new Set(),loans=[],rows=[]
+ for(let i=0;i<=horizon;i++){
+  let events=[]
+  for(let l of loans){
+   if(i===l.i+2){
+    if(l.fake){empty++;events.push(l.id+' 查无考籍，注销承诺 '+2*l.cost+' 两')}
+    else{exam++;events.push(l.id+' 已赴考')}
+   }
+   if(i===l.i+4&&!l.fake){
+    if(l.won){win++;if(l.returns){a+=4;b+=2*(l.cost-2);back+=2*l.cost}
+     events.push(l.id+' 高中'+(l.returns?'，回馈 '+2*l.cost+' 两':'，未回馈'))}
+    else events.push(l.id+' 落榜，未回款')
+   }
+  }
+  if(i>0&&i<=24){
+   const fake=rand()<prob/100,k=Math.floor(rand()*3),r=Math.floor((fake?55:20)+rand()*(fake?45:80)),won=rand(),returns=rand()<.8
+   const id='书生'+(((fake?k:3+i)*37+seed)%97+1),gift=follow&&b>=1?1:0
+   let result
+   if(r<rep)result='口碑未过'
+   else if(policy&&seen.has(id))result='名册已有，拒绝复领'
+   else if(a<2){dry++;result='女子银两不足，停付'}
+   else if(policy===2&&a<8){hold++;result='保留应急银，暂缓'}
+   else{
+    a-=2;b-=gift;paid+=2+gift;cheer+=1+gift;seen.add(id)
+    loans.push({i,id,fake,cost:2+gift,won:won<.25+.05*(1+gift),returns})
+    result='赠二两'+(gift?'，丫鬟跟赠一两':'')+'。许诺回馈 '+(4+2*gift)+' 两'
+   }
+   events.push(id+' · 口碑 '+r+' · '+result)
+  }
+  const face=check=>loans.filter(check).reduce((n,l)=>n+2*l.cost,0)
+  rows.push({i,a,b,cash:a+b,paid,back,exam,win,empty,dry,hold,cheer,pending:face(l=>i-l.i<2),verified:face(l=>!l.fake&&i-l.i>=2&&i-l.i<4),event:events.join('。')||(i?'静候放榜':'开亭，备银三十六两')})
+ }
+ return rows
+}
+let data
+const sim=(p=$('policy').selectedIndex,f=$('follow').checked)=>run(p,f,+$('prob').value,+$('rep').value,t)
+function render(){
+ data=sim();let r=data[t]
+ $('pv').value=$('prob').value+'%';$('rv').value=$('rep').value
+ $('seed').textContent='局号 '+seed+' · 24 旬资助 + 4 旬结算'
+ $('date').textContent='第 '+t+' 旬 / 28'
+ $('status').textContent=t===28?'本局结清':t>24?'等待回款':r.a<2?'缺银停付':$('policy').selectedIndex===2&&r.a<8?'触及预留线':'开亭中'
+ $('story').textContent=r.event
+ $('stats').innerHTML=['余银 / 两','累计支出','累计回馈','已赴考'].map((s,i)=>'<small>'+s+'<b>'+[r.cash,r.paid,r.back,r.exam][i]+'</b></small>').join('')
+ const max=Math.max(36,...data.map(d=>Math.max(d.cash,d.pending)))
+ const line=(key,color,dash)=>'<polyline stroke="'+color+'" stroke-dasharray="'+dash+'" fill="none" stroke-width="3" points="'+data.map(d=>[32+d.i*15,144-125*d[key]/max].join(',')).join(' ')+'"/>'
+ $('chart').innerHTML='<svg viewBox="0 0 470 170"><path d="M32 19H452M32 144H452M392 19V144" stroke="#61847a"/><g fill="#faf0d2" font-size="13"><text y="24">'+max+'</text><text y="145">0</text><text x="32" y="163">开亭</text><text x="345" y="163">24 旬 · 停资助</text></g>'+line('cash','#9aebca','none')+line('pending','#ffc485','6 4')+'</svg>'
+ $('fund').textContent='女子 '+r.a+' 两 · 丫鬟 '+r.b+' 两 · 累计鼓励 '+r.cheer+' 次。已赴考待放榜承诺 '+r.verified+' 两，未核实 '+r.pending+' 两。'
+ let all=[0,1,2].map(p=>sim(p)[t])
+ $('compare').innerHTML=all.map((d,i)=>'<tr><td>'+['凭口碑','查名册','留六两'][i]+'</td>'+['cash','exam','win','empty','dry','hold'].map(k=>'<td>'+d[k]+'</td>').join('')+'</tr>').join('')
+ $('insight').textContent='相对只看口碑，查名册后赴考人数变化 '+(all[1].exam-all[0].exam)+' 人，余银变化 '+(all[1].cash-all[0].cash)+' 两。单局结果受抽签影响。'
+ $('log').innerHTML=data.slice().reverse().map(d=>'<div>第 '+d.i+' 旬　'+d.event+'　· 余 '+d.cash+' 两</div>').join('')
+ $('reply').textContent=''
+ for(let k of ['auto','end','step'])$(k).disabled=t===28
+ if(t===28)stopPlay()
+}
+function stopPlay(){clearInterval(timer);timer=null;$('auto').textContent='连续推演'}
+function jump(i){stopPlay();t=i;render()}
+$('step').onclick=()=>jump(t+1)
+$('auto').onclick=()=>{if(timer)return stopPlay();$('auto').textContent='暂停';timer=setInterval(()=>{t++;render()},1200)}
+$('end').onclick=()=>jump(28)
+$('reset').onclick=()=>jump(0)
+$('new').onclick=()=>{seed=draw();jump(0)}
+for(let k of ['policy','follow','prob','rep'])$(k).oninput=()=>jump(t)
+$('talk').onsubmit=e=>{
+ e.preventDefault();stopPlay()
+ let r=data[t],f=sim(undefined,true)[t],n=sim(undefined,false)[t]
+ $('reply').textContent=/跟投|丫鬟/.test($('q').value)?'同局跟投 / 不跟投，高中 '+f.win+' / '+n.win+' 人，累计支出 '+f.paid+' / '+n.paid+' 两。鼓励的效果是情景假设。':'初始 36 − 支出 '+r.paid+' + 回馈 '+r.back+' = 余银 '+r.cash+' 两。女子还可用 '+r.a+' 两，缺银拒付 '+r.dry+' 次。许诺不能用来支付盘缠。'
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF局号,章程,跟投,复领概率,门槛,旬,女子,丫鬟,余银,支出,回馈,赴考,高中,未考,缺银,预留拒付,鼓励,待核,待榜,事件\n'+data.map(r=>[seed,$('policy').value,+$('follow').checked,$('prob').value,$('rep').value,...Object.values(r)].join(',')).join('\n')],{type:'text/csv'}))
+ a.download='渡口流水.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script></html>
