@@ -1,6 +1,6 @@
 # 经济空间秩序 · Economic Spatial Order
 
-**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V034/)**　从故事训练到经营沙盘，再到历史行情演练。15 项互动训练共享抹茶教练与复盘簿。
+**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V035/)**　独立决策是入场券。从 Elon 的三次风向变化出发，分辨从众与独立证据。16 项训练共享复盘簿。
 
 **[打开 ESO V032 抹茶 AI Ⅱ 跨领域金融决策训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V032/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V032 机制说明](V032/)
 

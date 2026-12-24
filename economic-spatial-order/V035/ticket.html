@@ -1,0 +1,86 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>独立决策入场券</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;font:16px/1.8 system-ui;color:#173f33;background:#fffefa}h1,h2,p{margin:8px 0}h2{font-size:21px}article,section,details{border:1px solid #dce5d6;padding:18px;margin:12px 0;border-radius:16px}article{background:#173f33;color:#fffdf3}article b{color:#ffdc83}button,select,textarea{font:inherit;padding:9px 12px;border:1px solid #bbceba;border-radius:10px;background:#f5f8ed;color:#174637;max-width:100%}select,textarea,label{display:block;width:100%;margin:8px 0}button,summary{cursor:pointer}button{background:#215443;color:white}button:hover{background:#347653}button:disabled{opacity:.6}input{width:100%;accent-color:#256646}output{float:right}small{font-weight:bold;color:#54755d}.tip{padding:12px;background:#eff5e1;border-left:4px solid #64934f}i{display:block;border-radius:5px;height:10px;background:#ebac49;transition:width .25s}i+i{background:#3b895e;margin-top:6px}a{color:#275c4a}#pass{border:2px dashed #bb8739;background:#fff5d7}#status{color:#9b451e}#history{white-space:pre-line}li{margin:8px 0}
+</style>
+<small>猎金游戏　/　入场练习　·　虚构人物 Elon</small>
+<h1>风向变了，你的标准呢？</h1>
+<p>同一张餐桌，三次决定。每次先选行动，再说理由。这里不按你和多数人站在哪一边打分。</p>
+<section id="play"><article><b id="step"></b><h2 id="title"></h2><p id="scene"></p></article>
+<label>这次我会<select id="action"></select></label><label>最影响我的因素<select id="why"></select></label>
+<button id="submit">锁定选择，看心理机制</button><p id="msg" role="status"></p>
+<div id="explain" hidden><p class="tip" id="feedback"></p><p id="theory"></p><button id="next">下一幕 →</button></div></section>
+<div id="debrief" hidden>
+<section><small>01　看见自己的标准</small><h2>同一个 Elon，三次选择</h2><p id="history"></p><p class="tip">把奖项、周围的眼神和班群点赞都拿掉。剩下的哪条事实，足以改变你对他具体行为的判断？</p></section>
+<section><small>02　上下文实验</small><h2>九次转发，是九份证据吗？</h2>
+<p>班群只有两条原始材料。甲说“他卖了名额”，乙说“我没有看到他授权”。假定甲的同一句话反复出现在检索结果中，乙只出现一次。</p>
+<label>甲的出现次数<output id="num"></output><input id="copies" type="range" min="1" max="30" value="9"></label>
+<p id="ratio"></p><i id="raw"></i><i style="width:50%"></i>
+<p>金色按出现次数分配展示份额，绿色按来源去重。甲始终只有一条原始说法。乙没有看到授权，也不能据此证明授权不存在。</p>
+<p>重复可能增加熟悉感，使人更容易把一句话当真，称为<strong>虚假真相效应</strong>。这是简化的展示实验。条目占比不能当成人的相信概率或大模型的真实注意力权重。</p>
+<a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/context-capital-firewall/" target="_blank" rel="noopener">关联研究 · AI 上下文与资本防火墙 ↗</a></section>
+<section><small>03　把相近的解释分开</small>
+<h2>只顾今天，还是不想改变？</h2>
+<p>假定支付有保障、没有急用、风险和手续相同。两次都只多等一天。</p>
+<label>现在选<select id="now"><option>今天拿 100 元</option><option>明天拿 110 元</option></select></label>
+<label>提前选<select id="later"><option>30 天后拿 100 元</option><option selected>31 天后拿 110 元</option></select></label>
+<p class="tip" id="bias"></p>
+<p><b>现在偏误</b>给立即可得的奖励额外权重。<b>现状偏差</b>指偏向保留当前选项。例如两只基金条件一致，原先拿哪只就更愿意留哪只。若有税费或转换成本，维持原状也可能合理。</p>
+<details><summary>从“杀马特”看参照群体</summary><p>同一种造型，在全校可能很少见，在一群朋友中却很流行。一个人可以同时偏离大群体的风格、贴近小群体的规范。也可能只是喜欢这个造型。要检验从众，先问“如果朋友都换了，我还会喜欢吗？”</p></details>
+<details><summary>一扇破窗，还是一条被默许的违规规则？</summary><p>第一次挪用预算没被纠正，旁观者可能据此推断“这里允许破例”。这可以用描述性规范与违规正常化来讨论。破窗只作类比，不能据一次无人制止就断言违规会蔓延，更不能据此预测股价。</p></details></section>
+<section><small>04　迁移到市场</small><h2>十位博主，一份研报</h2><p>十人转发同一份盈利截图，催你把预先约定的 25% 仓位上限提高到 50%。没有新增财报。你会如何处理？</p>
+<select id="check" aria-label="市场选择"><option value="">请选择行动</option><option>十人都看好，立即破例</option><option>他们都看好，我就一定反着做</option><option>核查原始披露，保留上限，另行复核规则</option></select>
+<label>我的改判条件<textarea id="rule" maxlength="300" rows="2" placeholder="我会查哪项独立证据？什么变化足以让我重新评估？"></textarea></label>
+<button id="verify">核验入场原则</button><p role="status" id="status"></p>
+<div id="pass" hidden><h2>🍵 独立决策入场券</h2><p>原则已记入复盘簿。下一步，在没有新证据的群聊压力下再做一次决定。</p><button id="transfer">带着原则进入市场 →</button></div></section>
+</div>
+<details><summary>理论来源与适用范围</summary><ul>
+<li>Deutsch 与 Gerard（1955），规范性与信息性社会影响。Asch（1956），多数意见下的判断。</li>
+<li>Samuelson 与 Zeckhauser（1988），现状偏差。Laibson（1997），跨期选择与双曲贴现。</li>
+<li>Fehr 与 Schmidt（1999），不平等厌恶。Leibenstein（1950），从众、势利与炫耀消费。</li>
+<li>Fazio 等（2015），Knowledge Does Not Protect Against Illusory Truth。Cialdini 等（1990），描述性规范与指令性规范。</li></ul>
+<p>题目用于反思，无法凭三次自述识别因果、人格或投资能力。入场券表示完成练习，训练库仍可自由访问。</p></details>
+<script>
+const $=id=>document.getElementById(id)
+const scenes=[
+['没人愿意留座','同学们一见 Elon 就挪开椅子。你只听到一句“他有问题”。有人正模仿他讲话。',['跟着起哄','保持距离，不参与嘲笑','正常打招呼，给他留座','制止嘲笑或向老师求助'],'规范性从众来自被接纳的需要，信息性从众来自“别人可能知道得更多”。两者都可能让人避开同一张椅子。害怕危险也可以先保持距离。眼前的嘲笑已经可以核实，别把排挤当证据。'],
+['机器人奖公布了','Elon 拿了校际机器人大赛一等奖。昨天嘲笑他的人今天争着合影。你对他如何待人，仍没有新材料。',['主动合影，加入获奖圈子','照常相处，祝贺作品','避开他，免得显得跟风','想请他分享机器人的设计'],'奖项是技术能力的新线索，不能自动证明人品。为借声望而靠近可讨论地位动机或“沾光效应”。经济学的势利效应常指别人拥有越多，个人越不想要，强调排他性。此处追随人气更接近从众。'],
+['同一把椅子，再次空了','有人借 Elon 的名字卖参赛名额。校方确认报名免费，尚无证据说明他授权。合影的人删了照片，又开始躲着他。',['跟着指责他','拒绝付款，核实授权，仍礼貌相处','因他获过奖而断定他无辜','保持距离并向老师提供线索'],'新证据改变了交易判断，但未确定个人责任。社会偏好关注公平、互惠及他人的处境。因在意受害者而帮助核验，可以是独立选择。训练针对的是把他人的态度直接当结论的习惯。']]
+const reasons=['我担心自己被孤立','我猜大家知道得更多','我想借他的声望获得机会','我关注公平或他人的处境','我依据可核验的具体行为','我想和大多数人反着做','我喜欢原来的相处方式或有其他理由']
+const tips=['这可能有规范性压力。匿名选择时你会改变吗？','这可能是信息性影响。几位同学亲眼见过？','想获得机会可以理解。声望消失后你还会这样做吗？','这是社会偏好的一条线索。你愿意为公平付出多少成本？','试着说出你核验到的具体事实和仍未知的部分。','刻意反向也可能由多数人的选择控制。','检查看看，是转换成本、维持原样的倾向，还是另有理由？']
+const log=[]
+function load(){
+ const [title,scene,options]=scenes[log.length]
+ $('title').textContent=title;$('scene').textContent=scene;$('step').textContent='第 '+(log.length+1)+' 幕 / 3'
+ for(const [k,arr] of [['action',options],['why',reasons]]){
+ $(k).replaceChildren(new Option('请选择',''),...arr.map(t=>new Option(t,t)));$(k).disabled=false}
+ $('msg').textContent='';$('submit').disabled=false;$('explain').hidden=true
+}
+$('submit').onclick=()=>{
+ if(!$('action').value||!$('why').value){$('msg').textContent='请分别选择行动与理由。';return}
+ $('msg').textContent='';$('action').disabled=$('why').disabled=$('submit').disabled=true
+ $('feedback').textContent=tips[$('why').selectedIndex-1];$('theory').textContent=scenes[log.length][3]
+ log.push({scene:$('title').textContent,action:$('action').value,reason:$('why').value})
+ $('explain').hidden=false;if(log.length===3)$('next').textContent='对照三次选择 →'
+}
+$('next').onclick=()=>{
+ if(log.length<3)load()
+ else{$('play').hidden=true;$('debrief').hidden=false;$('history').textContent=log.map(r=>r.scene+'　'+r.action+'\n理由　'+r.reason).join('\n\n')}
+ scrollTo(0,0)
+}
+function update(){
+ const n=+$('copies').value,share=(n/(n+1)*100).toFixed(1)+'%'
+ $('num').value=n;$('ratio').textContent='甲的展示份额 '+share+'　／　去重后 50%';$('raw').style.width=share
+ $('bias').textContent=!$('now').selectedIndex&&$('later').selectedIndex?'今天不肯等，放到未来却愿等。同样一天的等待，靠近眼前时权重变了。这与现在偏误相符。':'这组回答没有呈现“今天要立即拿，未来愿多等”的反转。不能仅凭一次选择判断个人偏好。'
+}
+document.oninput=update
+$('verify').onclick=()=>{
+ const m=$('check').selectedIndex,t=$('rule').value.trim()
+ if(m!==3||!t){$('status').textContent=['请先作决定。','重复来源没有增加独立证据，先核验。','反向操作仍由人群决定方向。','请写下改判条件。'][m];return}
+ const ticket={log,rule:t,now:$('now').value,later:$('later').value,copies:+$('copies').value}
+ parent.acceptTicket(ticket)
+ $('verify').disabled=$('rule').disabled=$('check').disabled=true
+ $('status').textContent='通过情景题，文字理由留给自己复核。';$('pass').hidden=false
+}
+$('transfer').onclick=()=>parent.go(33)
+load();update()
+</script></html>
