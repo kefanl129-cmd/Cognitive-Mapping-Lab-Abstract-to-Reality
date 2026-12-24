@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>倒掉的牛奶 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:24px 4%;background:#f5efdf;color:#253f36;font:16px/1.7 system-ui}header,nav,.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #989e87;padding-bottom:12px;letter-spacing:2px}a{color:inherit}h1,h2,blockquote{font-family:serif}h1{font-size:clamp(40px,6vw,68px);margin:14px 0 0;letter-spacing:.12em}h2{margin:8px 0}blockquote{margin:0;color:#a34229;font-size:20px}main{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:20px 0}section,aside,article{border:1px solid #c9c3ab;padding:20px;border-radius:12px;min-width:0}section{background:#123f36;color:#fff6d9}article,aside{background:#fffaf0;margin-bottom:14px}aside{margin:0}button,input,select{font:inherit;max-width:100%;accent-color:#ab482c}button,select,input[type=text]{background:#fffaf0;color:#24493d;border:1px solid #adb7a7;border-radius:6px;padding:6px 10px}button{cursor:pointer}button:hover,.hot{background:#a53d22;color:white}button:disabled{opacity:.45}label,input[type=range]{display:block;width:100%}label{margin:10px 0}b{font-size:24px;color:#ffd091;display:block}small{opacity:.87}svg{width:100%}table{width:100%;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse}td,th{padding:7px 0;border-bottom:1px solid #ddd5bf}td:first-child,th:first-child{text-align:left}#log{max-height:245px;overflow:auto}#log div{border-top:1px solid #ddd5bf;padding:6px}#story{min-height:85px}summary{cursor:pointer}output{float:right}form{display:flex;gap:5px}form input{flex:1;min-width:0}@media(max-width:730px){main{grid-template-columns:1fr}article,section,aside{padding:13px}table{font-size:13px}}
+</style>
+<style>h1{letter-spacing:.03em}aside output{font-weight:bold}article p{max-width:49em}#scene{min-height:95px}summary{cursor:pointer}#detail{font-variant-numeric:tabular-nums}#debt{color:#974026}.scroll{overflow:auto}</style>
+<header>抹茶 AI Ⅱ　/　026　退出与复苏<a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V025/">上回 · 最后一张奖状 ↗</a></header>
+<h1>倒掉的牛奶</h1><blockquote>“爸爸，我饿。为什么他们把牛奶倒进沟里？”</blockquote>
+<article><h2>一双皮鞋，三张欠条</h2>
+<p>一九二九年，父亲在车站擦鞋。一个常客每周五给他报一只股票的名字。后来父亲也给客人报股价。有一回，客人问他：“你怎么不买？”他说：“再等一周，儿子的学费就够了。”</p>
+<p>那晚他没睡着。他怕星期一过去，别人又多挣一个月的工钱。星期一，他拿学费交了保证金。</p>
+<p>三年后，孩子从学校退了学。父亲去奶场搬货，才做了两星期，又被辞了。路过排水沟时，孩子问了那句话。父亲骂道：“这些该死的资本家。”他认得正在倒奶的那双鞋。上个月，他替那双鞋补过底，钱还没收。</p>
+<p>奶场主从围裙里掏出杂货铺的欠条。杂货铺老板拉开抽屉，里面是工人赊奶的欠条。父亲摸了摸自己的口袋。第三张是奶场欠他的工钱。</p>
+<p>“那你们把欠条换一换，不就好了吗？”</p>
+<p>三个人围在柜台前，把能抵的账抵掉了一部分。剩下的钱不够买明天的饲料。牛奶能等到傍晚，工钱要等到下月，孩子却要吃今天的早饭。</p>
+<p>镇上贴出修路招工的告示。父亲天不亮就去排队。他想起当年抢着买股票的星期一。那时怕错过上涨，如今怕的是等自己走到窗口，最后一个名额已经没了。</p>
+<p>第一笔工钱发下来，父亲买了两瓶奶。第二天，奶场主站在他刚铺好的路上问：“公路修完以后，你还来买吗？”</p>
+<small>虚构短篇。下方实验从家庭失去收入的时点开始，股票交易与欠条抵销只在故事中出现。</small></article>
+<main><section><small id="date"></small><h2 id="title"></h2><p id="scene"></p><div class="row" id="stats"></div>
+<div id="plot"></div><small style="color:#ffcd86">━ 倒掉的奶</small>　<small style="color:#99edc8">━ 家庭购奶</small>　<small>┄ 奶场岗位</small>
+<p id="detail"></p><nav><button id="play" class="hot">逐月播放</button><button id="end">停工后怎样？</button><button id="save">导出账本</button></nav></section>
+<aside><h2>如果你是镇长</h2>
+<label>观察月份<output id="monthV"></output><input type="range" id="month" min="1" max="24" value="5"></label>
+<label>公共工程岗位上限<output id="jobsV"></output><input type="range" id="jobs" min="0" max="60" value="20"></label>
+<label>海外订单 / 瓶<output id="ordersV"></output><input type="range" id="orders" min="0" max="35" value="12"></label>
+<label>跟随退出的强度<output id="fearV"></output><input type="range" id="fear" min="0" max="100" value="60"></label>
+<label>月初余额动用比例（%）<output id="drawV"></output><input type="range" id="draw" min="0" max="100" value="8"></label>
+<label>可认购债券的储蓄<output id="fundV"></output><input type="range" id="fund" min="0" max="600" step="20" value="300"></label>
+<small>第 2 月信心受冲击。工程与出口只在第 6–15 月开放。第 16 月起观察奶场能否接住停工的人。</small><p id="debt"></p><button id="reset">恢复初始设定</button></aside></main>
+<article><h2>关掉海外订单，再看一遍</h2><div class="scroll"><table><thead><tr><th>情景</th><th>累计倒奶</th><th>缺奶瓶月</th><th>末月岗位</th><th>未偿债务</th></tr></thead><tbody id="compare"></tbody></table></div><p id="effect"></p>
+<small>上表固定比较完整 24 个月。每月有 100 个劳动力、100 瓶家庭需求。缺奶按需求减实际购奶累计，无法区分自愿储蓄与付不起钱。模拟单位均为虚构。</small></article>
+<article><h2>哪些代价能转移，哪些已经损失？</h2>
+<p>债券是政府的负债，也是储户的资产。工资把购买力交给家庭，出口从外部带来收入。已经倒掉的奶、闲置的工时和失去的学习机会，不会因债权换手自动恢复。修成的路也可能留下长期收益，本实验没有给它估价。</p>
+<details><summary>展开每月结算顺序与假设</summary>
+<p>家庭、奶场、储户、政府、海外买家分账，单价与工资均为 1。初始家庭 15，奶场 180，海外 350，政府 0。首月奶场有 100 个岗位，每人产一瓶。以后按上月销量的 65% 加上月产量的 35% 计划生产，另试招 3 人，最多 100，受现金约束。先发薪，再卖奶。外单只买家庭没买的部分。</p>
+<p>第 2 月退出倾向升至 55%，随后按上期倾向的一半加上跟随强度乘以上期失业率更新，最高 85%。家庭按当月工资乘以（1−退出倾向），另按滑块动用月初余额（默认 8%），向下取整，最多买 100 瓶。这个行为规则刻画防御性储蓄与模仿退出，无法识别真实心理。</p>
+<p>政府先用库存现金，缺口由储户认购新债，资金不足就减少岗位。每月收取奶场销售额的 2% 作为税收，债息按月初本金的 0.3% 支付，未付利息计入债务，工程期后用余款还本。每月核验五方现金总额、债权债务及牛奶去向。没有货币创造、价格调整、银行和军事部门。</p></details></article>
+<article><h2>把寓言放回历史</h2><p>擦鞋童荐股是流传的市场轶事。讨论股票的人多，不能单独确定泡沫何时破裂。追涨怕踏空、下跌抢退出、失业后争抢工作，也有不同动机。真实的倒奶还可能涉及价格抗议、罢运和运输条件。</p>
+<p>美国 1929 年股灾后又经历银行恐慌。1933 年经济触底，1937 年再度衰退。1935 年成立的 WPA 提供公共工程就业。全面动员时期美国恢复充分就业，但早期复苏已经开始。</p>
+<p>美国曾向日本供应石油和钢铁，后来加强限制，同时扩大对华信贷与援助。贸易、援助与国内动员有不同的财政影响。关闭本镇外单只能检验模型内部的依赖性，无法证明没有日本侵华战争，美国就无法消化债务。</p>
+<a href="https://www.federalreservehistory.org/essays/great-depression">美联储史料</a> <a href="https://www.archives.gov/research/guide-fed-records/groups/069.html">WPA 档案</a> <a href="https://history.state.gov/milestones/1937-1945/pearl-harbor">美国国务院史料</a></article>
+<script>
+const $=id=>document.getElementById(id),v=id=>+$(id).value,F=x=>x.toFixed(1)
+function run(jobs,orders,fear=v('fear')/100,fund=v('fund')){
+ let h=15,d=180,s=fund,g=0,x=350,b=0,asset=0,netInterest=0,n=100,sold=100,p=0,idle=0,waste=0,gap=0,rows=[]
+ for(let t=1;t<=24;t++){
+  let on=t>=6&&t<=15
+  p=t===1?0:t===2?.55:Math.min(.85,.5*p+fear*idle/100)
+  n=Math.min(100,Math.floor(d),Math.round(.65*sold+.35*n)+3)
+  d-=n;h+=n
+  let work=on?Math.min(100-n,jobs,Math.floor(g+s)):0,issue=Math.max(0,work-g),due=.003*b
+  s-=issue;g+=issue-work;h+=work;b+=issue
+  let milk=Math.min(n,Math.floor((n+work)*(1-p)+v("draw")/100*(h-n-work))),exp=on?Math.min(n-milk,orders,x):0
+  sold=milk+exp;h-=milk;x-=exp;d+=sold
+  let tax=.02*sold;d-=tax;g+=tax
+  let interest=Math.min(g,due);g-=interest;s+=interest;b+=due-interest;netInterest+=due
+  let repay=t>15?Math.min(g,b):0;g-=repay;s+=repay;b-=repay;asset=fund+netInterest-s
+  let dump=n-sold;idle=100-n-work;waste+=dump;gap+=100-milk
+  let error=Math.abs(h+d+s+g+x-545-fund)+Math.abs(asset-b)+Math.abs(n-milk-exp-dump)
+  if(error>1e-7||Math.min(h,d,s,g,x,b)<-1e-7)throw Error('账目不平')
+  rows.push({t,n,work,idle,p,milk,exp,dump,waste,gap,h,d,s,g,x,issue,interest,repay,b,error})
+ }
+ return rows
+}
+let sets,timer
+const names=['无干预','只做工程','只有外单','工程与外单']
+function render(){
+ for(let k of ['month','jobs','orders','fear','fund','draw'])$(k+'V').value=v(k)
+ let t=v('month'),j=v('jobs'),o=v('orders')
+ sets=[run(0,0),run(j,0),run(0,o),run(j,o)]
+ let data=sets[3],r=data[t-1]
+ $('date').textContent='小镇账簿　/　第 '+t+' 月'
+ $('title').textContent=t===1?'柜台前还有长队':t<=5?'钱留在口袋里':t<=15?'镇上发工资的日子':'路修完了'
+ $('scene').textContent='奶场生产 '+r.n+' 瓶，家庭买走 '+r.milk+' 瓶，外地买家买走 '+r.exp+' 瓶。'+(r.dump?'还剩 '+r.dump+' 瓶，当晚全部倒掉。':'当晚没有余奶。')+'全镇有 '+r.idle+' 人没有工作。'
+ $('stats').innerHTML=['奶场岗位','工程岗位','退出倾向'].map((s,i)=>'<small>'+s+'<b>'+[r.n,r.work,F(r.p*100)+'%'][i]+'</b></small>').join('')
+ $('plot').innerHTML='<svg viewBox="0 0 460 160"><g fill="#ddd" font-size="12"><text y="14">100</text><text y="116">0</text><text x="30" y="140">1 月</text><text x="120" y="140">6 月</text><text x="284" y="140">16 月</text><text x="398" y="140">24 月</text></g><rect x="110" y="12" width="170" height="100" fill="#ffffff12"/><path d="M30 12H421M30 112H421M'+(30+17*(t-1))+' 12v100" stroke="#669182"/>'+['dump','milk','n'].map((key,i)=>'<polyline fill="none" stroke="'+['#ffcd86','#99edc8','white'][i]+'" stroke-width="2.6" stroke-dasharray="'+(i===2?'5 4':'none')+'" points="'+data.slice(0,t).map(d=>[30+17*(d.t-1),112-d[key]]).join(' ')+'"/>').join('')+'</svg>'
+ $('detail').textContent='现金余额　家庭 '+F(r.h)+' · 奶场 '+F(r.d)+' · 储户 '+F(r.s)+' · 政府 '+F(r.g)+' · 海外 '+F(r.x)
+ $('debt').textContent='本月发债 '+F(r.issue)+'，还本 '+F(r.repay)+'，付息 '+F(r.interest)+'。未偿 '+F(r.b)+'。'
+ $('compare').innerHTML=sets.map((a,i)=>{let z=a[23];return '<tr><td>'+names[i]+'</td><td>'+z.waste+'</td><td>'+z.gap+'</td><td>'+z.n+'</td><td>'+F(z.b)+'</td></tr>'}).join('')
+ const delta=sets[3][23].n-sets[1][23].n
+ $('effect').textContent='在工程规模相同的条件下，增加海外订单后，末月奶场岗位变化 '+(delta>0?'+':'')+delta+' 个。关闭跟随退出、保留初始冲击时，组合情景末月有 '+run(j,o,0)[23].n+' 个岗位。'
+ if(t===24)pause()
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent=v('month')===24?'重新播放':'逐月播放'}
+$('play').onclick=()=>{if(timer)return pause();if(v('month')===24)$('month').value=1;render();$('play').textContent='暂停';timer=setInterval(()=>{$('month').stepUp();render()},750)}
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(a=>a.value=a.defaultValue);pause();render()}
+$('end').onclick=()=>{$('month').value=24;render()}
+document.oninput=()=>{pause();render()}
+$('save').onclick=()=>{
+ let a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF情景,工程设置,外单设置,跟随强度,储蓄,余额动用百分比,月,奶场岗位,工程岗位,失业,退出倾向,购奶,出口,倒奶,累计倒奶,累计缺奶,家庭,奶场,储户,政府,海外,发行,付息,还本,未偿债务,核验残差\n'+sets.flatMap((s,i)=>s.map(r=>[names[i],i%2?v('jobs'):0,i>=2?v('orders'):0,v('fear'),v('fund'),v("draw"),...Object.values(r)].join(','))).join('\n')],{type:'text/csv'}))
+ a.download='小镇五方账本.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script></html>
