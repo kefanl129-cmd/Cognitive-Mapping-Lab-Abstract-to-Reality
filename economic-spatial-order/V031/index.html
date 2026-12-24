@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>排队的人，下周还来吗？ · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1080px;background:#f7f4e9;color:#173e35;font:17px/1.75 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #acc2ac;padding-bottom:14px;letter-spacing:2px}h1,h2{font-family:serif;line-height:1.3;margin:.55em 0}h1{font-size:clamp(36px,6vw,62px)}button,a,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #a0b3a5;border-radius:8px;padding:7px 12px;background:transparent;text-decoration:none}nav button{flex:1;text-align:left;min-width:180px}button:hover,a:hover{border-color:#ce6633}button.active,#advance{background:#194d40;color:#fff}main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}article,section,details{padding:24px;background:#fffdf6;border:1px solid #d7dacb;border-radius:14px}article{background:#163f36;color:#f6f4df}article small,article output{color:#f4c17d}small,summary{font-weight:600}summary{cursor:pointer}p{margin:10px 0}input{width:100%;accent-color:#bb582d}output{float:right}#result{border-left:3px solid #c36034;padding-left:14px}details{margin:16px 0}#trace{font:15px/1.8 monospace;white-space:pre-wrap}#bars div{height:8px;background:#e4e9d9;margin:3px 0 9px}i{display:block;height:100%;background:#428863}button:disabled{opacity:.55}textarea{width:100%;font:inherit;background:#fffdf6;border:1px solid #afbdab;padding:8px;border-radius:6px} @media(max-width:700px){main{grid-template-columns:1fr}article,section,details{padding:16px}nav button{min-width:100%}}
+</style>
+<style>article,section{margin:16px 0}h1{font-size:clamp(30px,5vw,52px)}label{display:block;margin:12px 0}input[type=checkbox]{width:auto}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px 0;border-bottom:1px solid #82968a66}td:first-child,th:first-child{text-align:left}#bar{display:flex;height:18px;border-radius:9px;overflow:hidden;margin:12px 0}#bar i{height:100%}#delta{color:#ffd89e;font-size:20px}#matrix button{padding:6px;width:100%;font-variant-numeric:tabular-nums}#matrix td{padding:3px}summary{cursor:pointer}select{max-width:100%}@media(max-width:600px){table{font-size:13px}section,article{padding:14px}}</style>
+<header><b>抹茶 AI Ⅱ　/　031</b><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V019/">双尺度模型 ↗</a></header>
+<h1>排队的人，下周还来吗？</h1>
+<p>周六，小夏在群里看到悦达 889 的活动照片。朋友说“大家都去了”，她点开了导航。到门口一看，队伍绕了两个弯。她给朋友发去一条消息。</p>
+<article>“你们先玩。我去宝龙看看。下周再约的话，找个不用排队的地方吧。”</article>
+<section><small>01　经营决策 · 两场各有 10 点资源</small>
+<p>同样的预算，投给活动曝光，还是留给现场接待？只改变本轮，下一轮两家都恢复各半。</p>
+<label>起点 · 高德到达设备记录 <select id="date"></select></label><p id="base"></p>
+<label>悦达 889 <output id="av"></output><input id="a" type="range" min="0" max="10" value="9"></label>
+<label>宝龙广场 <output id="bv"></output><input id="b" type="range" min="0" max="10" value="5"></label>
+<div class="row"><label><input type="checkbox" id="social" checked> 从众反馈</label><label><input type="checkbox" id="memory" checked> 记住拥挤体验</label><button id="even">双方各半</button></div></section>
+<article aria-live="polite"><small>02　模拟结果 · 每轮 10,000 次虚拟选择</small>
+<h2 id="delta"></h2><div id="bar"></div><div id="legend"></div>
+<table><thead><tr><th>悦达 889</th><th>首选</th><th>到访</th><th>转往宝龙</th><th>放弃</th></tr></thead><tbody id="flow"></tbody></table>
+<p id="compare"></p><small>增量均与悦达各半、宝龙保持当前策略的情景比较。首选代表模拟注意力。到访含另一场转入。两轮累计按次计。</small></article>
+<section><small>03　对方改变策略后，你的选择还合适吗？</small>
+<p>格内为悦达两轮累计到访。行是悦达曝光点，列是宝龙曝光点。点击任意格查看上方明细。</p>
+<table id="matrix"></table><p id="best"></p><button id="save">下载两场明细</button></section>
+<details><summary>哪些来自观察，哪些来自假设？</summary>
+<p>沿用 V019 五个同日配对样本。两场各自按日去重，跨场可能重叠。A/(A+B) 只作初始权重，不能识别真实偏好、转场、独立人数或利润。故事、控制参数与结果均为模拟，未用五天数据拟合消费者心理。</p>
+<p>初始权重 s 为悦达占比。第一轮首选对数赔率为 ln(s/(1−s)) + 0.12 × 两场曝光点之差。每场接待上限等于自身初始分配量乘以 (0.75 + 0.07 × 接待点)，四舍五入。超额者中至多一半转向对方，受对方余量限制，其余放弃。</p>
+<p>下一轮恢复均分。对数赔率在初始值上，加 1.5 ×（上轮悦达首选占比 − s）表示从众，减 1.3 × 两场上轮未被原场接待的首选比例之差表示负面记忆。两项可单独关闭。每轮两场到访与放弃之和为 10,000。下一轮衡量群体选择变化，没有跟踪个人复访。</p></details>
+<script>
+const $=id=>document.getElementById(id),v=id=>+$(id).value
+const samples=[[7,10185,15879],[9,10788,17085],[11,13795,20159],[12,19035,26239],[13,16486,21212]]
+samples.forEach(([d],i)=>$('date').add(new Option('2026 年 12 月 '+d+' 日',i)))
+$('date').value=4
+const N=10000,points=[0,5,10],signed=x=>x>0?'+'+x:x
+function simulate(a,b,s,social,memory){
+ const base=Math.log(s/(1-s))
+ function round(x,y,z){
+ const A=Math.round(N/(1+Math.exp(-z))),B=N-A
+ const ca=Math.round(N*s*(.75+.07*(10-x))),cb=Math.round(N*(1-s)*(.75+.07*(10-y)))
+ const u=Math.max(0,A-ca),w=Math.max(0,B-cb)
+ const ab=Math.min(Math.floor(u/2),Math.max(0,cb-B)),ba=Math.min(Math.floor(w/2),Math.max(0,ca-A))
+ return {A,B,ca,cb,ab,ba,dropA:u-ab,dropB:w-ba,visitA:A-u+ba,visitB:B-w+ab}
+ }
+ const r=round(a,b,base+.12*(a-b))
+ const next=base+(social?1.5*(r.A/N-s):0)-(memory?1.3*((r.ab+r.dropA)/r.A-(r.ba+r.dropB)/r.B):0)
+ return [r,round(5,5,next)]
+}
+const total=rs=>rs[0].visitA+rs[1].visitA
+let csv
+function render(){
+ const [day,A,B]=samples[v('date')],s=A/(A+B),a=v('a'),b=v('b'),social=$('social').checked,memory=$('memory').checked
+ const play=(i,j)=>simulate(i,j,s,social,memory),rows=play(a,b),ref=play(5,b),r=rows[0]
+ $('base').textContent='悦达 '+A+' 台 · 宝龙 '+B+' 台 · 悦达占两场计数之和 '+(100*s).toFixed(2)+'%'
+ for(let k of ['a','b'])$(k+'v').value='曝光 '+v(k)+'　接待 '+(10-v(k))
+ $('delta').textContent='本轮悦达首选 '+signed(r.A-ref[0].A)+' 次，到访 '+signed(r.visitA-ref[0].visitA)+' 次'
+ $('bar').innerHTML=[r.visitA,r.visitB,r.dropA+r.dropB].map((n,i)=>'<i style="width:'+n/100+'%;background:'+['#9de3b0','#ffc38a','#93a6ae'][i]+'"></i>').join('')
+ $('legend').textContent='本轮　悦达 '+r.visitA+'　宝龙 '+r.visitB+'　放弃 '+(r.dropA+r.dropB)
+ $('flow').innerHTML=rows.map((x,i)=>'<tr><td>'+['本轮','下轮'][i]+'</td><td>'+x.A+'</td><td>'+x.visitA+'</td><td>'+x.ab+'</td><td>'+x.dropA+'</td></tr>').join('')
+ $('compare').textContent='下轮到访 '+signed(rows[1].visitA-ref[1].visitA)+' 次，两轮合计 '+total(rows)+' 次（'+signed(total(rows)-total(ref))+'）。'
+ $('matrix').innerHTML='<tr><th>悦达＼宝龙</th><th>0</th><th>5</th><th>10</th></tr>'+points.map(i=>'<tr><th>'+i+'</th>'+points.map(j=>'<td><button class="'+(i===a&&j===b?'active':'')+'" onclick="pick('+i+','+j+')">'+total(play(i,j))+'</button></td>').join('')+'</tr>').join('')
+ const scores=Array.from({length:11},(_,i)=>total(play(i,b))),max=Math.max(...scores)
+ $('best').textContent='宝龙曝光固定为 '+b+' 时，遍历悦达 11 种分配，两轮到访最多的是曝光 '+scores.flatMap((n,i)=>n===max?[i]:[]).join(' 或 ')+' 点，共 '+max+' 次。仅对当前假设成立。'
+ csv=['日期,情景,轮次,悦达曝光,宝龙曝光,从众,记忆,悦达首选,宝龙首选,悦达容量,宝龙容量,悦转宝,宝转悦,悦放弃,宝放弃,悦达到访,宝龙到访',...[rows,ref].flatMap((arr,k)=>arr.map((x,i)=>['2026-12-'+String(day).padStart(2,'0'),k?'对照':'当前',i+1,i||k?5:a,i?5:b,+social,+memory,...Object.values(x)].join(',')))].join('\n')
+}
+function pick(a,b){$('a').value=a;$('b').value=b;render();$('delta').scrollIntoView({block:'center'})}
+$('even').onclick=()=>pick(5,5)
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv'}));a.download='两场客流模拟.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+document.oninput=render;render()
+</script></html>
