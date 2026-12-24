@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>抹茶 AI Ⅱ · ESO 17 · 注意力配置</title>
+<style>
+body{background:#0b1722;color:#eef5f7;font:16px/1.7 system-ui;margin:5% auto;padding:0 5%;max-width:960px}section{padding:3%;margin:24px 0;background:#122535;border:1px solid #284452;border-radius:18px}b,small,a{color:#78ead0}h1,h2{line-height:1.3}p,summary{color:#acc1cf}table{width:100%;font-variant-numeric:tabular-nums;text-align:right}td,th{padding:7px 0;border-bottom:1px solid #304554}td:first-child,th:first-child{text-align:left}select,input{accent-color:#78ead0;background:#223d51;color:white;padding:6px;border:none}label{display:inline-block;margin:5px}svg{width:100%} @media(max-width:600px){table{font-size:12px}body{padding:0 3%}}
+</style>
+<small>ESO　/　017　　 盐城　·　2026.12.24</small>
+<h1>今天，怎样分配有限的投放？</h1>
+<p>悦达 889 × 盐城宝龙广场　｜　双场注意力代理 = 悦达单日去重到达设备 ÷ 两场各自计数之和。跨场未去重，份额仅代表这两个场所的相对流量。</p>
+<section style="border-color:#489d8a"><b>抹茶 AI　Ⅱ　 /　统计风控 Agent</b>
+<h2 id="verdict"></h2><p id="reason"></p>
+<label>回放至 12 月 <input type="range" min="7" max="22" id="day" value="22" oninput="report()"><strong id="when"></strong></label>
+<button id="save" style="background:#78ead0;padding:10px;border:0;border-radius:8px">导出审计 JSON</button>
+<table><thead><tr><th>固定规则回放</th><th>上周同日¹</th><th>混动</th></tr></thead><tbody id="risk"></tbody></table>
+<p id="evidence"></p>
+<details><summary>为什么暂不切换？查看假设与公式</summary>
+<p>固定误差限 10%，最近 7 次最多越限 2 次。下方调参只影响沙盘。以实测为分母，比较同日相对误差绝对值，记基准减混动为 d。正数代表混动占优。平局不计入胜负。</p>
+<p>检验一　原假设为给定过去，在非平局日混动胜率不超过 50%。胜乘 1.5，负乘 0.5，平乘 1。检验二　原假设为每日条件越限概率至少 2/7。越限乘 0.5，否则乘 1.2。两项证据值分别从 1 起乘，各达到 40 才通过（总 α 5%，两项均分）。这两个条件假设允许时间依赖，拒绝它们不能保证未来每周达标。</p>
+<p>只有两项通过、混动 WAPE 更低、最近完整 7 次未超预算，才具备复核条件。历史探索始终禁止自动升级。尾部均值取最大 ceil(10% × 样本量) 个绝对相对误差。回放只改变本面板。</p></details></section>
+<section><b>01　悦达 889　/　跨月迁移压力测试</b>
+<h2>10 月给出起点，12 月逐日纠偏</h2>
+<p>10 月围栏总设备与 12 月跨网格去重到达设备口径不同。用普通工作日 10/12、15 和周末 10/17、18 分组均值作弱先验，剔除假期与调休。无 11 月插值。以下为历史模拟，非事前发布记录。</p>
+<label>绝对百分比误差限 <select id="tol"><option>5</option><option selected>10</option><option>15</option></select> %</label>
+<label>每 7 次最多越限 <select id="quota"><option>1</option><option selected>2</option><option>3</option></select> 次</label>
+<h3 id="gate"></h3>
+<table><thead><tr><th>12/7—22</th><th>WAPE</th><th>越限 / 16</th><th>最差 7 次</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>灰虚线为 10 月先验，绿色为混动预测，白线为实测，橙点标出混动越限日。所有日期都计分。</p>
+<div id="history"></div>
+<details><summary>查看逐日预测与当时可见的反馈</summary><table><thead><tr><th>12 月</th><th>已知至</th><th>先验</th><th>混动</th><th>实测</th><th>偏差</th><th>模式</th></tr></thead><tbody id="log"></tbody></table></details>
+<p>提前一天决策，按 T+2 回传。目标日 t 只用 t−3 及以前已回传值。正常时用 1 份先验与每个已知同星期观测各 1 份求均值。最近最多 7 次反馈达到预算时，已有同星期数据则切到最近同星期值。超预算暂停自动投放建议，仍报预测。滚动退出后恢复。阈值等号不算越限。</p>
+<b>12/24 决策　·　固定使用截至 22 日的信息</b><p id="future"></p>
+<p>以上为无新增动作的设备数参考。下方独立检验双场份额，用相对份额变化把经营情景映射到此参考量。未来路径固定当前模式，尚无新增实测。越限预算是监控目标，无法硬性约束未来真实客流。</p></section>
+<section><b>02　历史检验 · 固定参数</b><h2 id="score"></h2>
+<table><thead><tr><th>目标日</th><th>可用至</th><th>沿用上次</th><th>博弈中位</th><th>实测</th><th>偏差 pp</th></tr></thead><tbody id="rows"></tbody></table>
+<p>模拟提前一天决策，数据延迟两天。仅有 12 月 7、9、11、12、13 日双方同日记录。9 日决策时无可用配对，跳过。pp 表示百分点。固定悦达 S、宝龙 C，未加入假想投放。</p></section>
+<section><b>03　当下决策 · 情景实验</b><h2>12 月 25—29 日，哪种节奏更稳？</h2>
+<label>悦达 <select id="left"></select></label><label>宝龙 <select id="right"></select></label>
+<label>对手节奏 <select id="opp"></select></label><br>
+<label>单位作用 <input id="effect" type="range" min="-3" max="8" value="3"><span id="unit"></span></label>
+<label>每日阻尼 <input id="drag" type="range" min="10" max="90" value="42"><span id="dv"></span></label>
+<div id="chart"></div><div id="legend"></div>
+<table><thead><tr><th>方案</th><th>每天投入</th><th>平均增量</th><th>下行 P10</th><th>落后概率</th></tr></thead><tbody id="plans"></tbody></table><h3 id="decision"></h3>
+<p>图为悦达日份额中位数。每条路径先求五天平均份额，再与同随机路径下不追加投入比较，增量单位为百分点。优先选择增量第 10 百分位最高的方案，平局优先不追加。预算最多 5 单位，未计利润。概率仅描述模拟路径。</p>
+<p id="units"></p><details open><summary>机制与边界</summary><p>沿用 V013 的 C 收敛、J 期权、S 复利、H 条件混合。双方依据模拟收益、风险及记忆每日重新配权。以最近配对份额为锚，速度 = (1−阻尼) × 旧速度 − 0.22 × 对数胜算偏移 + 双方策略收益差 + 单位作用 × 双方投入差。偏移累加速度，经 logistic 映射回份额。每条路径的实际单位作用取输入值乘以均值 1、标准差 0.8 的正态随机数，五日固定。以上均为假设，可设为零或负数。</p>
+<p>从 13 日起连续模拟，24 日前无新增配对，25 日开始施加动作。1000 条路径，种子 889，记忆参数 0.56，风险采用稳定阶段。实测截至 22 日，单场记录不能补齐双场份额。模拟收益无法识别真实营销效果。下轮收到双方同日数据后，保留旧预测并记录误差，再更新锚点。</p></details></section>
+<script>
+const $=s=>document.getElementById(s),O={1:19441,2:17316,3:17325,4:17196,5:16983,6:16247,7:15796,10:12372,12:10181,15:10565,17:18047,18:17506},D=[10185,10713,10788,10920,13795,19035,16486,11018,11032,13194,11959,14022,18019,18731,11036,10899],B={7:15879,9:17085,11:20159,12:26239,13:21212}
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,fmt=x=>Math.round(x).toLocaleString('en-US'),pct=x=>(x*100).toFixed(2)+'%',date=t=>new Date(Date.UTC(2026,11,t)).toISOString().slice(5,10),weekend=t=>(t%7+7)%7>=5,share=d=>D[d-7]/(D[d-7]+B[d])
+let mode=0,seed=889,paths=[],timer,anchor,start,finish
+const phases=['稳定','下跌','首次反弹','回测再跌','二次反弹','结果分化']
+function riskAt(k){
+ const fund=.48,liq=.50,lev=.35,reserve=.4,drift=.22,e=(fund+liq)/2,sig=x=>1/(1+Math.exp(-x))
+ let breach=sig(-2.65+2*(1-fund)+1.7*(1-liq)+2.15*lev+1.15*drift+(k===4?2.35*(1-fund)*(1-liq):0))
+ let mis=sig(-2.05+1.65*drift+1.35*.12+1.2*(1-e)+(k===4?2.15:0))
+ let survive=Math.max(0,Math.min(1,.2+.5*reserve+.45*(1-lev)+.3*e-.62*breach))
+ return {k,mis,breach,capital:[1,.78,.89,.70,.84,.62+.34*e][k]*(.72+.28*survive)}
+}
+function brain(){return {W:.82,D:.08,age:0,N:0,perf:[0,0,0,0]}}
+function choose(q,c,p,r,h,day,shock,u,roll,sharedMemory){
+ q.pulse=h>0&&day%Math.round(7-5*h)===0
+ if(q.pulse){q.W=Math.min(1,q.W+.55);q.age=0}
+ q.age++
+ q.R=Math.exp(-q.age/(.65+3.7*h+2.2*q.D))
+ const noise=.30+.2*(sharedMemory?p*p+(1-p)**2:1-p)
+ q.W*=1-.006-.013*noise
+ q.flux=.016*q.W*q.R*.82*.88*(.25+.75*h)
+ q.D+=q.flux*(1-q.D)-.0008*noise*q.D
+ q.N=Math.min(1,.78*q.N+.22*(1-r.capital+Math.max(0,.5-p)))
+ q.guard=q.N>.7||r.mis>.7
+ let profile='CJSH'.indexOf(c)
+ let prior=[.2,.2,.2,.2];prior[profile]+=.2
+ let stress=r.mis+q.N, logits=[stress,-stress,.65*q.D+q.R,.4+q.N]
+ let w=logits.map((v,i)=>prior[i]*Math.exp(v+q.perf[i]))
+ let den=sum(w);q.w=w.map(v=>v/den)
+ let mix=q.guard?[.12,.12,.76]:[1/3,1/3,1/3]
+ q.eng=mix.map((v,i)=>q.w[3]*v+q.w[2]*[.15,.15,.7][i]+(i<2?q.w[i]:0))
+ let reward=[.025*shock*u+.02*q.N,shock*(.06*u+(roll<.08?.24:roll>.92?-.24:0))-.04*r.mis,.008*(1-Math.exp(-day/7))+.045*shock*u+.018*(q.D+q.W*q.R)]
+ let dot=w=>w[0]*reward[0]+w[1]*reward[1]+w[2]*reward[2]
+ let gain=[reward[0],reward[1],dot([.15,.15,.7]),dot(mix)],mu=avg(gain),sd=Math.sqrt(avg(gain.map(v=>(v-mu)**2)))+.001
+ q.perf=gain.map((v,i)=>.8*q.perf[i]+.2*(v-mu)/sd)
+ return dot(q.eng)
+}
+const plans=[[0,0,0,0,0],[1,1,1,1,1],[3,2,0,0,0],[0,0,0,2,3]],names=['不追加','连续','前置','后置'],colors=['#a1b2c3','#78ead0','#ffba79','#bfaaff']
+const quant=(a,i)=>a.slice().sort((x,y)=>x-y)[i],pp=x=>(100*x).toFixed(2)
+function pathsFor(day,end,a='S',b='C',plan=0,rival=0,k=0,d=.42){
+ let x=889,r=()=>((x=(1664525*x+1013904223)>>>0)+.5)/4294967296,z=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r())
+ let p=share(day),base=Math.log(p/(1-p)),risk=riskAt(0)
+ return Array.from({length:1000},()=>{
+ let response=end>=25?k*(1+.8*z()):0,A=brain(),C=brain(),v=0,s=0,f=p,out=[]
+ for(let t=day+1;t<=end;t++){
+ let gain=(q,c,u)=>choose(q,c,u,risk,.56,t-day,1,z(),r(),false)
+ v=(1-d)*v-.22*s+gain(A,a,f)-gain(C,b,1-f)+response*((plans[plan][t-25]||0)-(plans[rival][t-25]||0))
+ s+=v;f=1/(1+Math.exp(-base-s));out.push(f)
+ }
+ return out
+ })
+}
+const row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+let err=[],naive=[]
+for(let t of [11,12,13]){
+ let day=Math.max(...Object.keys(B).filter(n=>+n<=t-3)),pred=quant(pathsFor(day,t).map(a=>a.at(-1)),499),y=share(t)
+ err.push(Math.abs(pred-y));naive.push(Math.abs(share(day)-y))
+ $('rows').innerHTML+=row(['12/'+t,'12/'+(t-3),pct(share(day)),pct(pred),pct(y),pp(pred-y)])
+}
+$('score').textContent='平均绝对误差　博弈 '+pp(avg(err))+' pp　／　基准 '+pp(avg(naive))+' pp'
+for(let id of ['left','right','opp'])$(id).innerHTML=(id==='opp'?names:['S 复利','C 收敛','J 期权','H 条件混合']).map(n=>'<option>'+n+'</option>').join('')
+$('right').selectedIndex=1;$('opp').selectedIndex=1
+const prior=t=>weekend(t)?avg([O[17],O[18]]):avg([O[12],O[15]])
+function control(data,tol,quota){
+ let hist=[]
+ function predict(t,cut){
+  let seen=hist.slice(0,Math.max(0,cut-6)),hits=sum(seen.slice(-7).map(o=>+o.hit))
+  let same=seen.filter(o=>(t-o.t)%7===0).map(o=>o.y),raw=prior(t),last=same.at(-1)??raw
+  let blend=avg([raw,...same]),p=hits>=quota?last:blend
+  return {t,cut,raw,last,blend,p,hits,status:hits>quota?'暂停':hits===quota?'防守':'常规'}
+ }
+ data.forEach((y,i)=>{
+  let o=predict(i+7,i+4),e=(o.p-y)/y
+  hist.push({...o,y,e,hit:Math.abs(e)>tol})
+ })
+ return {hist,next:Array.from({length:5},(_,i)=>predict(25+i,22))}
+}
+function dashboard(){
+ let tol=+$('tol').value/100,q=+$('quota').value,{hist:h,next}=control(D,tol,q)
+ $('metrics').innerHTML=['raw','last','blend','p'].map((k,i)=>{
+ let a=h.map(o=>Math.abs(o[k]-o.y)),flags=a.map((v,j)=>+(v/h[j].y>tol))
+ return row([['10 月固定','上周同日¹','均值纠偏','混动控制'][i],pct(sum(a)/sum(D)),sum(flags),Math.max(...flags.map((_,j)=>sum(flags.slice(j,j+7))))])
+ }).join('')
+ $('gate').textContent='当前'+next[0].status+'　·　最近 7 次越限 '+next[0].hits+' 次　｜　预算 '+q+' 次'
+ $('log').innerHTML=h.map(o=>row([o.t,o.cut<7?'10月':o.cut,fmt(o.raw),fmt(o.p),fmt(o.y),(o.hit?'● ':'')+pct(o.e),o.status])).join('')
+ $('future').textContent=next.map(o=>o.t+'日 '+fmt(o.p)).join('　·　')
+ let x=i=>30+i*46,y=v=>200-(v-9000)*.016
+ $('history').innerHTML='<svg viewBox="0 0 755 235">'+['raw','p','y'].map((k,j)=>'<polyline fill="none" stroke="'+['#8194a2','#78ead0','white'][j]+'" stroke-width="3" stroke-dasharray="'+(j?'none':'6 5')+'" points="'+h.map((o,i)=>x(i)+','+y(o[k])).join(' ')+'"/>').join('')+h.map((o,i)=>'<text fill="#aac1cc" x="'+(x(i)-8)+'" y="224">'+o.t+'</text>'+(o.hit?'<circle fill="orange" r="6" cx="'+x(i)+'" cy="'+y(o.p)+'"/>':'')).join('')+'</svg>¹ 首周无上周值时沿用 10 月先验。WAPE = 绝对误差之和 ÷ 实测之和。默认 10% 限下，上周同日的总误差与越限次数均更低。'
+ return next
+}
+function refresh(){
+ let next=dashboard(),baseLine,units=[]
+ let k=+$('effect').value/100,d=+$('drag').value/100
+ $('unit').textContent=k;$('dv').textContent=d
+ let ref,best=0,top=0,svg='',table='',legend=''
+ let lines=plans.map((plan,i)=>{
+ let paths=pathsFor(13,29,$('left').value[0],$('right').value[0],i,$('opp').selectedIndex,k,d).map(a=>a.slice(-5))
+ if(!i)baseLine=paths
+ units.push(names[i]+' '+fmt(avg(paths.map((l,m)=>avg(l.map((v,j)=>next[j].p*v/baseLine[m][j]))))))
+ let scores=paths.map(avg)
+ if(!i)ref=scores
+ let delta=scores.map((v,j)=>v-ref[j]),lo=quant(delta,99)
+ if(lo>top){top=lo;best=i}
+ legend+='<span style="color:'+colors[i]+'">● '+names[i]+'　</span>'
+ table+=row([names[i],plan.join(' · '),pp(avg(delta)),pp(lo),pct(delta.filter(x=>x<0).length/1000)])
+ return plan.map((_,j)=>quant(paths.map(a=>a[j]),499))
+ })
+ let min=Math.min(...lines.flat())-.01,max=Math.max(...lines.flat())+.01
+ for(let j=0;j<5;j++){
+ let y=20+j*45
+ svg+='<path stroke="#345165" d="M75 '+y+'H755"/><text x="0" y="'+(y+6)+'">'+pct(max-j*(max-min)/4)+'</text><text x="'+(80+155*j)+'" y="230">12/'+(25+j)+'</text>'
+ }
+ lines.forEach((l,i)=>svg+='<polyline stroke="'+colors[i]+'" stroke-width="3" fill="none" points="'+l.map((v,j)=>(100+j*155)+','+(20+180*(max-v)/(max-min))).join(' ')+'"/>')
+ $('chart').innerHTML='<svg viewBox="0 0 770 245" fill="#bad1dd">'+svg+'</svg>'
+ $('legend').innerHTML=legend;$('plans').innerHTML=table
+ $('units').textContent='假设各路径双场总量固定，按当日方案份额 ÷ 不追加份额缩放混动参考量。五天日均设备情景值　'+units.join('　/　'); $('decision').textContent='仅模拟，禁止自动投放　·　'+(next[0].status==='暂停'?'超预算，暂停自动建议，保留情景对比':'当前假设下优先考虑「'+names[best]+'」 · 下行增量 '+pp(top)+' pp')
+}
+function audit17(data){
+ if(!data.length||data.some(v=>!Number.isFinite(v)||v<=0))throw Error('实测须为正数')
+ const h=control(data,.1,2).hist
+ let win=0,loss=0,E=1,R=1
+ const trace=h.map(o=>{
+  const gap=Math.abs(o.last-o.y)-Math.abs(o.p-o.y)
+  if(gap>0){win++;E*=1.5}
+  if(gap<0){loss++;E*=.5}
+  R*=o.hit?.5:1.2
+  return {...o,gap,E,R}
+ })
+ function summary(k){
+  let a=h.map(o=>(o[k]-o.y)/o.y),abs=a.map(Math.abs).sort((x,y)=>y-x)
+  return {wape:sum(h.map(o=>Math.abs(o[k]-o.y)))/sum(data),bias:avg(a),tail:avg(abs.slice(0,Math.ceil(.1*h.length))),hits:abs.filter(v=>v>.1).length}
+ }
+ let base=summary('last'),model=summary('p'),recent=h.slice(-7).filter(o=>o.hit).length
+ let reasons=[]
+ if(h.length<7)reasons.push('未满七次')
+ if(recent>2)reasons.push('滚动越限超预算')
+ if(model.wape>=base.wape)reasons.push('整体误差未改善')
+ if(E<40)reasons.push('胜率证据不足')
+ if(R<40)reasons.push('越限风险证据不足')
+ return {version:'017',exploratory:true,auto:false,reasons,base,model,win,loss,E,R,recent,trace}
+}
+function report(){
+ let n=+$('day').value-6,a=audit17(D.slice(0,n))
+ $('when').textContent=(n+6)+' 日'
+ $('verdict').textContent=a.recent>2?'暂停建议 · 保留基准对照':a.reasons.length?'继续观察 · 暂不切换':'仅供复核 · 等待新样本'
+ $('reason').textContent='最近 '+Math.min(n,7)+' 次越限 '+a.recent+' 次。'+a.reasons.join('、')
+ $('risk').innerHTML=['wape','bias','tail','hits'].map((k,i)=>row([['WAPE','平均有符号偏差','最差 10% 均值','累计越限'][i],...[a.base,a.model].map(v=>i===3?v[k]:pct(v[k]))])).join('')
+ $('evidence').textContent='混动 '+a.win+' 胜 '+a.loss+' 负 '+(n-a.win-a.loss)+' 平。胜率证据 '+a.E.toFixed(3)+' / 40，低越限风险证据 '+a.R.toFixed(3)+' / 40。样本已用于开发，仅作探索。'
+ $('save').onclick=()=>{
+ let link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(a,null,2)],{type:'application/json'}))
+ link.download='matcha-017-'+(n+6)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+ }
+}
+report()
+document.onchange=e=>{if(e.target.id!=="day")refresh()};refresh()
+</script></html>
