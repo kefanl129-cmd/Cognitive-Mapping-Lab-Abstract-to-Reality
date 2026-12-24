@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Lucy 的大衣</title>
+<style>
+body{max-width:660px;margin:auto;padding:5%;background:linear-gradient(135deg,#311d34,#0b1324 60%);color:#fff2dd;min-height:95vh;font:16px/1.7 system-ui}h1,b,output{color:#ffd28b}section{background:#ffffff09;border-left:2px solid #ffc868;padding:14px;margin:18px 0}button,input{width:100%;font:inherit;color:inherit;accent-color:#ffcc87}button{border:1px solid #a88762;border-radius:10px;background:#192137;padding:12px;text-align:left;margin:6px 0}button:hover{background:#553349}small{color:#acd5ed}label{display:block}
+</style><main></main><script>
+const box=document.querySelector('main')
+let first
+function choose(list,fn){list.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{fn(i,x);scrollTo(0,0)};box.append(b)})}
+function start(){
+ box.innerHTML='<small>01　/　周五夜里</small><h1>Lucy 的大衣</h1>Lucy 花了 5,000 元买了一件貂皮大衣。拆箱后发现大面积脱毛，里衬也开了线。没有运费险，退货要先垫 50 元。<section>商家又回了一句「再等等」。两小时过去，明天要交的方案还没写。你会怎么做？</section>'
+ choose(['继续交涉，必要时申请平台介入','先向闺蜜或父母倾诉，今晚不再回复','最后沟通一次，没结果就放下，回去工作'],(i,x)=>{
+ first=x
+ box.innerHTML='<small>02　/　重新算账</small><h1>再花半小时，值吗？</h1>'+['正式申诉有机会追回钱。继续争论本身未必能增加证据。','找人支持能缓解情绪。休息前先确认退货和申诉期限。','给沟通设限能保护工作时间。停止争吵后仍可走平台流程。'][i]+'<section>已经花掉的两小时无法追回。仍可能退回的 5,000 元要算进未来选择。先保存订单、瑕疵照片与聊天记录。质量问题可能由商家承担必要运费，无运费险也可以申请。 </section><label>假设退款成功率 <b></b><input type=range min=0 max=100 value=20></label><label>新增时间成本 <b></b><input type=range min=0 max=500 step=10 value=100></label><output></output><p><small>假设全额退款，运费始终自付，衣服残值为零。期望净额 = 成功率 × 5,000 − 50 − 新增时间成本。滑块为假设，未估计实际成功率。</small></p>'
+ const [p,t]=box.querySelectorAll('input'),[a,b]=box.querySelectorAll('b'),o=box.querySelector('output')
+ function calc(){a.textContent=p.value+'%';b.textContent=t.value+' 元';o.textContent='相对放弃，期望净额 '+(50*p.value-50-t.value)+' 元'}
+ p.oninput=t.oninput=calc;calc()
+ choose(['提交证据，设定跟进期限','暂不追加投入，保留材料'],(_,action)=>market(action+' · '+a.textContent+' · '+b.textContent+' · '+o.textContent))
+ })
+}
+function market(plan){
+ box.innerHTML='<small>03　/　迁移到市场</small><h1>连续亏了三轮</h1>假设各轮独立，胜率固定。现在没有新信息。有人说，已经跌了三次，下一次总该赢了。'
+ choose(['已经投了这么多，必须继续','加倍投入，下一轮一定能翻本','按剩余预算和新证据重新评估'],(i,x)=>{
+ const note=['沉没成本效应。过去不可收回的投入无法提升未来收益。','赌徒谬误与追损。独立试验中连败不会提高下一次胜率。','把过去的结果作为记录，按当前风险与机会做决定。'][i]
+ box.innerHTML='<h1>你愿意放下什么？</h1>'+note+'<section>'+first+'<br>'+plan+'</section>棋盘里，领先时可以练习放弃成绩。下行时不能抹掉战绩，仍可降风险。真实决策中，随时都应允许止损。'
+ parent.saveLucy([first,plan,x,note].join('\n'))
+ choose(['带着原则进入棋盘','重做故事'],j=>j?start():parent.go(38))
+ })
+}
+start()
+</script></html>
