@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>注意力棋盘</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;font:15px/1.55 system-ui}main{max-width:750px;margin:auto}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #adcbba;padding:10px;min-width:0}button:disabled{opacity:.4}button[aria-pressed=true]{background:#d5edbb;box-shadow:inset 0 0 0 2px #226042}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.grid button{padding:9px 2px;background-color:#eff4ea}.grid button[aria-pressed=true]{background:#cdeca8}article{padding:14px;background:#123e34;color:#f6f6dc;margin:12px 0}small{display:block;font-size:12px}b{font-size:18px}.primary{width:100%;background:#176349;color:white;margin:14px 0}label{display:flex;justify-content:space-between;align-items:center;margin:10px 0}.bar{display:flex;height:10px;overflow:hidden;border-radius:5px;margin:10px 0}.row{padding:8px 0;border-bottom:1px solid #dfe6da}.row span{float:right;font-weight:700}summary{cursor:pointer}h2{margin:8px 0}
+body{background:radial-gradient(ellipse at top right,#34214a,transparent 50%),#090f1d;color:#f9e9d4;padding:20px 4%;min-height:100vh}h1,h2,b,.row span{color:#ffda94;font-family:Georgia,serif}h1{letter-spacing:.18em;font-size:36px;margin:10px 0}button,select,.grid button{background:linear-gradient(145deg,#202d46,#121726);color:#fff1db;border:1px solid #af8a5659;border-radius:9px}option{background:#101727}button:hover,button[aria-pressed=true],.grid button[aria-pressed=true]{background:#593b38;box-shadow:inset 0 0 0 1px #ffc879}.primary{background:linear-gradient(115deg,#bf8845,#ffe7ae,#d69b54);color:#251524;font-weight:bold}.primary:hover{color:white}article{background:linear-gradient(100deg,#472539,#183348);border-left:3px solid #ffc377}small,summary{color:#b1c6df}label,.row{border-bottom:1px solid #ffffff20;padding-bottom:8px}.duo{display:flex;gap:10px}.duo section{flex:1;padding:10px;background:#ffc66f12;color:#ffc66f}.duo section+section{background:#65e7ee12;color:#65e7ee}.duo b{font-size:25px;color:inherit}select{max-width:68%}</style><main></main><script>
+const colors=['#52e0d3','#ff9d57','#a78bfa','#fb7185'],names=['老大 · 内向收敛者','老三 · 外向攻击者','老二 · 外冷内热策略家','外热内冷笑面虎'],eng=['C 保守 / 最小方差','J 爆发 / 期权凸性','S 复利 / 长期曲线'];
+const OMEGA = 1
+let reserve = OMEGA
+function settle(players) {
+  const live = players.filter(q => q.alive)
+  for (const q of players) if (!q.alive) q.share = 0
+  if (!live.length) return OMEGA
+  const peak = Math.max(...live.map(q => q.logWeight))
+  let total = 0
+  for (const q of live) {
+    q.logWeight -= peak
+    total += Math.exp(q.logWeight)
+  }
+  let allocated = 0
+  for (const q of live) {
+    q.share = OMEGA * Math.exp(q.logWeight) / total
+    allocated += q.share
+  }
+  live.find(q => q.logWeight === 0).share += OMEGA - allocated
+  return 0
+}
+const root=document.querySelector('main'),$=id=>document.getElementById(id)
+const roles=['守住低风险点位','抢夺短期热度','积累长期口碑','均衡布局，高压转复利']
+const sites=['街角书店','短视频','会员社群','社区市集','直播间','品牌展厅','便利店','快闪店','体验工坊']
+const groups=['睿熙商业集群','泊御商业集群']
+const seat=i=>['睿熙 · 鎏金','泊御 · 星河','睿熙 · 云庭','泊御 · 月港'][i]
+let malls
+function skyline(){
+ return '<div class="duo">'+malls.map((m,i)=>'<section>'+groups[i]+'<br><b>'+pct(m.share)+'</b><small>累计 '+pct(m.total)+'</small></section>').join('')+'</div><div class="bar"><div style="background:#ffc66f;width:'+pct(malls[0].share)+'"></div><div style="background:#65e7ee;flex:1"></div></div>'
+}
+const rules='<details><summary>棋盘规则 · 怎样赢？</summary>每轮先切换人格，再选一格。换人格保留压力、口碑和成绩。两店一组，平均得分决定集群吸引力，两店选择不同策略列额外加 1。集群争夺全城客流，店铺瓜分本集群客流。全城份额 = 集群份额 × 场内份额。四席每轮各选一格，全部锁定后同时揭晓。每列依次为保守、爆发、复利。格内数字是基础吸引力。人格偏好最多加 4，全城同格每多一席减 3。爆发有 −4 至 +4 波动，每轮有 12% 概率所有爆发格再减 7。复利每次积累 2 点口碑，跨轮保留 80%，只在复利格兑现。爆发增加压力，保守减压，压力达到 4 时禁用爆发。压力每点扣 1。上轮优势衰减后与本轮得分共同决定份额，四席共享 100%。六轮累计份额最高者胜，精确同分并列。机器只看公开状态。</details>'
+let players,round,board,turn,pick,log,humans
+function setup(){
+ root.innerHTML='<small>抹茶竞技场　/　四席 · 六轮</small><h1>双城夜宴</h1><article>睿熙商业集群　×　泊御商业集群<br>两家店合力争客，又要分同一份客流。你会和同伴错开打法，还是抢走他的顾客？</article>'+rules+'<p>选择店铺，每轮可换人格。多人共用一台设备，按席号传递，其他席位由机器操作。</p>'+names.map((x,i)=>'<label><div>'+seat(i)+'<small>'+x+'</small></div><select aria-label="'+x+'"><option>机器</option><option '+(!i?'selected':'')+'>玩家</option></select></label>').join('')+'<button class="primary" id="play"></button>'
+ function mode(){humans=Array.from(document.querySelectorAll('select'),s=>!!s.selectedIndex);let n=humans.filter(Boolean).length;$('play').disabled=!n;$('play').textContent=!n?'至少选择一名玩家':n===1?'单人挑战三台机器 →':n+' 人同屏开局 →'}
+ root.onchange=mode;mode()
+ $('play').onclick=()=>{root.onchange=null;malls=groups.map(name=>({name,alive:true,logWeight:0,total:0,share:.5}));players=names.map((name,i)=>({name:seat(i),role:i,inside:.5,alive:true,share:.25,logWeight:0,total:0,stress:0,rep:0,human:humans[i],id:i}));round=0;log=[];begin()}
+}
+const rand=n=>Math.floor(Math.random()*n)
+function weights(p){return [[1,0,0],[0,1,0],[.15,.15,.7],p.stress>=3?[.12,.12,.76]:[1/3,1/3,1/3]][p.role]}
+function base(p,k){return board[k]+4*weights(p)[k%3]+(k%3===2?p.rep:0)-p.stress}
+function allowed(p,k){return k%3!==1||p.stress<4}
+function begin(){
+ round++;board=sites.map((_,k)=>3+rand(6)+(k%3===1?2:0));turn=-1
+ players.forEach(p=>{
+ p.move=-1
+ if(!p.human){
+ let best=-Infinity
+ board.forEach((v,k)=>{if(!allowed(p,k))return
+ const score=base(p,k)+Math.random()*3-(k%3===1?p.stress:0)+(k%3===2&&round<5?1:0)
+ if(score>best){best=score;p.move=k}})
+ }
+ })
+ advance()
+}
+function advance(){
+ turn++;while(turn<4&&!players[turn].human)turn++
+ if(turn===4)return resolveRound()
+ pick=-1;scrollTo(0,0)
+ if(humans.filter(Boolean).length===1)return draw()
+ root.innerHTML='<article>第 '+round+' 轮 · 请传给 '+(turn+1)+' 号席<h2>'+seat(turn)+'</h2>请其他玩家暂时移开视线。</article><button class="primary" id="take">我已接手 →</button>'
+ $('take').onclick=draw
+}
+function draw(){
+ const p=players[turn]
+ root.innerHTML='<small>第 '+round+' / 6 轮　·　'+(turn+1)+' 号席</small><h2>'+p.name+'</h2>'+skyline()+rules+'<label>本轮人格<select id="persona">'+names.map((x,i)=>'<option '+(p.role===i?'selected':'')+'>'+x+'</option>').join('')+'</select></label><article>'+roles[p.role]+'　·　压力 '+p.stress+'　口碑 '+p.rep.toFixed(1)+(p.stress>=4?'　爆发已熔断':'')+'<small>人格加成　'+weights(p).map((w,i)=>'CJS'[i]+' +'+(4*w).toFixed(1)).join('　')+'</small></article><div class="grid"><center>保守 C</center><center>爆发 J</center><center>复利 S</center>'+sites.map((s,k)=>'<button class="tile" aria-pressed="false" '+(allowed(p,k)?'':'disabled')+'>'+s+'<small>吸引力</small><b>'+board[k]+'</b></button>').join('')+'</div><button id="lock" class="primary" disabled>选择一格，秘密落子</button>'+ranking(false)
+ $('persona').onchange=e=>{p.role=e.target.selectedIndex;pick=-1;draw()}
+ document.querySelectorAll('.tile').forEach((b,k)=>b.onclick=()=>{pick=k;document.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed',x===b));$('lock').disabled=false;$('lock').textContent='锁定 '+sites[k]+' · 冲击前 '+base(p,k).toFixed(1)+' 分'})
+ $('lock').onclick=()=>{if(pick<0||!allowed(p,pick))return;p.move=pick;advance()}
+}
+const pct=x=>(100*x).toFixed(1)+'%'
+function ranking(show){
+ return '<div class="bar">'+players.map(p=>'<div style="background:'+colors[p.id]+';width:'+pct(p.share)+'"></div>').join('')+'</div>'+players.map(p=>'<div class="row"><span>'+pct(p.share)+'</span><i style="color:'+colors[p.id]+'">●</i> '+p.name+'<small>'+(p.human?'玩家':'机器')+' '+(p.id+1)+' · 场内 '+pct(p.inside)+(show?' · '+names[p.role]+' · '+sites[p.move]+' · '+p.score.toFixed(1)+' 分':'')+' · 累计 '+pct(p.total)+'</small></div>').join('')
+}
+function resolveRound(){
+ const shock=Math.random()<.12
+ let clashes=0
+ for(const p of players){
+ const k=p.move,c=k%3,others=players.filter(q=>q.move===k).length-1
+ if(others)clashes++
+ p.score=base(p,k)-3*others+(c===1?rand(9)-4-(shock?7:0):0)
+ p.logWeight=.6*p.logWeight+p.score/5
+ p.rep=.8*p.rep+(c===2?2:0)
+ p.stress=Math.max(0,p.stress+[ -2,2,-1 ][c])
+ }
+ const pairs=malls.map((m,i)=>players.filter(p=>p.id%2===i))
+ pairs.forEach(([a,b],i)=>{
+ const m=malls[i]
+ m.logWeight=.6*m.logWeight+((a.score+b.score)/2+Number(a.move%3!==b.move%3))/5
+ })
+ settle(malls)
+ pairs.forEach((pair,i)=>{
+ const m=malls[i];m.total+=m.share;settle(pair)
+ pair.forEach(p=>{p.inside=p.share;p.share=m.share*p.inside;p.total+=p.share})
+ })
+ const lead=malls[0].total===malls[1].total?'并列':malls[Number(malls[1].total>malls[0].total)].name
+ const best=Math.max(...players.map(p=>p.total)),winner=players.filter(p=>p.total===best).map(p=>p.name).join('、')
+ const title='第 '+round+' 轮 · '+(shock?'突发冲击，爆发格额外 −7':'常规波动')+' · '+clashes+' 席拥挤'
+ log.push(title+' · '+malls.map(m=>m.name+pct(m.share)).join(' / ')+' · 集群累计领先 '+lead+'\n'+players.map(p=>(p.human?'玩家 ':'机器 ')+p.name+' '+names[p.role]+' 场内 '+pct(p.inside)+' '+sites[p.move]+' '+pct(p.share)).join('\n'))
+ if(round===6)parent.saveBoard(log.join('\n')+'\n胜出 '+winner+' '+pct(best))
+ root.innerHTML='<small>'+title+'</small>'+skyline()+'<article>集群'+(round===6?'胜出':'领先')+' · '+lead+'<br>店铺'+(round===6?'最终胜出':'累计领先')+'<h2>'+winner+'</h2>累计 '+pct(best)+' · 每轮平均 '+pct(best/round)+'</article>'+ranking(true)+'<p>'+(clashes?'同格竞争稀释了注意力。下轮还值得追逐最热的位置吗？':'这轮没有撞格。你依靠的是人格优势，还是一次有利波动？')+'</p><button id="next" class="primary">'+(round===6?'已存入复盘簿 · 重新选席':'下一轮 →')+'</button>'
+ $('next').onclick=round===6?setup:begin;scrollTo(0,0)
+}
+setup()
+</script></html>
