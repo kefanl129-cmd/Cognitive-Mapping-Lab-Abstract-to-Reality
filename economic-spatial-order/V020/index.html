@@ -1,0 +1,190 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>抹茶 AI · 决策对话室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f6ef;color:#153d32;font:16px/1.7 system-ui;max-width:1160px;padding:0 3%;height:100dvh;display:flex;flex-direction:column}header,nav,form{display:flex;align-items:center;gap:10px}header{padding:18px 0;border-bottom:1px solid #d5dfd6}strong{margin-right:auto;font-size:20px}button,a{font:inherit;font-size:14px;color:inherit;cursor:pointer;text-decoration:none;border:1px solid #cbd9cd;background:transparent;border-radius:22px;padding:7px 13px;white-space:nowrap}button:hover,a:hover{background:#e0edd8}main{display:grid;grid-template-columns:265px 1fr;min-height:0;flex:1;gap:4%;padding:24px 0}aside{background:#103d34;color:#fff;padding:22px;border-radius:22px;overflow:auto}aside small{color:#bae092;letter-spacing:2px}h2{margin:6px 0}aside p{font-size:14px;color:#d5e6de}article{display:flex;flex-direction:column;min-width:0;min-height:0}#chat{flex:1;overflow:auto;padding:6px 8px}section{margin-bottom:16px;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 20px;background:white;border-radius:4px 20px 20px;width:fit-content;max-width:95%}section:before{content:"抹茶  /  MATCHA";display:block;font-size:11px;font-weight:bold;letter-spacing:2px;color:#408265;margin-bottom:6px}.me{background:#dceecb;margin-left:auto;border-radius:20px 4px 20px 20px}.me:before{display:none}nav{overflow:auto;padding:10px 0}form{background:white;padding:10px;border:1px solid #b8cdbc;border-radius:28px}input{flex:1;min-width:0;font:inherit;border:none;padding-left:10px}form button{background:#145343;color:white}form button:hover{background:#27765e}#state{white-space:pre-line}svg{width:100%}footer{font-size:12px;text-align:center;color:#57736a;padding-top:6px}
+@media(max-width:740px){main{display:flex;flex-direction:column;gap:8px;padding:10px 0}article{flex:1}aside{padding:10px 14px;border-radius:14px}aside>*:not(#state){display:none}#state{white-space:normal;font-size:13px}header{gap:4px;padding:10px 0}strong{font-size:16px}button,a{padding:6px 9px;font-size:13px}section{font-size:15px;padding:12px}}
+</style>
+<header><strong>◒ 抹茶 AI Ⅱ</strong><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V019/" target="_blank">模型详情 ↗</a><button id="download">导出</button><button id="reset">＋ 新对话</button></header>
+<main><aside><small>ESO　/　020</small><h2>决策对话室</h2><p>盐城 · 2026 年 12 月 24 日<br>实测截至 12 月 22 日</p><svg viewBox="0 0 220 95"><path d="M0 80H220M0 45H220M0 10H220" stroke="#396055"/><polyline id="spark" fill="none" stroke="#c7ef98" stroke-width="3"/></svg><p>悦达 889 · 12/07 — 12/22<br>单日去重到达设备</p><hr><small>会话状态</small><div id="state"></div><p>模拟主体与真实商场分离。退出仅作用于本局，历史实测保留。</p></aside>
+<article><div id="chat" role="log" aria-live="polite"></div><nav id="chips"></nav><form><input id="query" maxlength="250" aria-label="输入问题" autocomplete="off" placeholder="问我回测、风险或投放节奏…"><button>发送 ↑</button></form><footer>本地规则对话 · 无大模型调用 · 仅模拟，不能执行投放</footer></article></main>
+<script>
+const $=s=>document.getElementById(s),O={1:19441,2:17316,3:17325,4:17196,5:16983,6:16247,7:15796,10:12372,12:10181,15:10565,17:18047,18:17506},D=[10185,10713,10788,10920,13795,19035,16486,11018,11032,13194,11959,14022,18019,18731,11036,10899],B={7:15879,9:17085,11:20159,12:26239,13:21212}
+const sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,fmt=x=>Math.round(x).toLocaleString('en-US'),pct=x=>(x*100).toFixed(2)+'%',date=t=>new Date(Date.UTC(2026,11,t)).toISOString().slice(5,10),weekend=t=>(t%7+7)%7>=5,share=d=>D[d-7]/(D[d-7]+B[d])
+let mode=0,seed=889,paths=[],timer,anchor,start,finish
+const phases=['稳定','下跌','首次反弹','回测再跌','二次反弹','结果分化']
+function riskAt(k){
+ const fund=.48,liq=.50,lev=.35,reserve=.4,drift=.22,e=(fund+liq)/2,sig=x=>1/(1+Math.exp(-x))
+ let breach=sig(-2.65+2*(1-fund)+1.7*(1-liq)+2.15*lev+1.15*drift+(k===4?2.35*(1-fund)*(1-liq):0))
+ let mis=sig(-2.05+1.65*drift+1.35*.12+1.2*(1-e)+(k===4?2.15:0))
+ let survive=Math.max(0,Math.min(1,.2+.5*reserve+.45*(1-lev)+.3*e-.62*breach))
+ return {k,mis,breach,capital:[1,.78,.89,.70,.84,.62+.34*e][k]*(.72+.28*survive)}
+}
+function brain(){return {W:.82,D:.08,age:0,N:0,perf:[0,0,0,0]}}
+function choose(q,c,p,r,h,day,shock,u,roll,sharedMemory){
+ q.pulse=h>0&&day%Math.round(7-5*h)===0
+ if(q.pulse){q.W=Math.min(1,q.W+.55);q.age=0}
+ q.age++
+ q.R=Math.exp(-q.age/(.65+3.7*h+2.2*q.D))
+ const noise=.30+.2*(sharedMemory?p*p+(1-p)**2:1-p)
+ q.W*=1-.006-.013*noise
+ q.flux=.016*q.W*q.R*.82*.88*(.25+.75*h)
+ q.D+=q.flux*(1-q.D)-.0008*noise*q.D
+ q.N=Math.min(1,.78*q.N+.22*(1-r.capital+Math.max(0,.5-p)))
+ q.guard=q.N>.7||r.mis>.7
+ let profile='CJSH'.indexOf(c)
+ let prior=[.2,.2,.2,.2];prior[profile]+=.2
+ let stress=r.mis+q.N, logits=[stress,-stress,.65*q.D+q.R,.4+q.N]
+ let w=logits.map((v,i)=>prior[i]*Math.exp(v+q.perf[i]))
+ let den=sum(w);q.w=w.map(v=>v/den)
+ let mix=q.guard?[.12,.12,.76]:[1/3,1/3,1/3]
+ q.eng=mix.map((v,i)=>q.w[3]*v+q.w[2]*[.15,.15,.7][i]+(i<2?q.w[i]:0))
+ let reward=[.025*shock*u+.02*q.N,shock*(.06*u+(roll<.08?.24:roll>.92?-.24:0))-.04*r.mis,.008*(1-Math.exp(-day/7))+.045*shock*u+.018*(q.D+q.W*q.R)]
+ let dot=w=>w[0]*reward[0]+w[1]*reward[1]+w[2]*reward[2]
+ let gain=[reward[0],reward[1],dot([.15,.15,.7]),dot(mix)],mu=avg(gain),sd=Math.sqrt(avg(gain.map(v=>(v-mu)**2)))+.001
+ q.perf=gain.map((v,i)=>.8*q.perf[i]+.2*(v-mu)/sd)
+ return dot(q.eng)
+}
+const plans=[[0,0,0,0,0],[1,1,1,1,1],[3,2,0,0,0],[0,0,0,2,3]],names=['不追加','连续','前置','后置'],colors=['#a1b2c3','#78ead0','#ffba79','#bfaaff']
+const quant=(a,i)=>a.slice().sort((x,y)=>x-y)[i],pp=x=>(100*x).toFixed(2)
+function pathsFor(day,end,a='S',b='C',plan=0,rival=0,k=0,d=.42,on=true,g=.5){
+ let x=889,r=()=>((x=(1664525*x+1013904223)>>>0)+.5)/4294967296,z=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r())
+ let p=share(day),base=Math.log(p/(1-p)),risk=riskAt(0)
+ return Array.from({length:1000},()=>{
+ let response=end>=25?k*(1+.8*z()):0,A=brain(),C=brain(),v=0,s=0,f=p,out=[],K=1,H=0
+ out.cap=[]
+ for(let t=day+1;t<=end;t++){
+ let gain=(q,c,u)=>choose(q,c,u,risk,.56,t-day,1,z(),r(),false)
+ const lead=gain(A,a,f)-gain(C,b,1-f)+response*((plans[plan][t-25]||0)-(plans[rival][t-25]||0))
+ v=(1-d)*v-.22*s+K*lead-.12*H*(2*f-1)
+ s+=v;f=1/(1+Math.exp(-base-s));out.push(f)
+ if(on){
+  const pressure=.5*Math.abs(2*f-1)+.25*(A.N+C.N)+Math.max(0,.25-Math.min(f,1-f))
+  H=.85*H+.15*Math.min(1,pressure)*(1-.5*g)
+  K=Math.min(1.3,Math.max(.7,K+.08*(1+.3*g-.55*H-K)))
+ }
+ out.cap.push(K)
+ }
+ return out
+ })
+}
+const prior=t=>weekend(t)?avg([O[17],O[18]]):avg([O[12],O[15]])
+function control(data,tol,quota){
+ let hist=[]
+ function predict(t,cut){
+  let seen=hist.slice(0,Math.max(0,cut-6)),hits=sum(seen.slice(-7).map(o=>+o.hit))
+  let same=seen.filter(o=>(t-o.t)%7===0).map(o=>o.y),raw=prior(t),last=same.at(-1)??raw
+  let blend=avg([raw,...same]),p=hits>=quota?last:blend
+  return {t,cut,raw,last,blend,p,hits,status:hits>quota?'暂停':hits===quota?'防守':'常规'}
+ }
+ data.forEach((y,i)=>{
+  let o=predict(i+7,i+4),e=(o.p-y)/y
+  hist.push({...o,y,e,hit:Math.abs(e)>tol})
+ })
+ return {hist,next:Array.from({length:5},(_,i)=>predict(25+i,22))}
+}
+function shadow(data){
+ const h=control(data,.1,2).hist,trace=[]
+ for(const o of h){
+  const past=trace.slice(0,Math.max(0,o.t-9))
+  let m=1,P=.04
+  for(const r of past.filter(r=>(o.t-r.t)%7===0)){
+   P+=.0025
+   const K=P/(P+.01)
+   m+=K*(r.y/r.raw-m)
+   P*=1-K
+  }
+  const experts=[o.last,o.p,o.raw*m]
+  const loss=experts.map((_,i)=>sum(past.map(r=>Math.min(1,Math.abs(r.experts[i]/r.y-1)))))
+  const w=loss.map(v=>Math.exp(-4*(v-Math.min(...loss))))
+  const weights=w.map(v=>v/sum(w)),forecast=sum(experts.map((v,i)=>v*weights[i]))
+  const scores=past.map(r=>Math.abs(r.y-r.forecast)).sort((a,b)=>a-b)
+  const radius=scores[Math.ceil(.8*(scores.length+1))-1]??null
+  trace.push({t:o.t,cut:o.cut,y:o.y,raw:o.raw,experts,weights,forecast,radius})
+ }
+ let ew=0,up=0,down=0
+ for(const r of trace){
+  const e=(r.forecast-r.y)/r.y
+  ew=.75*ew+.25*e
+  up=Math.max(0,up+e-.02);down=Math.max(0,down-e-.02)
+  Object.assign(r,{e,ew,up,down,alert:Math.max(up,down)>.25||Math.abs(ew)>.08})
+ }
+ const stats=[0,1,2,3].map(i=>{
+  const err=trace.map(r=>Math.abs((r.experts[i]??r.forecast)-r.y))
+  const hits=err.map((v,j)=>+(v/trace[j].y>.1))
+  return {wape:sum(err)/sum(data),hits:sum(hits),peak:Math.max(...hits.map((_,j)=>sum(hits.slice(j,j+7))))}
+ })
+ const ready=trace.filter(r=>r.radius!==null)
+ return {trace,stats,covered:ready.filter(r=>Math.abs(r.y-r.forecast)<=r.radius).length,count:ready.length,posterior:(1+stats[3].hits)/(2+data.length)}
+}
+let session
+const audit=shadow(D)
+$('spark').setAttribute('points',D.map((y,i)=>[i*14.5,85-(y-10000)/125].join(',')).join(' '))
+function msg(text,user=false){
+ const el=document.createElement('section');el.className=user?'me':'';el.textContent=text
+ $('chat').append(el);$('chat').scrollTop=$('chat').scrollHeight
+ session.log.push({user,text})
+}
+function paint(){
+ const s=session
+ $('state').textContent='虚拟主体 A · '+(s.out?'已退出':s.pending?'待确认':'参与中')+'\n风险偏好 · '+s.style+'\n对手节奏 · '+names[s.rival]+'\n投放上限 · '+(s.out||s.pending?0:5)+' 单位'
+ $('chips').replaceChildren()
+ for(const q of s.out?['看回测','还能恢复吗？','12月11日客流']:s.pending?['确认虚拟A退出','取消演练']:['看回测','比较投放','为什么？','推演未来','模拟合规退出','我更保守','改成进取','对手改为前置','帮助']){
+ let b=document.createElement('button');b.textContent=q;b.onclick=()=>send(q);$('chips').append(b)
+ }
+}
+function compare(){
+ const s=session
+ if(s.out||s.pending)return '当前投放权限为零。'+s.why
+ let ref,score=-Infinity,best,lines=[]
+ const idx={保守:49,均衡:99,进取:249}[s.style]
+ for(let i=0;i<4;i++){
+ let a=pathsFor(13,29,'S','C',i,s.rival,.03,.42,true,.5).map(l=>avg(l.slice(-5)))
+ if(!i)ref=a
+ let delta=a.map((v,j)=>v-ref[j]),lo=quant(delta,idx)
+ if(lo>score){score=lo;best=names[i]}
+ lines.push(names[i]+'　'+pp(avg(delta))+'　／　'+pp(lo))
+ }
+ s.why='按'+s.style+'偏好，比较 1000 条共同随机路径的 P'+(idx+1)/10+'，选分位数最高的方案，平局优先不追加。损失厌恶只影响选择标准。固定单位作用假设为 0.03，真实增量未知。'
+ return '12/25—29 · 虚拟对手'+names[s.rival]+'，'+s.style+'情景首选「'+best+'」。\n相对不追加的份额增量（百分点）\n方案　均值 ／ P'+(idx+1)/10+'\n'+lines.join('\n')+'\n三种追加方案各用 5 单位。统计风控仍暂停实际建议。'
+}
+function answer(q){
+ const s=session
+ if(q==='确认虚拟A退出'&&s.pending){s.out=true;s.pending=false;s.why='本局虚拟 A 已触发设定的违法犯罪退出条件。退出不可逆，收益、偏好和预测都不能恢复资格。';return s.why+' 已停止策略计算，5 单位预算转入储备。'}
+ if(s.pending&&q==='取消演练'){s.pending=false;s.why='演练已取消，资格未改变。';return s.why}
+ if(/为什么|原因|依据|为何/.test(q))return s.why
+ if(s.pending)return '仅为虚拟事件。请点「确认虚拟A退出」或「取消演练」。'
+ if(/预测|推演|未来/.test(q)){
+ s.why='原混动已超出越限预算，采用上周同日作为参考。未加入投放效果，不能视为实测或行动指令。'
+ return '悦达 889 · 12 月参考设备数（截至 22 日）\n'+control(D,.1,2).next.map(o=>o.t+' 日　'+fmt(o.last)).join('\n')+'\n'+s.why}
+ if(/回测|越限|基准|误差/.test(q)){
+ s.why='10% 误差限下，原混动最近 7 次越限 4 次，超过 2 次预算。在线组合仍未胜过上周同日。16 天数据已用于开发，仅供探索。'
+ return '12/7—22 · WAPE ／ 越限次数\n'+audit.stats.map((v,i)=>['上周同日','原混动','卡尔曼','在线组合'][i]+'　'+pct(v.wape)+' ／ '+v.hits).join('\n')+'\n'+s.why}
+ let dateAsk=q.match(/(\d{1,2})[日号]/)
+ if(dateAsk&&/月/.test(q)&&!/(^|[^0-9])12月/.test(q))return '本轮仅收录 12 月 7—22 日。'
+ if(dateAsk){let t=+dateAsk[1];s.why='高德导出数据按日跨网格去重，跨场未去重。没有配对时不推算份额。';return t>=7&&t<=22?'12/'+t+' 悦达 '+fmt(D[t-7])+' 台。'+(B[t]?'宝龙 '+fmt(B[t])+' 台。悦达占两场计数之和 '+pct(share(t))+'。':'宝龙缺测。'):'本轮仅收录 12 月 7—22 日。'}
+ if(/退出|违法|犯罪|恢复|复活|合规/.test(q)){
+ if(s.out)return '本局虚拟 A 永久退出。可新建独立对话。'
+ if(q==='模拟合规退出'){s.pending=true;s.why='假定虚拟主体 A 已被外部确认触发违法犯罪退出规则。此事件与真实商场无关。';return s.why+'\n确认后本局不能恢复。是否继续？'}
+ return '只有已确认的外部事件才能触发退出。可点「模拟合规退出」演练。'}
+ if(/双尺度|宏观|微观/.test(q))return s.why='宏观容量随治理与压力缓慢变化。微观层由四种金融人格重新分配有限注意力。两场份额合计 100%，实际承载力未知。'
+ if(/损失厌恶|投资|赌博|复利/.test(q))return s.why='损失厌恶是一种偏好。错过上涨不自动计错。先检查参与资格，再比较下行风险。这里模拟的是客流份额，没有利润或复利收益数据。'
+ if(/保守|稳健|均衡|进取|激进|对手|投放|策略|方案|比较|怎么做|前置|后置|连续|不追加/.test(q)){
+ if(s.out)return '虚拟 A 已退出，禁止参与、分配预算或重新排名。'
+ if(/保守|稳健/.test(q))s.style='保守'
+ else if(/进取|激进/.test(q))s.style='进取'
+ else if(q.includes('均衡'))s.style='均衡'
+ if(/对手|竞品/.test(q)){let i=names.findIndex(n=>q.includes(n));if(i>=0)s.rival=i}
+ return compare()}
+ return '我支持日期查询、回测和双尺度策略比较。试试「12月11日客流」「对手后置，我保守」「换成进取」「为什么」。退出演练请用下方按钮。'
+}
+function send(q){if(!q)return;msg(q,true);msg(answer(q));paint();$('query').value=''}
+function startChat(){
+ session={style:'均衡',rival:1,out:false,pending:false,log:[],why:'当前用 12 月 22 日以前及当天的记录做回放，模拟与实测分开。'}
+ $('chat').replaceChildren();$('query').value=''
+ msg('你好，我是抹茶。今天想先检查客流，还是试试不同的投放节奏？\n\n你可以说「对手连续投放，我更保守」，接着问「如果改成进取呢？」我会保留对手的选择，重新计算四个方案。')
+ paint()
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();send($('query').value.trim())}
+$('reset').onclick=startChat
+$('download').onclick=()=>{let a=document.createElement('a');a.download='matcha-session.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(session,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+startChat()
+</script></html>
