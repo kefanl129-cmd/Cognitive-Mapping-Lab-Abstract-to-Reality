@@ -1,5 +1,7 @@
 # 经济空间秩序 · Economic Spatial Order
 
+**[打开 ESO V019 抹茶 AI Ⅱ 双尺度注意力博弈](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V019/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V019 机制说明](V019/)
+
 **[打开 ESO V018 抹茶 AI Ⅱ 在线组合与偏差监测](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V018/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V018 机制说明](V018/)
 
 **[打开 ESO V017 抹茶 AI Ⅱ 统计风控 Agent](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V017/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V017 机制说明](V017/)
