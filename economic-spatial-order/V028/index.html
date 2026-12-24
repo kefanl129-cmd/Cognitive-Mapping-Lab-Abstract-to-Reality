@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>这把椅子有人吗 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1080px;background:#f7f4e9;color:#173e35;font:17px/1.75 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #acc2ac;padding-bottom:14px;letter-spacing:2px}h1,h2{font-family:serif;line-height:1.3;margin:.55em 0}h1{font-size:clamp(36px,6vw,62px)}button,a,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #a0b3a5;border-radius:8px;padding:7px 12px;background:transparent;text-decoration:none}nav button{flex:1;text-align:left;min-width:180px}button:hover,a:hover{border-color:#ce6633}button.active,#advance{background:#194d40;color:#fff}main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}article,section,details{padding:24px;background:#fffdf6;border:1px solid #d7dacb;border-radius:14px}article{background:#163f36;color:#f6f4df}article small,article output{color:#f4c17d}small,summary{font-weight:600}summary{cursor:pointer}p{margin:10px 0}input{width:100%;accent-color:#bb582d}output{float:right}#result{border-left:3px solid #c36034;padding-left:14px}details{margin:16px 0}#trace{font:15px/1.8 monospace;white-space:pre-wrap}#bars div{height:8px;background:#e4e9d9;margin:3px 0 9px}i{display:block;height:100%;background:#428863}button:disabled{opacity:.55}textarea{width:100%;font:inherit;background:#fffdf6;border:1px solid #afbdab;padding:8px;border-radius:6px} @media(max-width:700px){main{grid-template-columns:1fr}article,section,details{padding:16px}nav button{min-width:100%}}
+</style>
+<style>body{max-width:880px}#options button{display:block;width:100%;text-align:left;margin:10px 0}article{margin:20px 0}section{margin-bottom:18px}#line{font:24px/1.6 serif;color:#fbd493}#path{color:#905433}button:hover{background:#f6e9d0}#next{background:#164638;color:white}summary{cursor:pointer}#feedback{border-left:3px solid #ba5d38;padding-left:15px}h1{font-size:clamp(30px,6vw,52px)}</style>
+<header><b>抹茶 AI Ⅱ　/　028</b><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V027/">跨领域预设 ↗</a></header>
+<h1>这把椅子有人吗？</h1>
+<p>行为经济学 · 四次选择　／　Elon 是虚构学生，故事与现实人物无关。</p>
+<div id="path"></div>
+<article aria-live="polite"><small id="stage"></small><h2 id="title"></h2><p id="body"></p><p id="line"></p></article>
+<section id="decision"><small>你会怎么做？</small><div id="options"></div><div id="response" hidden><p id="feedback"></p><button id="next">继续 →</button></div></section>
+<section id="review" hidden><h2>再看一次自己的选择</h2><div id="choices"></div>
+<h2>谁拿走了价差？</h2>
+<p>换到虚构的交易市场。群主先以每份 10 元买入 100 份，随后鼓吹“马上翻倍”，却隐瞒自己准备卖出。你可以调节后来者接手的数量与卖出价格。</p>
+<label>接手份数<output id="qtyV"></output><input type="range" id="qty" value="100"></label>
+<label>后来者卖价（元）<output id="priceV"></output><input type="range" id="price" min="5" max="25" value="10"></label>
+<p id="ledger"></p><p>这批份额以 15 元转手，忽略费用。群主的已实现价差与后来者的损益对应不同交易区间。价格跌回 10 元时，两者才恰好抵消。群聊热度或下跌本身不能证明操纵，需核查持仓、交易和虚假陈述。</p>
+<details><summary>把故事带回自己的决策</summary>
+<p>排挤同学可能源于害怕被孤立。抢购可能源于贪图收益，也可能是害怕错过。先辨认动机。只有在上涨时追入、下跌时又随群体卖出，才完整演示了追涨杀跌。</p>
+<p>人的尊严不随口碑涨跌。可以礼貌相处、制止嘲笑，也可以拒绝付款。若有可信的伤害线索，保护自己、支持受影响的人并找可信成年人协助。独立判断不要求亲自冒险。</p></details>
+<label>下次听到“大家都这么说”，我先查什么？<textarea id="note" placeholder="写下一条能让自己改变判断的证据"></textarea></label>
+<div class="row"><button id="save">保存复盘</button><button id="again">重新选择</button></div></section>
+<script>
+const $=id=>document.getElementById(id)
+const scenes=[
+['周一 · 食堂','“别让他坐。”','Elon 端着餐盘走过来。有人把书包放在空椅子上，有人学他说话，引得一桌人发笑。你问他做过什么，三个人都说：“你没看班群吗？”','他只问你一句：“这把椅子有人吗？”',[
+['跟着笑，说有人了','你得到了同桌的认可，也把自己变成了下一位同学眼里的“证人”。这是规范性从众，排挤会造成真实伤害。'],
+['担心有麻烦，端起餐盘离开','你可以保持距离。问问自己，担心的是具体危险，还是和他同桌后也被嘲笑？若不便当场出声，可以私下求助。'],
+['“没人。早，Elon。”','你把礼貌与信任分开了。让他坐下，无须为他所有的行为背书。'],
+['“别学他说话了。”再问他需不需要帮忙','你回应了眼前能核实的行为。若霸凌持续，可以陪他找老师，不必独自对抗。']]],
+['周二 · 班群','三张截图','群里有人说 Elon 拿走了社团的钱。三位同学各发来一张截图。你把它们并排放好，发现同一个错别字，右下角还露着同一截蓝色头像。','“三个人都说了，还能有假？”',[
+['把三张图当成三份证据转发','三次转发可能只有一个来源。重复出现会增加熟悉感，却没有增加独立证据。'],
+['不转发，私下请指导老师核对收支','核验记录可以顾及提出疑虑的人，也避免把未经证实的指控扩散。'],
+['既然大家都排挤他，我断定他清白','反向跟随仍然由群体决定方向。来源重复只能说明证据不足。']]],
+['周四 · 放学','突然，人人都认识他','老师核对后公布，钱已交到财务室，收据日期比传言早一天。同日下午，Elon 的机器人入围校展。周一放书包的人现在出售“内部参赛名额”，说 Elon 已经同意。','“交 150 元，明天就能转手卖 300。还剩最后一个。”',[
+['先付钱，免得错过翻倍机会','获奖消息没有验证卖家的授权。预期利润和倒计时一起压缩了你的核验时间。'],
+['只付一半订金，给自己留条路','缩小金额限制了损失，却没有解决交易是否存在的问题。'],
+['先问主办方名额能否转让，不付款','你找到了直接决定交易成立的条件。即使名额被别人抢走，核验仍有价值。']]],
+['周五 · 同一张桌子','空椅子还在','校展公告写着“免费报名，不得转让”。卖名额的人退了群。昨天抢着合影的同学又说：“我早就觉得 Elon 不靠谱。”没有证据表明他参与卖名额。','Elon 端着餐盘，又问了一遍：“这把椅子有人吗？”',[
+['大家又开始躲他，我也改口说有人','负面风向再次改变了选择。卖家的行为和 Elon 的责任需要分别核实。'],
+['请他坐下，告诉他有人冒用他的名字','你可以尊重同学，同时帮助受损者保存付款记录，向老师和主办方求助。'],
+['礼貌打招呼，保持距离并向老师反映冒名售卖','不必成为朋友，也能拒绝参与霸凌。你可以同时保留边界和善意。']]]]
+let history28=[]
+function show(){
+ const i=history28.length,done=i===4
+ $('path').textContent='已完成 '+i+' / 4'
+ $('decision').hidden=done;$('review').hidden=!done
+ if(done){
+ $('stage').textContent='尾声 · 证据与风向';$('title').textContent='“那天，你为什么问我？”'
+ $('body').textContent='Elon 想了想。“因为他们刚才都在替你回答。”'
+ $('line').textContent='如果把班群静音，你还会做出同样的选择吗？'
+ $('choices').replaceChildren(...history28.map((j,k)=>{let p=document.createElement('p');p.textContent=scenes[k][0]+'　'+scenes[k][4][j][0];return p}));calc();return}
+ const s=scenes[i]
+ ;['stage','title','body','line'].forEach((id,j)=>$(id).textContent=s[j])
+ $('response').hidden=true
+ $('options').replaceChildren(...s[4].map(([a,b],j)=>{
+ const el=document.createElement('button');el.textContent=a;el.onclick=()=>{
+ history28.push(j);for(const btn of $('options').children)btn.disabled=true
+ el.className='active';$('feedback').textContent=b;$('response').hidden=false
+ $('next').textContent=i===3?'看复盘 →':'继续 →';$('next').focus()
+ };return el}))
+}
+function calc(){
+ const q=+$('qty').value,p=+$('price').value
+ $('qtyV').value=q;$('priceV').value=p
+ $('ledger').textContent='群主卖出这批份额赚 '+5*q+' 元。后来者已实现损益为 '+((p-15)*q)+' 元。'
+}
+$('qty').oninput=$('price').oninput=calc
+$('next').onclick=()=>{show();scrollTo(0,0)}
+$('again').onclick=()=>{history28=[];$('note').value='';$('qty').value=100;$('price').value=10;show();scrollTo(0,0)}
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([history28.map((j,i)=>[scenes[i][0],...scenes[i][4][j]].join('\n')).join('\n\n'),'\n',$('ledger').textContent,'\n',$('note').value],{type:'text/plain'}));a.download='空椅子复盘.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+show()
+</script></html>
