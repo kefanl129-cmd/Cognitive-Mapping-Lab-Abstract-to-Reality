@@ -1,6 +1,6 @@
 # 经济空间秩序 · Economic Spatial Order
 
-**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V037/)**　新增 Eric 的年会，练习区分损失厌恶与后悔，体验复利。
+**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V038/)**　四人格注意力棋盘，单人挑战机器或 2–4 人同屏对战。
 
 **[打开 ESO V032 抹茶 AI Ⅱ 跨领域金融决策训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V032/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V032 机制说明](V032/)
 
