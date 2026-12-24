@@ -1,6 +1,6 @@
 # 经济空间秩序 · Economic Spatial Order
 
-**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V041/)**　Lucy 的大衣与双城夜宴，练习识别沉没成本、追损与赌徒谬误。
+**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V042/)**　双城夜宴新增限量免费与沉没成本两张经营技能卡。
 
 **[打开 ESO V032 抹茶 AI Ⅱ 跨领域金融决策训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V032/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V032 机制说明](V032/)
 
