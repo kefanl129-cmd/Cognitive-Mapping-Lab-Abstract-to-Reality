@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>热度能延续吗 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1080px;background:#f7f4e9;color:#173e35;font:17px/1.75 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #acc2ac;padding-bottom:14px;letter-spacing:2px}h1,h2{font-family:serif;line-height:1.3;margin:.55em 0}h1{font-size:clamp(36px,6vw,62px)}button,a,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #a0b3a5;border-radius:8px;padding:7px 12px;background:transparent;text-decoration:none}nav button{flex:1;text-align:left;min-width:180px}button:hover,a:hover{border-color:#ce6633}button.active,#advance{background:#194d40;color:#fff}main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}article,section,details{padding:24px;background:#fffdf6;border:1px solid #d7dacb;border-radius:14px}article{background:#163f36;color:#f6f4df}article small,article output{color:#f4c17d}small,summary{font-weight:600}summary{cursor:pointer}p{margin:10px 0}input{width:100%;accent-color:#bb582d}output{float:right}#result{border-left:3px solid #c36034;padding-left:14px}details{margin:16px 0}#trace{font:15px/1.8 monospace;white-space:pre-wrap}#bars div{height:8px;background:#e4e9d9;margin:3px 0 9px}i{display:block;height:100%;background:#428863}button:disabled{opacity:.55}textarea{width:100%;font:inherit;background:#fffdf6;border:1px solid #afbdab;padding:8px;border-radius:6px} @media(max-width:700px){main{grid-template-columns:1fr}article,section,details{padding:16px}nav button{min-width:100%}}
+</style>
+<style>body{max-width:900px}article,section{margin:16px 0}label{display:block;margin:12px 0}button.run{background:#174938;color:white}article svg{width:100%;max-height:170px}article b{color:#ffc490}table{width:100%;text-align:right;border-collapse:collapse}td,th{border-bottom:1px solid #bdbfae;padding:6px 0}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}#out,#report{white-space:pre-line}h1{font-size:clamp(32px,6vw,52px)}@media(max-width:520px){section,article{padding:14px}table{font-size:13px}}</style>
+<header><b>抹茶 AI Ⅱ　/　032</b><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V031/">回到商场 ↗</a></header>
+<h1>热度能延续吗？</h1><p>商场的长队可能带来口碑，也可能赶走下一批顾客。换到市场里，价格上涨、成交放大之后，你会怎样区分持续需求和短期拥挤？</p>
+<section><small>01　迁移一条判断规则</small>
+<label>从哪里借用直觉？ <select id="source"><option>商场 · 排队的人</option><option>校园 · 空椅子</option><option>财务 · MAX 的预算</option></select></label><p id="hint"></p>
+<label>什么情况会让我改变看法？<textarea id="why" rows="2" placeholder="例如，放量后连续数期未能延续涨势，我会降低信心。"></textarea></label>
+<p>本轮统一检验“近 5 个交易日收涨，且这 5 日成交量之和大于前 5 日”这个条件。训练对象为一条真实宽基指数。只做模拟，不下单。</p></section>
+<article><small id="stage"></small><h2>截至决策日的 10 个收盘点</h2><div id="chart"></div><p id="features"></p>
+<p>从下一交易日开盘到第 5 个交易日收盘，指数会收涨吗？</p></article>
+<section><label>上涨概率<output id="pv"></output><input id="p" type="range" value="50"></label>
+<label>模拟仓位 <select id="weight"><option value="0">观察 · 0%</option><option value=".25">试探 · 25%</option><option value=".5">上限 · 50%</option></select></label>
+<button class="run" id="reveal">锁定判断，揭晓这期</button> <button id="next" hidden>修订后进入下一期</button><p id="out" aria-live="polite"></p>
+<details><summary>查看已完成练习</summary><div id="log"></div></details></section>
+<section><small>02　冻结规则，交给下一年</small><h2>把个人判断变成可复算的动作</h2>
+<p>可在完成一次练习后提前结束训练。选择信号出现时和其他时候的仓位。封存后一次性检验下一年全部可用窗口，不能在本轮改参数重测。</p>
+<label>放量上涨时 <select id="hot"><option value=".5">50%</option><option value=".25">25%</option><option value="0">0%</option></select></label>
+<label>其他时候 <select id="cold"><option value=".25">25%</option><option value="0">0%</option><option value=".5">50%</option></select></label>
+<button class="run" id="freeze" disabled>结束练习并揭晓留出年</button>
+<div id="results" hidden><p id="report"></p>
+<table><thead><tr><th>规则</th><th>平均仓位</th><th>累计净收益</th><th>期末序列最大回撤</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="finding"></p><p>这张表检验仓位规则。单次赚钱不能证明判断正确，回撤也只按每期结算净值计算。看过结果后再改规则，需要另找未看过的时期复验。</p>
+<label>下一次只修改一件事<textarea id="revision" rows="2" placeholder="保留哪条纪律？哪项证据还缺失？"></textarea></label>
+<a href="URL_HERE" target="_blank" rel="noopener">腾讯证券 · 源记录 ↗</a></div>
+<p><button id="export" disabled>下载本轮判断与检验记录</button></p></section>
+<details><summary>计分、交易假设与盲测边界</summary><p>每年从第 10 个交易日收盘开始，每隔 5 个交易日决策，年尾不足 5 日舍弃。训练依次展示，收益窗口互不重叠。训练中未答的题不会计入个人分数。Brier 分数为预测概率与涨跌标签之差的平方均值，平盘算未涨。恒报 50% 得 0.25。</p><p>每期独立开平仓，净收益为仓位 ×（指数收益 − 0.001），模拟往返成本 10 个基点，现金收益为零。按期复利。等平均仓位基准事后匹配风险敞口，仅作归因参考。价格指数不可直接交易，未模拟跟踪误差、分红或盘中风险。</p><p>数据随网页内嵌，属于界面隐藏的历史练习。刷新会清除记录，请先导出。程序不会识别或自动验证自由文本理由。历史比较无法识别从众心理或证明训练效果。</p></details>
+<script>
+const data=DATA_HERE
+const $=id=>document.getElementById(id),v=id=>+$(id).value,pct=x=>(100*x).toFixed(2)+'%',mean=a=>a.reduce((x,y)=>x+y,0)/a.length
+const train=data.filter(d=>d.year==='2024'),test=data.filter(d=>d.year==='2025'),hit=d=>d.volume>1&&d.momentum>0
+let log=[],record=null
+function hint(){$('hint').textContent=['排队可能吸引关注，也可能意味着拥挤。成交放大只表明交易活跃，价格没有商场式的接待上限。','很多人同时说好，不保证消息来源独立。量价数据无法告诉你有多少独立消息源。','先定能承受的仓位，再谈收益。练习只允许 0、25%、50% 三档，无杠杆。仓位上限不保证本金安全。'][$('source').selectedIndex]}
+$('source').onchange=hint
+$('p').oninput=()=>$('pv').value=v('p')+'%'
+function lock(flag){for(let id of ['source','why','p','weight','reveal'])$(id).disabled=flag}
+function show(){
+ let d=train[log.length],lo=Math.min(...d.path),hi=Math.max(...d.path)
+ $('stage').textContent='匿名练习　'+(log.length+1)+' / '+train.length+'　·　首日归一为 100'
+ $('chart').innerHTML='<svg viewBox="0 0 520 130"><path stroke="#628075" d="M50 12H505M50 114H505"/><text y="16" fill="white">'+hi.toFixed(1)+'</text><text y="118" fill="white">'+lo.toFixed(1)+'</text><polyline fill="none" stroke="#b6eda2" stroke-width="3" points="'+d.path.map((x,i)=>[50+i*50,114-102*(x-lo)/(hi-lo||1)]).join(' ')+'"/></svg>'
+ $('features').textContent='近五日涨跌 '+pct(d.momentum)+'　成交量为前五日的 '+d.volume.toFixed(3)+' 倍　·　'+(hit(d)?'触发':'未触发')
+ $('next').hidden=true;$('out').textContent='';lock(false);$('p').value=50;$('p').oninput();$('weight').value=0
+}
+function evaluate(rows,weights){
+ let nav=1,peak=1,dd=0
+ const returns=rows.map((d,i)=>{const r=weights[i]*(d.ret-.001);nav*=1+r;peak=Math.max(nav,peak);dd=Math.max(dd,1-nav/peak);return r})
+ return {avg:mean(weights),net:nav-1,dd,returns}
+}
+$('reveal').onclick=()=>{
+ if(record||$('reveal').disabled)return
+ let d=train[log.length],p=v('p')/100,w=v('weight'),loss=(p-Number(d.ret>0))**2
+ log.push({...d,p,w,loss,net:w*(d.ret-.001),source:$('source').value,why:$('why').value})
+ lock(true);$('next').hidden=log.length===train.length;$('freeze').disabled=$('export').disabled=false
+ $('out').textContent='沪深 300　'+d.start+' 至 '+d.end+'\n指数 '+pct(d.ret)+'，模拟净收益 '+pct(w*(d.ret-.001))+'。\n个人平均 Brier '+mean(log.map(x=>x.loss)).toFixed(4)+'，对照 0.2500。已答 '+log.length+' 期。'
+ let item=document.createElement('p');item.textContent=d.date+' · 预测 '+pct(p)+' · 仓位 '+pct(w)+' · 指数 '+pct(d.ret)+' · '+$('why').value;$('log').prepend(item)
+}
+$('next').onclick=show
+$('freeze').onclick=()=>{
+ if(!log.length||record)return
+ lock(true);$('next').hidden=true;for(let id of ['freeze','hot','cold'])$(id).disabled=true
+ let weights=test.map(d=>hit(d)?v('hot'):v('cold')),avg=mean(weights),a=test.filter(hit),b=test.filter(d=>!hit(d))
+ let plans=[weights,test.map(()=>.25),test.map(()=>avg),test.map(()=>0)].map(w=>evaluate(test,w))
+ record={hot:v('hot'),cold:v('cold'),test,weights,plans}
+ $('results').hidden=false
+ $('report').textContent='沪深 300 · 2025 年 '+test.length+' 个窗口\n放量上涨 '+a.length+' 期，后续平均 '+pct(mean(a.map(d=>d.ret)))+'。其他 '+b.length+' 期，后续平均 '+pct(mean(b.map(d=>d.ret)))+'。'
+ $('rows').innerHTML=plans.map((r,i)=>'<tr><td>'+['冻结规则','固定 25%','等平均仓位','现金'][i]+'</td><td>'+pct(r.avg)+'</td><td>'+pct(r.net)+'</td><td>'+pct(r.dd)+'</td></tr>').join('')
+ $('finding').textContent='相对等平均仓位，累计净收益差 '+((plans[0].net-plans[2].net)*100).toFixed(2)+' 个百分点。先看这项差距，再判断调仓是否值得。'
+}
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({log,record,revision:$('revision').value},null,2)],{type:'application/json'}));a.download='跨领域决策复盘.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+hint();show()
+</script></html>
