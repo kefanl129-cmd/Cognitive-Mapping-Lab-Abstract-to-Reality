@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>换个故事想一想 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1080px;background:#f7f4e9;color:#173e35;font:17px/1.75 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #acc2ac;padding-bottom:14px;letter-spacing:2px}h1,h2{font-family:serif;line-height:1.3;margin:.55em 0}h1{font-size:clamp(36px,6vw,62px)}button,a,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #a0b3a5;border-radius:8px;padding:7px 12px;background:transparent;text-decoration:none}nav button{flex:1;text-align:left;min-width:180px}button:hover,a:hover{border-color:#ce6633}button.active,#advance{background:#194d40;color:#fff}main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}article,section,details{padding:24px;background:#fffdf6;border:1px solid #d7dacb;border-radius:14px}article{background:#163f36;color:#f6f4df}article small,article output{color:#f4c17d}small,summary{font-weight:600}summary{cursor:pointer}p{margin:10px 0}input{width:100%;accent-color:#bb582d}output{float:right}#result{border-left:3px solid #c36034;padding-left:14px}details{margin:16px 0}#trace{font:15px/1.8 monospace;white-space:pre-wrap}#bars div{height:8px;background:#e4e9d9;margin:3px 0 9px}i{display:block;height:100%;background:#428863}button:disabled{opacity:.55}textarea{width:100%;font:inherit;background:#fffdf6;border:1px solid #afbdab;padding:8px;border-radius:6px} @media(max-width:700px){main{grid-template-columns:1fr}article,section,details{padding:16px}nav button{min-width:100%}}
+</style>
+<header><b>抹茶 AI Ⅱ　/　027</b><small>模拟平台 · 跨领域预设</small></header>
+<h1>换个故事想一想</h1><p>第一轮，借熟悉的场景大胆猜。第二轮，改一个条件，看看这个比喻在哪里失效。</p>
+<nav id="tabs"></nav>
+<main><article><small>01　直觉实验</small><h2 id="title"></h2><p id="story"></p><label>先记下你的解释<textarea id="guess" rows="2" placeholder="我觉得它像……因为……"></textarea></label><p id="question"></p>
+<label>你认为上述判断成立的概率<output id="pv"></output><input id="p" type="range" value="50"></label>
+<button id="reveal">进入第二轮 →</button></article>
+<section><small>02　理论与边界</small><div id="intro"><h2>先读定义，还是先听故事？</h2><p>可以直接查定义，再回到左边的情境作答。</p><button id="define">查书面定义</button><p id="definition"></p></div>
+<div id="lab" hidden><h2 id="concept"></h2><p id="theory"></p><p id="result"></p><label><span id="control"></span><output id="amount"></output><input type="range" id="x"></label><div id="bars"></div><p id="check"></p></div></section></main>
+<section id="review" hidden><small>03　回看判断</small><p id="again"></p><label>现在认为成立的概率<output id="qv"></output><input id="q" type="range"></label><p id="metric"></p><p id="why"></p>
+<label>修订你的解释<textarea id="revision" rows="2" placeholder="这个类比成立的条件是……它不能说明……"></textarea></label><div class="row"><a target="_blank" rel="noopener" id="full">打开完整模拟 ↗</a><button id="save">保存本轮笔记</button><button id="advance">换个故事 →</button></div></section>
+<details><summary>牛顿迭代小实验 · 同一个问题，为什么有人越算越远？</summary>
+<p>想找一个正数，让它的平方等于 2。用 f(x)=x²−2，按 xₖ₊₁=xₖ−f(xₖ)/f′(xₖ) 修正。观察每一步的残差 |f(x)|。在接近 0 的地方，第一步可能把你带得很远。</p>
+<select id="initial" aria-label="初值"><option>1</option><option>0.01</option><option>0</option></select> <button id="iterate">迭代一步</button> <button id="restart">复位</button><div id="trace"></div>
+<p>跨领域联想提供初始猜想。第二轮要找能区分猜想的反例。只有明确了可求导的残差函数，才谈得上实际使用牛顿法。故事修订没有数值收敛保证。</p></details>
+<details><summary>“更易理解”怎么验证？</summary><p>把判断成立的主观概率记为 p。二元熵 H=−p log₂ p−(1−p) log₂(1−p)，约定 0 log₂ 0=0。它只描述这一次判断的不确定性。Brier 分数 (p−y)² 另看判断与答案 y 的距离，越低越好。坚信错误答案也可以得到零熵。</p><p>要比较教学效果，可将新读者随机分成先看故事与先看定义两组，固定阅读时间，再用未见过的同构题比较正确率、用时与延迟测验表现。此页没有开展对照研究。笔记只保存在手动下载的文件中，切换故事会重置本轮。</p></details>
+<script>
+const $=id=>document.getElementById(id),v=id=>+$(id).value
+const cards=[
+['一纸功名','定投','女子每旬从荷包取二两，赠给当日过河的书生。三旬，三个人。她说：“我从不挑日子，也从不多给。”','只凭定期、定额赠银，就能算出她持有的基金份额。',0,'定投按事先约定的周期与金额持续投入选定标的。赠银保留了时间和金额纪律，资助不同人还涉及分散配置。','赠银没有份额价格和所有权。把渡口换成基金柜台，连续三期各买 100 元，首尾单价均为 10 元，中间一期由你定价。','第二期单价（元）',2,20,5,x=>[[10,100/x,10],['首期份额','第二期份额','末期份额'],'总份额 Q = 20 + 100 / '+x+'，平均成本 300 / Q = '+(300/(20+100/x)).toFixed(2)+' 元。忽略费用，允许零碎份额。平均成本下降也不保证盈利。']],
+['最后一张奖状','马太效应','林舟考得好，下周就能多拿答疑时间。小满担心，从此再也轮不到自己。老师决定先把部分时间均分给全班。','学生成绩不变时，调高均分比例可以缩小辅导资源差距。',1,'累积优势指已有优势帮助主体继续获得资源，从而强化后续优势。单次差距只体现分配结果，检验反馈还要追踪下一期表现。','简化成两人分 100 分钟。按成绩原本分 80 和 20 分钟。把比例 λ 的时间均分，余下仍按 4∶1 分。','均分比例（%）',0,100,40,x=>[[80-.3*x,20+.3*x],['林舟（分钟）','小满（分钟）'],'差距 = 60 × (1−λ) = '+(60-.6*x).toFixed(1)+' 分钟。即便两人时间相等，仍不能推出下次成绩相等。']],
+['倒掉的牛奶','有效需求','奶场有 100 瓶奶。小镇家庭需要 100 瓶，却只拿得出 60 元。店主决定先看看售价对销量的影响。','只要家庭需要 100 瓶，奶场就一定能卖完。',0,'在给定价格和时期内，购买意愿还需要购买力支持。这里观察单一商品的预算约束，宏观有效需求还涉及总支出与就业。','假定不赊账、没有外单、家庭愿花完预算买奶，且只买整瓶。当天未售出的奶全部倒掉。','单价（角）',5,20,10,x=>{let n=Math.min(100,Math.floor(600/x));return [[n,100-n],['售出（瓶）','倒掉（瓶）'],'销量 = min(100, ⌊600 / '+x+'⌋)，回款 '+(n*x/10).toFixed(1)+' 元。卖完也可能不够支付成本。']}]]
+let k=0,before
+function choose(i){
+ k=i;const a=cards[i]
+ $('tabs').innerHTML=cards.map((c,j)=>'<button class="'+(j===i?'active':'')+'" onclick="choose('+j+')">0'+(j+1)+'　'+c[0]+' · '+c[1]+'</button>').join('')
+ for(let [id,n] of Object.entries({title:0,story:2,question:3,again:3,concept:1,theory:5,result:6,control:7}))$(id).textContent=a[n]
+ $('definition').textContent=$('guess').value=$('revision').value=''
+ $('intro').hidden=false;$('review').hidden=$('lab').hidden=true
+ $('p').disabled=$('guess').disabled=$('reveal').disabled=false
+ $('p').value=50;$('pv').value='50%'
+ Object.assign($('x'),{min:a[8],max:a[9],value:a[10]})
+ $('full').href='https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V0'+(24+i)+'/'
+}
+$('define').onclick=()=>$('definition').textContent=cards[k][5]
+$('p').oninput=()=>$('pv').value=v('p')+'%'
+$('reveal').onclick=()=>{
+ before=v('p')/100;$('q').value=v('p')
+ $('p').disabled=$('guess').disabled=$('reveal').disabled=$('intro').hidden=true
+ $('lab').hidden=$('review').hidden=false;calc();score();$('lab').scrollIntoView({block:'nearest'})
+}
+function calc(){
+ const x=v('x'),[values,labels,note]=cards[k][11](x)
+ $('amount').value=x
+ $('bars').innerHTML=values.map((n,j)=>labels[j]+'　'+Number(n.toFixed(2))+'<div><i style="width:'+n/(k?1:.5)+'%"></i></div>').join('')
+ $('check').textContent=note
+}
+const H=p=>p===0||p===1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)
+function score(){
+ const p=v('q')/100,y=cards[k][4],B=z=>(z-y)**2
+ $('qv').value=v('q')+'%'
+ $('metric').textContent='主观熵 '+H(before).toFixed(3)+' → '+H(p).toFixed(3)+' bit　·　Brier 分数 '+B(before).toFixed(4)+' → '+B(p).toFixed(4)
+ $('why').textContent='按题设，判断'+(y?'成立':'不成立')+'。'+(B(p)<B(before)?'修订后更接近答案。':B(p)>B(before)?'修订后离答案更远。请检查遗漏的条件。':'与答案的距离未变。')
+}
+$('x').oninput=calc;$('q').oninput=score
+$('advance').onclick=()=>{choose((k+1)%3);scrollTo(0,0)}
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['title','story','question','guess','theory','result','control','amount','check','pv','qv','metric','why','revision'].map(id=>$(id).value??$(id).textContent).join('\n')],{type:'text/plain'}));a.download=cards[k][0]+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+let x,n
+function trace(){
+ const r=Math.abs(x*x-2)
+ $('trace').textContent+=n+'　x = '+x.toPrecision(7)+'　残差 '+r.toPrecision(4)+'\n'
+ $('iterate').disabled=x===0||r<1e-9
+ if($('iterate').disabled)$('trace').textContent+=x===0?'导数为零，停止。请换初值。':'残差低于 10⁻⁹，停止。'
+}
+$('restart').onclick=$('initial').onchange=()=>{n=0;x=v('initial');$('trace').textContent='';trace()}
+$('iterate').onclick=()=>{x-=(x*x-2)/(2*x);n++;trace()}
+choose(0);$('restart').click()
+</script></html>
