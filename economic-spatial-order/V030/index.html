@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>红笔下的加号 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1080px;background:#f7f4e9;color:#173e35;font:17px/1.75 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #acc2ac;padding-bottom:14px;letter-spacing:2px}h1,h2{font-family:serif;line-height:1.3;margin:.55em 0}h1{font-size:clamp(36px,6vw,62px)}button,a,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #a0b3a5;border-radius:8px;padding:7px 12px;background:transparent;text-decoration:none}nav button{flex:1;text-align:left;min-width:180px}button:hover,a:hover{border-color:#ce6633}button.active,#advance{background:#194d40;color:#fff}main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}article,section,details{padding:24px;background:#fffdf6;border:1px solid #d7dacb;border-radius:14px}article{background:#163f36;color:#f6f4df}article small,article output{color:#f4c17d}small,summary{font-weight:600}summary{cursor:pointer}p{margin:10px 0}input{width:100%;accent-color:#bb582d}output{float:right}#result{border-left:3px solid #c36034;padding-left:14px}details{margin:16px 0}#trace{font:15px/1.8 monospace;white-space:pre-wrap}#bars div{height:8px;background:#e4e9d9;margin:3px 0 9px}i{display:block;height:100%;background:#428863}button:disabled{opacity:.55}textarea{width:100%;font:inherit;background:#fffdf6;border:1px solid #afbdab;padding:8px;border-radius:6px} @media(max-width:700px){main{grid-template-columns:1fr}article,section,details{padding:16px}nav button{min-width:100%}}
+</style>
+<style>body{max-width:860px}article,section{margin:18px 0}article strong{color:#ffc393}#answers button{display:block;width:100%;text-align:left;margin:8px 0}button.active{opacity:1}summary{cursor:pointer}label{display:block;margin:10px 0}input[type=number]{width:110px;font:inherit}#equation{font: bold 32px Georgia;color:#a13e26}#verdict{border-left:4px solid #b34c29;padding-left:15px}h1{font-size:clamp(32px,6vw,54px)}pre{white-space:pre-wrap;font:inherit}</style>
+<header><b>抹茶 AI Ⅱ　/　030</b><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V029/">上回 · MAX ↗</a></header>
+<h1>红笔下的加号</h1><small>跨领域预设 06　·　决策力训练</small>
+<article><strong>虚构消息演练 · 以下情节并非 OpenAI 声明或真实新闻</strong>
+<h2>离送印还有十分钟</h2>
+<p>你是教材的最后一位校对员。主编把手机推到你面前。群里正在疯传一张截图。</p>
+<p>“科学家用 AI 验证了 1＋1＝3。OpenAI 也发现牛顿定律和导数定义都错了。全世界都在改教材。”</p>
+<p>长桌上，十一个人已经签了字。主编递来一支红笔。</p>
+<strong>“你是第十二个。你签不签？”</strong></article>
+<section><small>第一轮　/　决定你要对什么负责</small>
+<div id="answers"><button>签。全世界都在改，我们不能落后。</button><button>不签。AI 肯定又错了，没必要看推导。</button><button>暂缓送印。给我一张纸，再给我原始材料。</button></div>
+<p id="verdict" aria-live="polite"></p></section>
+<div id="lab" hidden>
+<article><small>《史记·秦始皇本纪》　/　指鹿为马</small>
+<p>秦二世时，赵高牵来一头鹿，献给二世，说是马。二世笑问左右。有人沉默，有人附和，也有人说是鹿。赵高后来暗中以法中伤说鹿的人。</p>
+<p>你翻到签字页背面。第一位签的是“收到通知”，第二位签的是“同意开会”。剩下九个人，都以为前面的人验算过了。</p>
+<strong>十一支笔，究竟做了几次独立验证？</strong></article>
+<section><small>第二轮　/　拿笔复核</small><h2>01　截图裁掉了哪一行？</h2>
+<label>先按普通自然数加法写下 1＋1 的结果　<input id="sum" type="number"></label>
+<button id="uncover">展开截图原文</button>
+<div id="math" hidden><p id="answer"></p><p>记 S 为后继，1=S(0)，2=S(1)。递归定义 a+0=a，a+S(b)=S(a+b)。</p>
+<p>1+1 = 1+S(0) = S(1+0) = S(1) = 2。</p>
+<p>原稿第一行写着“定义新运算 a⊕b=a+b+1”。截屏的人把 ⊕ 中的圆圈抹去了。</p>
+<label>运算规则 <select id="op"><option>普通加法</option><option>新运算 ⊕</option></select></label><p id="equation"></p>
+<p>用零试一次就能看见差异。普通加法满足 a+0=a，新运算却给出 a⊕0=a+1。</p></div></section>
+<section><h2>02　一个尖角能推翻导数定义吗？</h2>
+<p>原稿称“在零点，从两侧得到的斜率不同，所以导数定义错了”。在纸上写出 [f(h)−f(0)] / h，分别从两边靠近零。</p>
+<label>函数 <select id="fn"><option>f(x) = |x|</option><option>f(x) = x²</option></select></label>
+<label>步长 |h|<output id="step"></output><input type="range" id="power" min="1" max="6" value="1"></label>
+<p id="slope"></p><details><summary>对照解析推导</summary><p>普通双侧导数定义为差商在 h→0 时的有限极限。|h|/h 在左侧恒为 −1，右侧恒为 1，所以 |x| 在零点不可导。h²/h=h，两侧都趋于 0，所以 x² 在零点的导数为 0。有限次取样提供线索，极限论证给出结论。</p></details></section>
+<section><h2>03　物理定律要拿什么核验？</h2>
+<p>同一辆假想飞船，在惯性系中以速度 v 运动。质量 m 恒定。用动量检验经典力学与狭义相对论的差别。取 β=v/c，单位为 mc。</p>
+<label>速度占光速的比例<output id="speedV"></output><input type="range" id="speed" min="1" max="999" value="10"></label>
+<p id="mom"></p><p>经典动量 p=mv，相对论动量 p=γmv，γ=1/√(1−β²)。低速弱引力的宏观场景下，牛顿力学通常是可靠近似。高速时需要修正动量表达式。这个比较没有检验全部牛顿定律。物理模型还须用实验数据和测量误差检验。</p></section>
+<section><h2>04　形变而色不变？</h2><p>数学课画了一支从 (1,1) 到 (4,5) 的箭头，物理课画的是从 (0,0) 到 (3,4) 的位移。坐标基底、单位相同。一个叫向量，一个叫矢量。哪些东西没变？</p>
+<details><summary>检查不变量</summary><p>两者分量均为 (3,4)，长度为 5，方向相同。作为自由向量，它们相等。有向线段是几何表示。若改成作用在刚体不同位置的力，还要检查力矩。名字相同也不能省掉作用条件。</p></details>
+<h2>第三轮　/　换到牛市</h2><p>十一位博主转发同一份“利润翻倍”报告。去年净利润 100 万元，今年报表列示的 200 万元是营业收入。你签字认可利润翻倍吗？</p>
+<select id="transfer" aria-label="选择结论"><option value="">请作决定</option><option>认可，数字确实翻倍</option><option>断定利润没有增长</option><option>暂不判断，索取同口径净利润</option></select><p id="feedback"></p>
+<label>给主编的复核意见<textarea rows="4" id="note" placeholder="哪些是换名，哪些是换规则？什么证据会让我改判？"></textarea></label>
+<div class="row"><button id="save">下载复核记录</button><button id="reset">重新选择</button></div></section></div>
+<script>
+const $=id=>document.getElementById(id)
+let choice
+for(const [i,b] of [...$('answers').children].entries())b.onclick=()=>{
+ choice=b.textContent
+ for(const x of $('answers').children)x.disabled=true
+ b.className='active'
+ $('verdict').textContent=['你把签字数量当成了独立证据。先看看他们签的是什么。','你保住了正确的算术答案，却还不知道原稿讲了什么。坚持旧结论和接受新结论都需要理由。','你暂停了不可逆的决定。接下来，三种主张需要三种不同的核验。'][i]
+ $('lab').hidden=false
+}
+$('uncover').onclick=()=>{
+ if(!$('sum').value||!Number.isFinite($('sum').valueAsNumber)){$('answer').textContent='';$('sum').focus();$('sum').placeholder='先填数字';return}
+ $('answer').textContent='你的初答为 '+$('sum').value+'。普通自然数加法的结果为 2。'
+ $('math').hidden=false;$('sum').disabled=true
+}
+function update(){
+ $('equation').textContent=$('op').selectedIndex?'1 ⊕ 1 = 3':'1 + 1 = 2'
+ const h=(10**(-$('power').value)).toFixed(+$('power').value),b=$('fn').selectedIndex
+ $('step').value=h;$('slope').textContent='左侧差商 −'+(b?h:1)+'　／　右侧差商 '+(b?h:1)
+ const v=$('speed').value/1000,g=1/Math.sqrt(1-v*v)
+ $('speedV').value=(100*v).toFixed(1)+'%'
+ $('mom').textContent='经典 '+v.toFixed(6)+'　相对论 '+(v*g).toFixed(6)+'　经典值相对相对论值低 '+((1-1/g)*100).toFixed(4)+'%'
+ $('feedback').textContent=['','收入和利润是两个指标。重复转发不能补齐缺失的净利润。','证据不足同样不能推出没有增长。','先核对期间、合并范围和净利润口径，再计算增长率。'][$('transfer').selectedIndex]
+}
+document.oninput=update;update()
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[choice,$('verdict').textContent,$('answer').textContent||'算术未核验',$('fn').value,'步长 '+$('step').value,$('slope').textContent,$('speedV').value,$('mom').textContent,$('transfer').value,$('feedback').textContent,$('note').value].join('\n')],{type:'text/plain'}));a.download='复核记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('reset').onclick=()=>location.reload()
+</script></html>

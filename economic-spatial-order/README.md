@@ -1,5 +1,7 @@
 # 经济空间秩序 · Economic Spatial Order
 
+**[打开 ESO V030 抹茶 AI Ⅱ 红笔下的加号](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V030/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V030 机制说明](V030/)
+
 **[打开 ESO V029 抹茶 AI Ⅱ 没有起飞的航班](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V029/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V029 机制说明](V029/)
 
 **[打开 ESO V028 抹茶 AI Ⅱ 这把椅子有人吗](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V028/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V028 机制说明](V028/)
