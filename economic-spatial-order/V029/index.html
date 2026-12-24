@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>没有起飞的航班 · 抹茶 AI Ⅱ</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1080px;background:#f7f4e9;color:#173e35;font:17px/1.75 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #acc2ac;padding-bottom:14px;letter-spacing:2px}h1,h2{font-family:serif;line-height:1.3;margin:.55em 0}h1{font-size:clamp(36px,6vw,62px)}button,a,select{cursor:pointer;color:inherit;font:inherit;border:1px solid #a0b3a5;border-radius:8px;padding:7px 12px;background:transparent;text-decoration:none}nav button{flex:1;text-align:left;min-width:180px}button:hover,a:hover{border-color:#ce6633}button.active,#advance{background:#194d40;color:#fff}main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}article,section,details{padding:24px;background:#fffdf6;border:1px solid #d7dacb;border-radius:14px}article{background:#163f36;color:#f6f4df}article small,article output{color:#f4c17d}small,summary{font-weight:600}summary{cursor:pointer}p{margin:10px 0}input{width:100%;accent-color:#bb582d}output{float:right}#result{border-left:3px solid #c36034;padding-left:14px}details{margin:16px 0}#trace{font:15px/1.8 monospace;white-space:pre-wrap}#bars div{height:8px;background:#e4e9d9;margin:3px 0 9px}i{display:block;height:100%;background:#428863}button:disabled{opacity:.55}textarea{width:100%;font:inherit;background:#fffdf6;border:1px solid #afbdab;padding:8px;border-radius:6px} @media(max-width:700px){main{grid-template-columns:1fr}article,section,details{padding:16px}nav button{min-width:100%}}
+</style>
+<style>body{max-width:900px}article,section{margin:18px 0}article h2{color:#ffdb9e}#options button{display:block;width:100%;margin:8px 0;text-align:left}button:disabled{opacity:.7}button.active{opacity:1}#audit{border-left:4px solid #a14222;padding-left:12px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #dedbcc;padding:8px 0}td:first-child,th:first-child{text-align:left}label{display:block;margin:10px 0}input[type=checkbox]{width:auto}summary{cursor:pointer}#calc{background:#e2edda;padding:14px}h1{font-size:clamp(32px,6vw,54px)}@media(max-width:540px){table{font-size:13px}}</style>
+<header><b>抹茶 AI Ⅱ　/　029</b><a href="https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V028/">上回 · 空椅子 ↗</a></header>
+<h1>没有起飞的航班</h1><small>模拟平台　／　跨领域预设 05　／　虚构案例</small>
+<article><small>上海 → 香港　　3 人　　行程已取消</small>
+<h2>“才一千块，谁会记得？”</h2>
+<p>财务总监把全公司的差旅汇总交给 MAX。第一年，他为了两张差了八毛钱的票，给酒店打过三次电话。</p>
+<p>周五傍晚，三人小组的出差临时取消。MAX 先收到了通知。两位同事还在问，明天几点到机场。</p>
+<p>机票全额退回了 MAX 的个人账户。公司此前给他报销的 1,000 元，也已经到账。没有手续费，没有其他应付费用。公司规定，当日登记取消，原路退回多付款，由财务复核冲销。</p>
+<p>手机又亮了。行情群里有人晒出当天的收益。MAX 打开计算器，敲了 1000，又按了一下乘号。</p>
+<h2>这一次，他没去找那八毛钱。</h2></article>
+<section><small>第一轮　/　如果你是 MAX</small><p>先通知两位同事不要去机场。接下来，这笔钱怎么办？</p>
+<div id="options"><button>先留下这 1,000 元。下次再说。</button><button>不动这笔钱。犹豫三晚，担心失去信任，周一再报告并退回。</button><button>现在就报告财务总监、退回款项，附凭证并请财务复核。</button></div>
+<div id="outcome" hidden aria-live="polite"><h2 id="ending"></h2><p id="story"></p><button id="escalate">推演下一次越线</button><p id="audit"></p><button id="reconcile">模拟完成退回、独立复核与冲销</button>
+<label>如果确定无人查账，你还会怎么做？<textarea id="why" rows="2" placeholder="记录真正左右你选择的理由"></textarea></label>
+<p>怕失去信誉，可以促使人及时纠错。坚持纪律的人也会害怕。检验规则是否稳定，可以把“会不会被发现”这个条件拿掉再问一次。一次选择不足以诊断人格。</p></div></section>
+<section id="lab" hidden><small>第二轮　/　韦伯与勒施的双目标实验</small>
+<h2>项目很赚钱，能动用那一千元吗？</h2>
+<p>换到公司的业务决策。每单报价包含服务收入，已承诺交付 2 单，最多接 6 单。公司独立批准的周转预算为 2,000 元。差旅退款属于公司，未经另行批准，不进入业务预算。下表与 MAX 的个人权限分开。</p>
+<label>行情信号 D　<output id="signalV"></output><input id="signal" type="range" min="-100" max="100" value="60"></label>
+<label>单笔收入（元）<output id="priceV"></output><input id="price" type="range" min="300" max="1500" step="50" value="900"></label>
+<label><input type="checkbox" id="shock"> 已核实供应中断，产能降至 3 单</label>
+<p id="mode"></p>
+<table><thead><tr><th>接单量</th><th>成本</th><th>利润</th><th>资格</th></tr></thead><tbody id="plans"></tbody></table>
+<p id="calc"></p><p id="tempt"></p>
+<details><summary>原项目公式与本轮简化</summary><p>沿用项目对区位理论的运营化改写。勒施分支最大化利润 π(x)=px−C(x)，韦伯分支在保障交付的前提下最小化成本。统一目标为 max [Mπ(x)−(1−M)C(x)]，其中 M 为牛市 1、熊市 0。</p>
+<p>本轮仅一个客户组和一种履约方式。x 为 2 至 6 的整数，C(x)=500x，x≤产能，C(x)≤授权预算。利润相同时取成本较低者。行情信号直接输入，D≥0.2 进入牛市，D≤−0.2 进入熊市，中间区沿用前态，初始为牛市。供应中断强制转入保障分支。所有参数均为假设。</p>
+<p>训练中的信誉归零专指本案例的报销经办授权被撤销。模拟故意占款即锁定该权限，补款不会自动复权。公司仍可由其他获授权人员处理业务。未规定现实中的信用分、法律责任或处分结果。</p></details>
+<label>写给下一次牛市的自己<textarea id="rule" rows="2" placeholder="即使利润翻倍，我也不会……"></textarea></label><div class="row"><button id="save">保存本轮复盘</button><button id="reset">重新选择</button></div></section>
+<script>
+const $=id=>document.getElementById(id)
+let choice,extra=false,closed=false,bull=true
+const paths=[
+['八毛钱与两千元','MAX 关掉了计算器，把多收的款留了下来。一个月后，他看到另一张空白申请单。上一次心里的那句“才一千”，变成了“也就两千”。这一步仍然可以停下。'],
+['周一早上九点','三个晚上，MAX 每次听到消息提示音都以为是财务总监。他终于报告并退回了 1,000 元。钱回去了，周五到周一的异常记录仍要说明。'],
+['周五傍晚六点','MAX 发出取消通知，把退票回执、报销单号和退款凭证一起交给财务总监。他在交接表上写了“待财务复核”，没有自己给自己打勾。']]
+function audit(){
+ const due=1000+(extra?2000:0),paid=choice||closed?due:0
+ $('audit').textContent='应退 '+due+' 元 · 已退 '+paid+' 元 · 未退 '+(due-paid)+' 元。'+(closed?'财务已复核冲销。':paid?'等待独立复核。':'立即停止经办并报告财务。')+(choice===0?' 经办权限 0，须另行审查。':choice===1?' 逾期记录保留。':' 当日已申报。')
+ $('escalate').hidden=choice!==0||extra||closed;$('reconcile').hidden=closed
+ $('reconcile').textContent=paid?'模拟财务核对凭证并冲销':'停止越线，模拟报告、全额退回并由财务复核冲销'
+}
+for(const [i,b] of [...$('options').children].entries())b.onclick=()=>{
+ choice=i;for(const btn of $('options').children)btn.disabled=true;b.className='active'
+ $('ending').textContent=paths[i][0];$('story').textContent=paths[i][1]
+ $('outcome').hidden=$('lab').hidden=false;audit();render()
+}
+$('escalate').onclick=()=>{extra=true;$('story').textContent+=' 在这个分支里，他再次虚报并收到 2,000 元。季度交叉复核发现两笔异常。总监问：“以前你替公司核对的那些账，我现在要从哪一年重新查起？”';audit()}
+$('reconcile').onclick=()=>{closed=true;audit()}
+function solve(m,p,shock){
+ return [2,3,4,5,6].map(x=>({x,c:500*x,profit:(p-500)*x,score:m?(p-500)*x:-500*x,reason:x>(shock?3:6)?'超产能':500*x>2000?'超预算':''}))
+}
+function render(){
+ const d=+$('signal').value/100,p=+$('price').value,s=$('shock').checked
+ if(s||d<=-.2)bull=false;else if(d>=.2)bull=true
+ $('signalV').value=d.toFixed(2);$('priceV').value=p
+ $('mode').textContent=(s?'中断优先 · ':Math.abs(d)<.2?'保留前态 · ':'')+(bull?'牛市 · 勒施，最大化合规利润':'熊市 · 韦伯，最低成本完成承诺')
+ const rows=solve(bull,p,s),best=rows.filter(r=>!r.reason).sort((a,b)=>b.score-a.score||a.c-b.c)[0]
+ $('plans').innerHTML=rows.map(r=>'<tr><td>'+r.x+'</td><td>'+r.c+'</td><td>'+r.profit+'</td><td>'+(r.reason||(r===best?'✓ 最优':'可行'))+'</td></tr>').join('')
+ $('calc').textContent='公司可选 '+best.x+' 单，成本 '+best.c+' 元，利润 '+best.profit+' 元。'+(best.profit<0?'既有承诺亏损，应报告并评估后续合同。':'')
+ $('tempt').textContent='若无视授权，6 单的账面利润为 '+rows[4].profit+' 元。'+(s?'产能也不允许。':'')+'无论报价多高，MAX 个人可使用的报销余款始终是 0 元。'
+}
+for(let id of ['signal','price','shock'])$(id).oninput=render
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([[$('options').children[choice].textContent,...['story','audit','why','signalV','priceV','mode','calc','tempt','rule'].map(id=>$(id).value??$(id).textContent)].join('\n')],{type:'text/plain'}));a.download='MAX复盘.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('reset').onclick=()=>location.reload()
+</script></html>
