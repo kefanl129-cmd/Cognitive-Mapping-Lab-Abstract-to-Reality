@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>迟到的短信</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;font:16px/1.75 system-ui}main{max-width:720px;margin:auto}small{color:#587465;letter-spacing:2px}article{padding:20px;background:#e9f2df;margin:15px 0}button{display:block;width:100%;background:white;text-align:left;border:1px solid #b9d2be;padding:14px;color:inherit;font:inherit;margin:10px 0}button:hover,button:focus{background:#e9f2df}strong{color:#985319;font-size:23px}input{width:100%}output{font-weight:bold}h1{margin-bottom:8px}
+</style>
+<main aria-live="polite"></main>
+<script>
+const box=document.querySelector('main'),log=[]
+function scene(tag,title,body,choices,next){
+ box.innerHTML='<small>抹茶茶室　 /　'+tag+'</small><h1>'+title+'</h1>'+body
+ choices.forEach((x,i)=>{let b=document.createElement('button');b.textContent=x;b.onclick=()=>{log.push(title+' · '+x);next(i);scrollTo(0,0)};box.append(b)})
+}
+function start(){
+ log.length=0
+ scene('01　事前选择','周六早上，闹钟响了','你是 Eric。连续加班一年，终于有个能睡到自然醒的周末。手机里躺着昨晚的短信。<article>人事部　·　周五 22:18<br>明早九点召开年会，自愿参加。会上将宣布重大事项。</article>还有半小时。你会怎么做？',['起床，赶去会场','关掉闹钟，继续睡','先发消息问能否线上参加，没人回就休息'],reveal)
+}
+function reveal(i){
+ scene('02　参照点','群里突然刷满了红包', '<article>现场发放　<strong>¥100,000</strong><br>奖励过去一年的辛勤工作，仅限到场员工。</article>'+(i===0?'你到了现场，领到了奖金。现在换到另一条时间线，假如你像故事中的 Eric 一样睡过了头。':i===2?'消息无人回复。醒来时，年会已经结束。':'醒来时，年会已经结束。')+'<p>此前没有告知奖金条件。看到同事的到账截图，你最先想到什么？</p>',['我辛苦了一年，本来就该有这笔钱','早知道的话，我一定会去','先确认奖金制度与通知是否一致'],respond)
+}
+function respond(i){
+ scene('03　行动边界','今天还可以做什么？','<article>'+['你用应得的报酬作参照，没收到可能像已经失去。这个感受也可能涉及公平。','你在拿实际结果和另一种选择比较，这是反事实后悔。','你选择了核实条件。了解规则和感到委屈可以同时发生。'][i]+'</article>',['整理通知、合同与绩效记录，向财务和主管申请书面复核','连续几天反复想那半小时，暂时不处理','先恢复睡眠，明天再评估是否值得追问'],appeal)
+}
+function appeal(i){
+ scene('04　停止条件','如果答复依然是拒绝？','<article>'+['财务和主管都拒绝补发，理由是没有到场。','几天过去，反复回想没有带来新的信息。你随后询问财务，对方拒绝补发。','休息后你询问了财务，对方拒绝补发。'][i]+'</article>这份答复还不能确定你的实际权利。',['只因已经投入太多，就每天继续争取','保存证据，核查期限和正式渠道，按新增证据决定是否继续','把这笔钱记成欠自己的亏空，去市场加杠杆赚回来'],price)
+}
+function price(i){
+ scene('05　标价实验','只差一元，你会改主意吗？','<article>'+['过去无法收回的投入属于沉没成本。工龄和绩效若属于奖金依据，仍有证据价值。','限定复核成本，同时保留正当权益。拒绝一次也可能需要咨询专业人士。','模拟熔断。错失的奖金不会增加你的风险承受力。此处没有交易。'][i]+'</article>同一件需要的商品，预算充足。选出你愿意接受的最高标价。',['¥389','¥390','¥499','¥500','都不买'],risk)
+}
+function risk(i){
+ scene('06　损失与收益','你愿意接受这次抽签吗？','<article>你选了「'+['389 元','390 元','499 元','500 元','都不买'][i]+'」。499 与 500 跨过首位数字，389 与 390 首位相同。尾数定价可能改变价格感知，单次选择无法确定原因。</article>假设有一笔可自由支配的模拟余额，以现在为基准。各有一半机会增加 150 元或减少 100 元。拒绝则余额不变。',['接受','拒绝'],finish)
+}
+function finish(i){
+ scene('复盘　/　长期主义','如果今天没有这笔奖金','抽签期望净变化为 +25 元。你选择了'+(i?'拒绝，可能考虑了损失、风险或预算。':'接受，也可能仍然更在意损失。')+'<p>损失厌恶指相同金额的损失通常比收益更有心理分量。年会里，先问自己何时把奖金计入了已有财富。错失收益、劳动权益和损失感需要分别判断。</p><article>滚雪球实验　·　与奖金无关<br>自有本金 10,000 元，假设每年按固定收益率再投入。<label>年收益率 <b id="rate"></b><input id="r" type="range" min="-10" max="10" value="5"></label><label>期限 <b id="years"></b><input id="y" type="range" min="1" max="40" value="20"></label><output></output><br>终值 = 本金 × (1 + 年收益率)ⁿ。忽略税费与通胀，负收益同样会累积。现实收益不固定。</article>下一次遇到踏空，你需要什么新证据才允许自己改变计划？',['前往下方填写我的原则','再试一条时间线'],j=>{if(j)start();else parent.document.getElementById('note').focus()})
+ const r=document.querySelector('#r'),y=document.querySelector('#y')
+ function calc(){
+ document.querySelector('#rate').textContent=r.value+'%'
+ document.querySelector('#years').textContent=y.value+' 年'
+ document.querySelector('output').textContent='模拟终值　¥'+(10000*(1+r.value/100)**y.value).toFixed(2)
+ }
+ r.oninput=y.oninput=calc;calc()
+ parent.saveEric(log.join('\n'))
+}
+start()
+</script></html>

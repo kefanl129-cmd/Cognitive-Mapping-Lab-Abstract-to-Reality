@@ -1,6 +1,6 @@
 # 经济空间秩序 · Economic Spatial Order
 
-**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V044/)**　双城夜宴新增启动效应卡，体验词语、实体与店铺之间的注意力传递。
+**[抹茶🍵AI 猎金游戏](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V045/)**　融合《风起梧桐》光影决策台，真人席由玩家复核、封驳和最终授权。
 
 **[打开 ESO V032 抹茶 AI Ⅱ 跨领域金融决策训练](https://kefanl129-cmd.github.io/Cognitive-Mapping-Lab-Abstract-to-Reality/economic-spatial-order/V032/)** · [V007 历史回测](V007/) · [V008 误差反馈](V008/) · [V032 机制说明](V032/)
 
