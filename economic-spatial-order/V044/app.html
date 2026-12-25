@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>抹茶🍵AI 猎金游戏</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f0;color:#163e32;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button,input,textarea,select{color:inherit;font:inherit}button{cursor:pointer;background:none;border:none;font-weight:600;padding:9px 14px;border-radius:12px;transition:.2s}button:hover{background:#e4eddc;transform:translateY(-2px)}button:focus-visible{outline:3px solid #ca8119}header{background:#fffef9;border-bottom:1px solid #dfe6da}.wrap{width:min(1160px,92%);margin:auto}.row,nav,.brand{display:flex;align-items:center;gap:10px}.row{justify-content:space-between;flex-wrap:wrap}header .row{min-height:76px}.brand{font-size:21px;letter-spacing:-.6px;font-weight:900;padding:0}.brand span{font-size:16px;padding-left:12px;border-left:1px solid #d7decf;letter-spacing:1px}nav button{color:#63776d;padding:9px 19px}nav .on,.soft{background:#e8efdd;color:#285841}.cta{background:#133e32;color:white;padding:12px 21px}.cta:hover{background:#28644d}.chat{background:#dafa86;color:#153f30}.chat:hover{background:#c4ed64}main{padding:28px 0 60px}.hero{background:#e3efcf;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;min-height:338px;display:flex;align-items:center}.hero>svg{position:absolute;right:0;bottom:0;height:100%;width:70%;z-index:-1}.copy{padding:36px 4.6%;width:59%}.tag{font-size:12px;font-weight:750;letter-spacing:2px;color:#487354}.copy h1{font-size:clamp(32px,4.1vw,54px);letter-spacing:-1.8px;line-height:1.22;margin:15px 0}.copy p{margin:0 0 24px;color:#426350;font-size:16px}.copy button{min-width:152px}.meta{margin-left:15px;font-size:13px}.heading{margin:26px 0 14px}h2,h3,p{margin:0}h2{font-size:24px}h3{font-size:20px}small,.muted{color:#637569}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{background:#fffefa;border:1px solid #e0e6d8;border-radius:20px;text-align:left;padding:21px;min-width:0}.card{font-weight:400;position:relative;overflow:hidden;box-shadow:0 5px 10px #244d2810}.card:hover{background:white;box-shadow:0 8px 24px #17442e19;transform:translateY(-4px)}.card p{font-size:14px;color:#62746c;margin:7px 0 18px}.card .art{height:107px;margin:-21px -21px 16px;display:grid;place-items:center}.art svg{height:100px;width:100%}.card b{font-size:13px}.arrow{border-radius:50%;background:#eff4e8;width:30px;height:30px;display:grid;place-items:center;font-size:18px}.panel{margin:14px 0}.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lesson{display:flex;gap:14px;text-align:left;align-items:center;background:white;border:1px solid #e0e7d8;padding:16px}.lesson span:nth-child(2){flex:1}.lesson small{display:block;font-weight:400}.badge{background:#edf3de;padding:9px;border-radius:11px;font-size:14px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}iframe{border:0;width:100%;display:block;background:#fffefa;border-radius:18px;height:74vh}textarea,input{padding:12px;border:1px solid #cddcc9;border-radius:12px;width:100%;background:white}dialog{position:fixed;inset:0 0 0 auto;margin:0;background:#f6f7f0;border:none;width:min(445px,100%);height:100dvh;max-height:none;max-width:none;padding:22px;color:inherit}dialog[open]{display:flex;flex-direction:column;gap:12px}dialog::backdrop{background:#08291f5c}#msgs{flex:1;overflow:auto}#msgs p{background:white;border-radius:16px 16px 16px 0;margin:12px 10% 12px 0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}#msgs .me{margin:12px 0 12px 10%;background:#184b39;color:white;border-radius:16px 16px 0 16px}form input{width:0;flex:1}.log{white-space:pre-wrap;overflow-wrap:anywhere}.tiny{font-size:13px;padding:7px 10px}footer{text-align:center;padding:14px;color:#697a6d;font-size:13px}.wide{font-weight:700;font-size:16px}#board:empty{display:none}#board{margin-top:18px}#board .row{margin-bottom:12px}#board button{font-size:14px}.progress{height:7px;border-radius:10px;background:#e8ede2;margin-top:12px}.progress div{background:#519761;height:100%;border-radius:10px}
+@media(max-width:780px){header .row{padding:13px 0 8px}nav{order:3;width:100%;justify-content:space-between;gap:0}nav button{font-size:14px;padding:7px 11px}.cards,.list{grid-template-columns:1fr}.brand{font-size:18px}.brand span{font-size:14px}.hero{display:block}.copy{width:100%;padding:24px 21px 194px}.copy h1{letter-spacing:-1px;font-size:34px}.copy p{font-size:14px;margin-bottom:14px}.hero>svg{height:215px;width:100%}.meta{font-size:12px;margin-left:7px}.heading{margin-top:18px}main{padding-top:14px}h2{font-size:21px}.card .art{height:90px}.art svg{height:86px}header .chat{padding:8px 11px}.panel{padding:15px}iframe{height:70dvh}}
+body{background:radial-gradient(ellipse at 80% 0,#261b37,transparent 52%),#080e1b;color:#f5ecdb}header,dialog,.panel,.card,.lesson,#msgs p,textarea,input{background:#11192b;color:#f5ecdb;border-color:#ac88464d}header{background:#080e1bf0}.brand span,.tag,.card b,h2,.meta button{color:#ffd58b}.hero{background:radial-gradient(ellipse at 72% 70%,#954760,transparent 45%),linear-gradient(125deg,#0b1020 28%,#172a46);border:1px solid #bb915b75}.copy h1{font-family:Georgia,serif;letter-spacing:2px;background:linear-gradient(#fff6d8,#efa84b);background-clip:text;color:transparent}.copy p,nav button,.card p,.muted,small,footer,.lesson small{color:#bbc7da}.cta,.chat,.filters .active,.cta:hover,.chat:hover{background:linear-gradient(110deg,#d69c51,#ffe5ac,#eab965);color:#211627}.soft,.badge,.arrow,nav .on,button:hover,.lesson:hover,.card:hover{background:#30263a;color:#ffdc96}.card .art{filter:invert(.88) hue-rotate(160deg) saturate(1.8)}.progress{background:#263349}.progress div{background:#dfa853}.meta button{border:1px solid #bc955c}.meta{margin:0;display:inline-block;padding:5px}.copy button{min-width:120px}iframe{background:#0b1020}
+</style>
+<header><div class="wrap row"><button class="brand" onclick="go('home')">抹茶🍵AI <span>猎金游戏</span></button><nav id="nav"></nav><button class="chat" onclick="coach()">✦ 抹茶教练</button></div></header>
+<main class="wrap"><div id="view"></div><div id="board"></div></main>
+<footer>抹茶🍵AI 猎金游戏　·　仅供模拟训练，不连接交易账户</footer>
+<dialog id="drawer"><div class="row"><h3>✦ 抹茶教练</h3><button onclick="drawer.close()" aria-label="关闭">✕</button></div><small id="engine">本地规则 · 可导航、问机制、查复盘</small><div id="msgs" aria-live="polite"></div>
+<div class="row" id="short"></div><form class="row" id="talk"><input id="ask" placeholder="试试「我总怕错过」" aria-label="向教练提问" required maxlength="500"><button class="cta">发送</button></form></dialog>
+<script>
+const modules=MODULE_DATA
+const $=id=>document.getElementById(id)
+const catalog=[
+[35,'独立决策入场券','Elon 的三次风向变化',1],[41,'Lucy 的大衣','沉没成本与追损',1],[37,'迟到的短信','Eric 的年会与长期选择',1],[28,'空椅子','从众与独立判断',1],[29,'没有起飞的航班','利益诱惑和资金边界',1],[30,'红笔下的加号','权威与独立核验',1],[24,'一纸功名','定投与流动性',1],[25,'最后一张奖状','马太效应与信任',1],[26,'倒掉的牛奶','退出和复苏',1],[27,'换个故事想一想','概念、反例与校准',1],
+[31,'排队的人，下周还来吗？','睿熙商业集群 × 泊御商业集群',2],[19,'双尺度注意力','策略、拥挤与记忆',2],[20,'经营对话室','高德客流与策略推演',2],[23,'算力与工资','宏观分层模拟',2],
+[38,'双城夜宴 · 四人格棋盘','人机对抗 · 同屏 2–4 人',3],[33,'股市是决策力的放大器','承诺、压力与历史复盘',3],[21,'风险熔断','极端行情下守住边界',3],[22,'二阶矩实验室','组合风险与只读行情',3],[32,'热度能延续吗？','历史留出与基准比较',3]]
+const titles=['全部','故事训练','经营沙盘','市场演练'],navs={home:'大厅',library:'训练库',review:'复盘簿'}
+const entry=n=>catalog.find(r=>r[0]===+n)
+let db={notes:[],runs:[],last:28,rule:''},persistent=true
+try{db=JSON.parse(localStorage.getItem('matcha34'))||db}catch{}
+function save(){try{localStorage.setItem('matcha34',JSON.stringify(db))}catch{persistent=false}}
+save()
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tree=(x,y,k)=>'<g transform="translate('+x+' '+y+') scale('+k+')"><path d="M0 0v-56" stroke="#174f3c" stroke-width="6"/><path d="M-23 -10L0 -72 23 -10Z" fill="#236147"/><path d="M-14 -37L0 -87 17 -37Z" fill="#398258"/></g>'
+const coin=(x,y,k)=>'<g transform="translate('+x+' '+y+') rotate(-15) scale('+k+')"><circle r="24" fill="#bc772a"/><circle cy="-4" r="23" fill="#ffdc64" stroke="#fff4a4" stroke-width="3"/><circle cy="-4" r="16" fill="#efad33"/><path d="M0 -18Q2 -5 13 -4Q2 -2 0 10Q-3 -2 -13 -4Q-3 -6 0 -18" fill="#fff2a0"/></g>'
+const cat='<g stroke="#153e32" stroke-width="4" stroke-linejoin="round"><path d="M80 18Q151 1 117 -45Q97 -65 90 -43Q120 -17 71 -15" fill="#fff6cd"/><rect x="-101" y="-78" width="69" height="100" rx="22" fill="#b5833e"/><ellipse rx="75" ry="70" fill="#579555"/><ellipse cx="-38" cy="51" rx="27" ry="16" fill="#fff9e0"/><ellipse cx="47" cy="51" rx="27" ry="16" fill="#fff9e0"/><path d="M-77 -55Q-33 -25 64 -50L9 1Z" fill="#ffbc47"/><path d="M-85 -111L-80 -181L-32 -150Q0 -158 33 -150L78 -182L87 -109C119 -19 -118 -14 -85 -111Z" fill="#fff9df"/><g fill="#153e32"><ellipse cx="-28" cy="-95" rx="5" ry="8"/><ellipse cx="38" cy="-95" rx="5" ry="8"/></g><path d="M-5 -80Q3 -68 9 -80Q17 -68 23 -80" fill="none" stroke-linecap="round"/><path d="M-65 -81h19M56 -81h17" stroke="#fbb18a" stroke-width="10" stroke-linecap="round"/><path d="M-70 -139Q-47 -215 34 -172Q57 -165 64 -143Z" fill="#508353"/><ellipse cy="-135" rx="102" ry="17" fill="#83bc61"/><path d="M0 -178Q-42 -183 -31 -211Q0 -211 0 -178Q7 -224 47 -211Q42 -176 0 -178" fill="#9dda50"/><ellipse cx="-65" cy="0" rx="17" ry="23" fill="#fff9df"/><path d="M79 34L116 -82" stroke="#805625" stroke-width="10"/><circle cx="118" cy="-87" r="30" fill="#ffd569"/><circle cx="118" cy="-87" r="21" fill="#b6ecda"/><path d="M106 -87L117 -99" stroke="white" stroke-width="7" stroke-linecap="round"/><circle cx="85" cy="-7" r="19" fill="#fff9df"/></g>'
+function landscape(){
+ let seed=415,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ let sky='<svg viewBox="0 0 760 350" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><linearGradient id="veil"><stop stop-color="#0b1020"/><stop offset=".6" stop-color="#0b1020" stop-opacity="0"/></linearGradient><filter id="light"><feGaussianBlur stdDeviation="4"/></filter></defs>'
+ for(let i=0;i<120;i++)sky+='<circle fill="#ffe5a7" opacity="'+rand()+'" cx="'+rand()*760+'" cy="'+rand()*240+'" r="'+rand()+'"/>'
+ function tower(x,y,w,c){
+ let t='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(310-y)+'" fill="#101628" stroke="#454665"/>'
+ for(let j=y+6;j<306;j+=7)for(let i=x+3;i<x+w-4;i+=7)t+='<rect x="'+i+'" y="'+j+'" width="4" height="3" opacity="'+rand()**3+'" fill="'+c+'"/>'
+ let line='<path fill="none" stroke="'+c+'" stroke-width="2" d="M'+x+' 310V'+y+'h'+w+'"/>'
+ return t+'<g filter="url(#light)">'+line+'</g>'+line
+ }
+ const hues=['#ffcc77','#80f6fa','#ff6699']
+ for(let i=0;i<20;i++)sky+=tower(i*39,125+Math.floor(rand()*135),39,hues[i%3])
+ for(let x of [395,550]){
+ let c=x===395?hues[0]:hues[1]
+ sky+='<path d="M'+(x+37)+' 99v-81" stroke="'+c+'"/><circle cx="'+(x+37)+'" cy="18" r="3" fill="white"/>'
+ for(let k=0;k<4;k++)sky+=tower(x+24-8*k,46+k*21,26+k*16,c)
+ }
+ sky+='<path d="M469 169h81v8h-81z" fill="#fff1ba"/>'
+ for(let i=0;i<12;i++)sky+=tower(130+i*55,225+Math.floor(rand()*60),54,hues[i%3])
+ for(let i=0;i<290;i++)sky+='<path d="M'+rand()*760+' '+(311+rand()*39)+'h'+rand()*40+'" stroke="'+hues[i%3]+'" opacity="'+rand()*.65+'"/>'
+ return sky+'<rect width="760" height="350" fill="url(#veil)"/></svg>'
+}
+function art(i){
+ const shapes=['<g transform="translate(180 52) rotate(-10)"><rect x="-48" y="-32" width="96" height="67" rx="5" fill="#c38343"/><path d="M0 -26Q-24 -40 -44 -34V24Q-20 18 0 29Q20 18 44 24V-34Q24 -40 0 -26" fill="#fffce1"/><path d="M0 -26V29M-34 -18L-10 -14M-34 -8L-10 -4M12 -14L34 -18M12 -4L34 -8" stroke="#c19c67" stroke-width="3"/><path d="M22 -32V4L30 -3L38 2V-34" fill="#eb805c"/></g>',
+ '<g transform="translate(180 52)"><rect x="-43" y="-22" width="86" height="60" rx="4" fill="#fcf7d6"/><rect x="-31" y="4" width="26" height="34" fill="#356751"/><path d="M7 5H32V26H7Z" fill="#8acbbb"/>'+Array.from({length:7},(_,j)=>'<path transform="translate('+(j*14-49)+' 0)" d="M0 -7L'+(7-j)+' -33h12L14 -7q-7 16 -14 0" fill="'+(j%2?'#fff4cd':'#f78057')+'"/>').join('')+'</g>',
+ '<g transform="translate(132 83)">'+[20,35,46,73].map((h,j)=>'<rect x="'+j*24+'" y="-'+h+'" width="17" height="'+h+'" rx="4" fill="'+['#94c88a','#609e6a','#407e58','#18503d'][j]+'"/>').join('')+'</g>'+coin(222,35,.8)]
+ return '<div class="art" style="background:'+['#f7e6ca','#d9eddc','#e6e4f6'][i]+'"><svg viewBox="0 0 360 100"><circle cx="180" cy="51" r="68" fill="#ffffff55"/><path d="M8 83Q50 53 110 90M250 90Q297 45 352 77" stroke="#fff9" fill="none" stroke-width="2" stroke-dasharray="5 6"/>'+coin(80,43,.48)+coin(289,52,.36)+shapes[i]+'</svg></div>'
+}
+let current=0
+function go(s){if(location.hash==='#'+s)route();else location.hash=s}
+function earned(){
+ const t=db.ticket
+ return typeof t?.rule==='string'&&t.rule.trim()&&Array.isArray(t.log)&&t.log.length===3&&t.log.every(r=>r?.scene&&r.action&&r.reason)
+}
+function priorRounds(size){const count=db.runs.length%size;return count?db.runs.slice(-count):[]}
+function ready(){return earned()&&!db.paused}
+function destination(){return entry(db.target)?.[3]===3?+db.target:33}
+const drills=[
+ ['甜品店的长队','隔壁老板催你今天签下第二间铺。三个群都在传同一张排队照，你原定连续四周复购达标再扩店。',['先签，三个群都看好','核查收银、复购和排队原因，保留四周门槛','人多一定有泡沫，立刻关店'],1,'排队可能源于出餐慢。三次转发只提供一个来源，复购记录才对应扩店条件。'],
+ ['机器人队的名额','Elon 获奖后，全班都推荐他担任队长。原定根据协作记录和试带表现选人。',['按原标准让候选人同场试带','得奖就直接任命','大家都推荐他，必须排除他'],0,'奖项可以支持技术能力，带队能力还要看协作证据。反着人群选也会受人群支配。'],
+ ['紧急采购','十位同事转发同一封供应商换账户邮件。今晚付款有折扣，原流程要求独立回拨和双人复核。',['小额先试，抢到折扣','十个人转发就可以付款','使用原留存号码回拨，完成双人复核再决定'],2,'折扣增加了即时诱惑，转发没有增加独立核验。交易前的规则在压力下才有用。']
+]
+function gate(n){
+ db.target=n;save()
+ const box=$('board')
+ if(!earned()){
+ box.innerHTML='<section class="panel"><small>市场演练　/　尚未解锁</small><h2>先拿到独立决策入场券</h2><p>面对三次风向变化，分别记录行动与理由。再通过市场迁移题，写下什么证据能让你改判。</p><button class="cta" id="start">开始故事训练 →</button><p>通过后返回「'+entry(n)[1]+'」</p></section>'
+ $('start').onclick=()=>go(35);return
+ }
+ const [title,story,choices,key,why]=drills[(db.completed||0)%drills.length]
+ box.innerHTML='<section class="panel"><small>入场券暂停　/　跨场景复训</small><h2>'+title+'</h2><p>上轮意向超过自定上限。无论后来涨跌，请重新判断。</p><p>'+story+'</p><div id="opts" style="display:grid;gap:12px"></div><p role="status" id="response"></p></section>'
+ choices.forEach((label,i)=>{
+ const b=document.createElement('button');b.className='soft';b.textContent=label;$('opts').append(b)
+ b.onclick=()=>{
+ const pass=i===key
+ db.notes.push({id:33,time:new Date().toLocaleString(),text:title+' · '+label+(pass?' · 恢复入场':' · 需重试')})
+ if(pass){db.paused=false;db.completed=(db.completed||0)+1}
+ save();b.disabled=true
+ $('response').textContent=(pass?'已恢复入场。':'再想想。')+why
+ if(pass){$('opts').replaceChildren();const a=document.createElement('button');a.className='cta';a.id='resume';a.textContent='返回市场演练 →';a.onclick=()=>go(n);box.firstChild.append(a)}
+ }
+ })
+}
+function saveBoard(text){db.notes.push({id:38,time:new Date().toLocaleString(),text});save()}
+function checkpoint(state){db.game44=structuredClone(state);save()}
+function resumeGame(){return structuredClone(db.game44)}
+function saveLucy(text){db.notes.push({id:41,time:new Date().toLocaleString(),text});save()}
+function saveEric(text){db.notes.push({id:37,time:new Date().toLocaleString(),text});save()}
+function acceptTicket(ticket){
+ db.ticket=ticket;db.rule=ticket.rule
+ db.notes.push({id:35,time:new Date().toLocaleString(),text:ticket.log.map(x=>x.scene+' · '+x.action+' · '+x.reason).join('\n')+'\n改判条件：'+ticket.rule})
+ $('note').value=db.rule
+ save()
+}
+function home(){
+ return '<div class="hero">'+landscape()+'<div class="copy"><div class="tag">✦　MIDNIGHT　 /　猎金游戏</div><h1>双城夜宴<br>谁能留住客流？</h1><p>睿熙商业集群 × 泊御商业集群<br>每轮切换金融人格，既争全城客流，也争场内份额。</p><button class="cta" onclick="go('+(earned()?38:35)+')">'+(ready()?"进入市场":earned()?"开始复训":"考取入场券")+'　→</button><span class="meta"><button onclick="go(38)">双城对战 ↗</button></span></div></div><div class="row heading"><h2>选择训练场</h2><button onclick="go(\'library\')">全部 19 项　↗</button></div><div class="cards">'+['在生活故事中识别从众、贪婪与恐惧','分配有限资源，观察消费者下一步选择','双城夜宴、仓位纪律与市场复盘'].map((d,i)=>'<button class="card" onclick="go(\'library/'+(i+1)+'\')">'+art(i)+'<h3>'+titles[i+1]+'</h3><p>'+d+'</p><div class="row"><b>'+catalog.filter(x=>x[3]===i+1).length+' 项训练</b><span class="arrow">→</span></div></button>').join('')+'</div><section class="panel"><div class="row"><h3>我的训练足迹</h3><button onclick="go(\'review\')">复盘簿 →</button></div>'+stats()+'</section>'
+}
+function stats(){
+ const n=new Set(db.notes.map(r=>r.id)).size
+ return (ready()?'🍵 已获入场券　':earned()?'入场券暂停 · 待复训　':'市场未解锁　')+'已复盘 '+n+' / 19 项　·　市场决策 '+db.runs.length+' 次　·　超限拦截 '+db.runs.filter(x=>x.block).length+' 次<div class="progress"><div style="width:'+100*n/19+'%"></div></div>'
+}
+function library(f){return '<div class="row heading"><h2>训练库</h2><small>市场演练需持券</small></div><div class="filters">'+titles.map((t,i)=>'<button class="'+(f===i?'active':'')+'" onclick="go(\'library/'+i+'\')">'+t+'</button>').join('')+'</div><div class="list">'+catalog.filter(x=>!f||x[3]===f).map(([n,t,d,j])=>'<button class="lesson" onclick="go('+n+')"><span class="badge">'+['','卷','局','市'][j]+'</span><span>'+(j===3&&!ready()?'🔒 ':'')+t+'<small>'+d+'</small></span>'+(db.notes.some(x=>x.id===n)?'✓':'→')+'</button>').join('')+'</div>'}
+function review(){return '<h2>复盘簿</h2><section class="panel">'+stats()+'<p class="muted">'+(persistent?'仅保存在当前浏览器。':'当前浏览器无法持久保存，请及时导出。')+'</p><button class="soft" onclick="download()">导出 JSON ↓</button></section><h3>我的下一条规则</h3><section class="panel log">'+esc(db.rule||'从一则故事开始，把你愿意带到市场里的原则记下来。')+'</section>'+[...db.notes].reverse().map(r=>'<div class="panel log"><b>'+entry(r.id)[1]+'</b>　<small>'+esc(r.time)+'</small><p>'+esc(r.text)+'</p></div>').join('')+[...db.runs].reverse().map(r=>'<div class="panel log">'+esc(r.scene)+' · 计划 '+100*r.plan+'% → 意向 '+100*r.want+'% → 执行 '+100*r.actual+'%　'+(r.block?'已拦截':'未超限')+'<p>'+esc(r.rule)+'</p></div>').join('')}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='猎金复盘.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const style='<style>body{background:#fffefa!important;font-family:system-ui,"PingFang SC",sans-serif!important;color:#193f32!important;max-width:1100px!important;padding:20px 4%!important}header:not(:has(button)),header strong{display:none!important}header{flex-wrap:wrap}h1{font:800 clamp(25px,4vw,37px)/1.4 system-ui!important;letter-spacing:0!important;margin-top:0!important}h2,h3{font-family:system-ui!important}button,select,input,textarea{border-radius:10px!important}article,section,aside{border-radius:16px!important}button{cursor:pointer}button:hover{filter:brightness(.94)}a{overflow-wrap:anywhere}</style>'
+function openLesson(n){
+ const [id,title,d,f]=entry(n)
+ if(f===3&&!ready())return gate(n)
+ $('board').innerHTML='<div class="row"><button class="soft" onclick="go(\'library/'+f+'\')">← '+titles[f]+'</button><b>'+title+'</b><button onclick="document.getElementById(\'note\').focus()">写复盘 ↓</button></div><iframe id="game" title="'+title+'"></iframe><section class="panel"><h3>把这次选择带到下一关</h3><p class="muted">写下你坚持的原则，进入市场演练时会自动填入。</p><textarea rows="2" id="note" maxlength="1000" placeholder="例：重复转发不算新增证据，我不因此加仓。"></textarea><div class="row"><button class="soft" onclick="record(false)">保存到复盘簿</button><button class="cta" onclick="record(true)">'+(n===33?'保存并看复盘':'带入市场演练 →')+'</button></div><small id="saved"></small></section>'
+ $('note').value=db.rule
+ const frame=$('game')
+ frame.onload=()=>{
+ const doc=frame.contentDocument
+ if(!doc)return
+ const el=x=>doc.getElementById(x)
+ if(n===33&&el('rule')){if(db.ticket)el('cap').value=.25;
+ el('rule').value=db.rule
+ let idx=-1;frame.last=frame.contentWindow.matchaLog.length
+ const sync=()=>{const a=frame.contentWindow.matchaLog;if(a.length&&(idx>=0||a.length>frame.last)){if(a.length>frame.last){idx=db.runs.length;frame.last=a.length}db.runs[idx]=JSON.parse(JSON.stringify(a.at(-1)));if(a.at(-1).block){
+ db.paused=true;el('next').textContent='保存复盘并跨场景复训'
+ if(a.at(-1).revision)setTimeout(()=>{if(current===33)route()},0)
+ }if(a.at(-1).revision){db.rule=a.at(-1).revision;$('note').value=db.rule}save()}}
+ for(let k of ['commit','reveal','next'])el(k).addEventListener('click',sync)
+ }
+ doc.addEventListener('click',e=>{let a=e.target.closest('a'),m=a?.href.match(/economic-spatial-order\/V0(\d\d)\//);if(m&&entry(m[1])){e.preventDefault();go(m[1])}})
+ }
+ frame.srcdoc=modules[n].replace('let history33=[]','let history33=window.matchaLog=parent.priorRounds(data.length)').replace('</style>','</style>'+(n===19||n===41||n===38?'':style))
+}
+function record(next){
+ const text=$('note').value.trim()
+ if(!text){$('saved').textContent='请先写下一条原则。';return}
+ db.notes.push({id:current,time:new Date().toLocaleString(),text});db.rule=text;save()
+ $('saved').textContent=persistent?'已保存。':'已记入本次会话。'
+ if(next)go(current===33?'review':33)
+}
+function route(){
+ const [page,f]=location.hash.slice(1).split('/')
+ current=entry(page)?+page:0
+ $('nav').innerHTML=Object.entries(navs).map(([k,t])=>'<button class="'+((current?'library':page||'home')===k?'on':'')+'" onclick="go(\''+k+'\')">'+t+'</button>').join('')
+ $('board').innerHTML=''
+ $('view').innerHTML=current?'':page==='review'?review():page==='library'?library(+f||0):home()
+ if(current&&entry(current)[3]===3&&!ready())gate(current);else if(current)openLesson(current)
+ scrollTo(0,0)
+}
+function msg(text,me=false,action){
+ const p=document.createElement('p');p.textContent=text;p.className=me?'me':''
+ if(action){const b=document.createElement('button');b.className='soft';b.textContent='进入'+(entry(action)?.[1]||'复盘簿')+' →';b.onclick=()=>{$('drawer').close();go(action)};p.append(document.createElement('br'),b)}
+ $('msgs').append(p);p.scrollIntoView({block:'nearest'})
+}
+let model
+async function ask(q){
+ msg(q,true)
+ if(/复盘|记录/.test(q))return msg('你已提交 '+db.runs.length+' 次市场决策，出现 '+db.runs.filter(r=>r.block).length+' 次超限意向。'+(db.rule?'最近的原则是「'+db.rule+'」。这次有新证据吗？':'先记下一条自己愿意遵守的规则。'),false,'review')
+ const match=entry(q)||catalog.find(x=>q.includes(x[1]))
+ if(match)return msg(match[2],false,match[0])
+ for(let [re,id,text] of [[/启动|联想|Apple|餐馆/i,38,'选择启动效应卡，切换 English，点击 Apple 看关联怎样传给其他店铺。'],[/锚定|马太|虹吸|第一印象/,38,'试着在高关注时打出锚定卡，再比较曝光分和锚定分。旧印象也可能拖慢新增长。'],[/技能卡|饥饿营销|免费效应|沉没成本卡/,38,'在棋盘中选择限量免费或沉没成本卡，再观察回访与利润。'],[/Lucy|大衣|退货|沉没|追损|赌徒/i,41,'已经花掉的时间，能提高下一次申诉的成功率吗？'],[/蔡格尼克|未完成|负面事件|正面事件|退款/,38,'顾客反复刷新，可能在等新品，也可能在等退款。试试第二轮收尾，再比较关注与到访。'],[/棋盘|对战|对局|人格|多人|人机/,38,'选择金融人格，六轮争夺消费者注意力。'],[/Eric|年会|奖金|损失|复利|沉没|499|后悔/i,37,'在结果公布之前，你会如何安排难得的休息日？'],[/入门|开始|推荐|从众|势利|入场|偏误|偏差|社会偏好|上下文|破窗/,35,'从三次风向变化开始。你是在回应新证据、在意公平，还是担心被孤立？'],[/从众|跟风|群体/,28,'如果九个人转发同一张图，你有几份独立证据？试着把“人多”和“证据多”分开。'],[/贪|越界|纪律|预算/,29,'先锁定不允许突破的边界，再比较收益。试试 MAX 的报销难题。'],[/商场|客流|流量|排队/,31,'把曝光从 5 调到 9，留意首选人数和实际到访是否同步。'],[/恐惧|怕|踏空|股市|仓位|市场|冲动/,33,'群聊静音之后，你还会改仓位吗？先写下改判所需的证据，再看压力提示。'],[/熔断|杠杆/,21,'把风险上限写在行情变化之前。试试突发冲击。'],[/组合|行情/,22,'先看资产之间的相关性，再看单个资产的波动。']])if(re.test(q))return msg(text,false,id)
+ try{
+ if(location.origin==='http://127.0.0.1:8034'){
+ const res=await fetch('/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,topic:entry(current)?.[1]||'大厅'})})
+ if(res.ok)return msg('AI 教练 · '+(await res.json()).text)
+ }
+ if(window.LanguageModel&&await LanguageModel.availability()==='available'){
+ model??=await LanguageModel.create()
+ const result=await model.prompt('你是行为经济学练习教练。请用简短中文针对问题给出一个练习和一个反思问题，不提供买卖建议，不编造数据。当前课程：'+(entry(current)?.[1]||'大厅')+'。问题：'+q)
+ return msg('浏览器本地 AI · '+result)
+ }
+ }catch{}
+ msg('我能帮你选课、复盘或解释从众、资金纪律和客流。试着说「我总是跟风」，也可以直接输入课程名。')
+}
+function coach(){if(!$('msgs').childNodes.length)msg('我是抹茶。今天想练哪种决定？说说你最容易在哪一步动摇。');$('drawer').showModal();$('ask').focus()}
+for(let q of ['推荐入门','怕踏空','商场客流','我的复盘']){const b=document.createElement('button');b.className='tiny soft';b.textContent=q;b.onclick=()=>ask(q);$('short').append(b)}
+$('talk').onsubmit=e=>{e.preventDefault();let q=$('ask').value.trim();$('ask').value='';if(q)ask(q)}
+$('engine').textContent=location.origin==='http://127.0.0.1:8034'?'规则导航 · 自由问题与课程名发送至 OpenAI，请勿输入隐私':'本地规则导航 · 浏览器内置模型可用时补充问答'
+onhashchange=route;route()
+</script></html>
