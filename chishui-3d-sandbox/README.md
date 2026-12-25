@@ -11,4 +11,13 @@
 3. 安全密钥只存入 Cloudflare Worker、Vercel 或自有服务的环境变量，由 `serviceHost` 代理请求。
 4. 不要把安全密钥、私钥或令牌写入本仓库。未配置或加载失败时页面自动保留本地沙盘。
 
+Cloudflare Worker 代理已经放在 `amap-proxy/`，具体命令见其 README。部署后只需修改公开的 `config.js`：
+
+```js
+window.CHISHUI_MAP_CONFIG = {
+  amapKey: "高德 Web端（JS API）公开 Key",
+  serviceHost: "https://你的Worker域名/_AMapService"
+};
+```
+
 > 路线坐标用于交互叙事与空间关系表达，不作为精确军事史地理复原结论。

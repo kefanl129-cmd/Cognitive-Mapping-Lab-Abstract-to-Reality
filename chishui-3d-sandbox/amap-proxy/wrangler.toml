@@ -1,0 +1,6 @@
+name = "chishui-amap-security-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# 不要在本文件写入 AMAP_SECURITY_CODE。
+# 使用：npx wrangler secret put AMAP_SECURITY_CODE
