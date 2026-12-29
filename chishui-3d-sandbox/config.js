@@ -1,2 +1,4 @@
-// 只允许填写公开 Web JS API Key 和 HTTPS 代理地址。不要填写高德安全密钥。
-window.CHISHUI_MAP_CONFIG={amapKey:"",serviceHost:""};
+window.CHISHUI_MAP_CONFIG = {
+  amapKey: "2d008a0f4cffc29ce0b0bf8e94f4b040",
+  serviceHost: "https://chishui-amap-security-proxy.kefanl129.workers.dev/_AMapService"
+};
