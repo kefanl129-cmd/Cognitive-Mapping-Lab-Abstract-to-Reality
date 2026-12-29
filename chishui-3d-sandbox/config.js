@@ -1,4 +1,4 @@
 window.CHISHUI_MAP_CONFIG = {
-  amapKey: "bec7317641ce18d487f11c1b1f94e848",
+  amapKey: "540a282f584b1d7c85ca6fb98fe74b4f",
   serviceHost: "https://chishui-amap-security-proxy.kefanl129.workers.dev/_AMapService"
 };
